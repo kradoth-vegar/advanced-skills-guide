@@ -55,6 +55,8 @@ Click a result to go to it and open its materials, and **Back** to return to the
 
 Click the button on the edge of your bank to open the skills. In fixed mode it is in the title bar.
 
+![The skills in the bank, and the button on its edge](docs/bank_skills.png)
+
 ### Pick what to make
 
 Pick a skill to see everything you can make with it. Green means that you have the level, red that you do not. It also says
@@ -70,6 +72,8 @@ Click something to see only its materials and tools. They are the items in your 
 - Potions also show the herb and the vial of water for the unfinished potion, and runes show the essence and the talisman
   or tiara.
 - A costume needle, jeweller's chisel, fletching knife, crystal saw and Imcando hammer count as the tools they replace.
+
+![The materials for a Prayer restore potion in the bank](docs/bank_materials.png)
 
 ### Arrange the materials
 
