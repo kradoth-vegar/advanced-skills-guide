@@ -1,7 +1,6 @@
 package com.advancedskillsguide;
 
 import java.awt.event.KeyEvent;
-import java.io.IOException;
 import java.util.ArrayDeque;
 import java.util.Collection;
 import java.util.Deque;
@@ -111,6 +110,8 @@ class BankSkills implements BankWindow.Listener
 	private BankPlace place = BankPlace.START;
 	/** The things to make that the player came from, by asking how to make a material. */
 	private final Deque<BankPlace> history = new ArrayDeque<>();
+	/** Whether the bank was just opened with the skills. Other plugins open their tag then, which has to be closed first. */
+	private boolean opening;
 	/** Whether the place has been read from the settings of this account. */
 	private boolean loaded;
 
@@ -179,7 +180,7 @@ class BankSkills implements BankWindow.Listener
 	};
 
 	/** @param guide has everything in the skill guides */
-	void start(GuideIndex guide, OwnedItems ownedItems, IntFunction<String> itemName) throws IOException
+	void start(GuideIndex guide, BankRecipes recipes, OwnedItems ownedItems, IntFunction<String> itemName)
 	{
 		if (active)
 		{
@@ -187,7 +188,7 @@ class BankSkills implements BankWindow.Listener
 		}
 		this.ownedItems = ownedItems;
 		this.itemName = itemName;
-		index = new BankIndex(guide, BankRecipes.load(), itemName);
+		index = new BankIndex(guide, recipes, itemName);
 		arrangements = new BankArrangements(configManager);
 		loaded = false;
 		dirty = true;
@@ -277,6 +278,7 @@ class BankSkills implements BankWindow.Listener
 			// Before the bank is filled, so that it opens with what was open last time
 			load();
 			seen.clear();
+			opening = open;
 			dirty = true;
 		}
 	}
@@ -334,8 +336,9 @@ class BankSkills implements BankWindow.Listener
 		}
 		final int item = itemManager.canonicalize(bankItem);
 		return recipe.getMaterials().stream().anyMatch(material -> material.getItems().contains(item))
-			|| recipe.getMadeFrom().stream().anyMatch(material -> material.getItems().contains(item))
-			|| config.bankShowTools() && Stream.of(recipe.getTools(), recipe.getHelpers()).flatMap(Collection::stream)
+			|| recipe.getSteps().stream().flatMap(step -> step.getMaterials().stream()).anyMatch(material -> material.getItems().contains(item))
+			|| config.bankShowTools() && Stream.concat(Stream.of(recipe.getTools(), recipe.getHelpers()),
+			recipe.getSteps().stream().map(BankRecipe.Step::getTools)).flatMap(Collection::stream)
 			.anyMatch(tool -> tool.getItems().contains(item));
 	}
 
@@ -345,7 +348,7 @@ class BankSkills implements BankWindow.Listener
 		switch (event.getScriptId())
 		{
 			case ScriptID.BANKMAIN_INIT:
-				if (active && open)
+				if (isShown())
 				{
 					// The game goes back to the tab that was open last
 					client.setVarbit(VarbitID.BANK_CURRENTTAB, 0);
@@ -413,8 +416,7 @@ class BankSkills implements BankWindow.Listener
 			return 0;
 		}
 
-		final String madeName = recipe.getMadeItem() < 0 ? "" : itemName.apply(recipe.getMadeItem());
-		layout = BankLayout.of(recipe, config.bankShowTools(), BankWindow.headerHeight(place), seen::contains, madeName);
+		layout = BankLayout.of(recipe, config.bankShowTools(), BankWindow.headerHeight(place), seen::contains, itemName);
 		final Map<Integer, Integer> arranged = arrangements.get(place);
 		if (!arranged.isEmpty())
 		{
@@ -608,9 +610,16 @@ class BankSkills implements BankWindow.Listener
 			searchable = false;
 			return;
 		}
+		if (open && opening && bankTags.getActiveTag() != null)
+		{
+			// The skills were open last, and this fills the bank with them again
+			bankTags.closeBankTag();
+			dirty = true;
+		}
+		opening = false;
 		if (open && bankTags.getActiveTag() != null)
 		{
-			// Another plugin has opened a tag
+			// The player, or another plugin, has opened a tag
 			open = false;
 			closeSearchInput();
 			save();
@@ -681,9 +690,13 @@ class BankSkills implements BankWindow.Listener
 		return container == null || container.isHidden() || confirm != null && !confirm.isSelfHidden();
 	}
 
+	/**
+	 * Never together with a tag, not even while one is being opened. Bank Tags adds everything the bank shows to the layout
+	 * of the tag, and saves it.
+	 */
 	private boolean isShown()
 	{
-		return active && open && !isPotionStorageOpen();
+		return active && open && bankTags.getActiveTag() == null && !isPotionStorageOpen();
 	}
 
 	private boolean isPotionStorageOpen()

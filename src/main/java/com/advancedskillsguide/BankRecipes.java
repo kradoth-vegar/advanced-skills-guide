@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /** The recipes of the entries in the skill guide, from the bank_recipes.tsv that tools/build_bank_recipes.py makes. */
 class BankRecipes
@@ -40,11 +41,24 @@ class BankRecipes
 
 	private void add(String[] fields)
 	{
-		final int split = fields[7].indexOf('>');
 		recipes.computeIfAbsent(Recipes.key(Integer.parseInt(fields[0]), fields[1], fields[2]), k -> new ArrayList<>())
 			.add(new BankRecipe(fields[3], Integer.parseInt(fields[4]), materials(fields[5]), materials(fields[6]), materials(fields[9]),
-				split < 0 ? -1 : Integer.parseInt(fields[7].substring(0, split)), materials(fields[7].substring(split + 1)),
-				fields[8].isEmpty() ? -1 : Integer.parseInt(fields[8])));
+				steps(fields[7]), fields[8].isEmpty() ? -1 : Integer.parseInt(fields[8])));
+	}
+
+	private static List<BankRecipe.Step> steps(String field)
+	{
+		final List<BankRecipe.Step> result = new ArrayList<>();
+		if (!field.isEmpty())
+		{
+			for (String step : field.split(";"))
+			{
+				final String[] parts = step.split(">", -1);
+				final String[] made = parts[0].split("\\*");
+				result.add(new BankRecipe.Step(Integer.parseInt(made[0]), Integer.parseInt(made[1]), materials(parts[1]), materials(parts[2])));
+			}
+		}
+		return result;
 	}
 
 	private static List<BankRecipe.Material> materials(String field)
@@ -65,6 +79,12 @@ class BankRecipes
 			result.add(new BankRecipe.Material(items, parts.length > 1 ? Integer.parseInt(parts[1]) : 1));
 		}
 		return result;
+	}
+
+	/** Everything there is a recipe for. */
+	List<BankRecipe> all()
+	{
+		return recipes.values().stream().flatMap(List::stream).collect(Collectors.toList());
 	}
 
 	/** @param key see {@link Recipes#key} */

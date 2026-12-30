@@ -17,6 +17,7 @@ import re
 import sys
 
 from extra_materials import EXTRA
+from process_steps import GNOME_FOOD
 
 SKILLS = dict(enumerate(
     "- Attack Strength Ranged Magic Defence Hitpoints Prayer Agility Herblore Thieving Crafting Runecraft "
@@ -346,6 +347,14 @@ def main():
             emit(skill_id, level, text, matched[text])
         else:
             misses[SKILLS[skill_id]].append((level, tab, text, icon))
+
+    cooking = str(next(i for i, s in SKILLS.items() if s == "Cooking"))
+    for i, line in enumerate(out):
+        fields = line.split("\t")
+        if fields[0] == cooking and fields[2] in GNOME_FOOD:
+            makes, materials, tools = GNOME_FOOD[fields[2]]
+            out[i] = "\t".join(fields[:4] + [str(makes), ",".join("%d:%d" % (c[0], q) for c, q in materials),
+                                            ",".join(map(str, tools))])
 
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("# Materials for skill guide entries. Recipe data: OSRS Wiki contributors, CC BY-NC-SA 3.0\n")

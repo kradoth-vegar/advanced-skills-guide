@@ -140,7 +140,8 @@ class BankIndex
 	private String materialText(List<BankRecipe> found)
 	{
 		return found.stream()
-			.flatMap(recipe -> Stream.of(recipe.getMaterials(), recipe.getMadeFrom()))
+			// Going further would find everything made of metal when searching for coal
+			.flatMap(recipe -> Stream.concat(Stream.of(recipe.getMaterials()), recipe.getSteps().stream().limit(1).map(BankRecipe.Step::getMaterials)))
 			.flatMap(Collection::stream)
 			.flatMap(material -> material.getItems().stream())
 			.distinct()

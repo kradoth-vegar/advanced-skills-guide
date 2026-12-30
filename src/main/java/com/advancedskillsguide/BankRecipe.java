@@ -19,12 +19,20 @@ class BankRecipe
 	List<Material> tools;
 	/** Items that save trips to the bank, such as a coal bag. They are not needed, so they only show if they are in the bank. */
 	List<Material> helpers;
-	/** The material that can be made on the spot, or -1. */
-	int madeItem;
-	/** What to make that material from. */
-	List<Material> madeFrom;
+	/** How to make the materials themselves. Each comes after everything that needs what it makes. */
+	List<Step> steps;
 	/** The item to show for what it makes, or -1 for the one of the skill guide. */
 	int icon;
+
+	@Value
+	static class Step
+	{
+		/** What it makes. */
+		int item;
+		int makes;
+		List<Material> materials;
+		List<Material> tools;
+	}
 
 	@Value
 	static class Material

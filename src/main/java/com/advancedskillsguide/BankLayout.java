@@ -1,13 +1,17 @@
 package com.advancedskillsguide;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.IntFunction;
 import java.util.function.IntPredicate;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import lombok.Value;
 
 /** Where the materials of a recipe go in the bank. The bank's own items are moved there, so they can be taken out as usual. */
@@ -114,31 +118,78 @@ class BankLayout
 	/**
 	 * @param top where to start, below the bars at the top
 	 * @param shown whether to show an item that can be used instead of another one
-	 * @param madeName the name of the material that can be made on the spot
+	 * @param itemName for what the materials themselves can be made from
 	 */
-	static BankLayout of(BankRecipe recipe, boolean showTools, int top, IntPredicate shown, String madeName)
+	static BankLayout of(BankRecipe recipe, boolean showTools, int top, IntPredicate shown,
+		IntFunction<String> itemName)
 	{
 		final List<Heading> headings = new ArrayList<>();
 		final List<Cell> cells = new ArrayList<>();
-		int y = add("Materials", recipe.getMaterials(), false, top, shown, headings, cells);
-		y = add("Or make the " + madeName + " from", recipe.getMadeFrom(), false, y, shown, headings, cells);
+		int y = add("Materials", recipe.getMaterials(), top, shown, headings, cells);
+		for (BankRecipe.Step step : recipe.getSteps())
+		{
+			y = add("Or make the " + itemName.apply(step.getItem()) + " from", step.getMaterials(), y, shown, headings, cells);
+		}
 		if (showTools)
 		{
-			final List<BankRecipe.Material> tools = new ArrayList<>(recipe.getTools());
-			recipe.getHelpers().stream().filter(helper -> helper.getItems().stream().anyMatch(shown::test)).forEach(tools::add);
-			y = add("Tools", tools, true, y, shown, headings, cells);
+			final List<List<Integer>> tools = new ArrayList<>();
+			Stream.concat(recipe.getTools().stream(), recipe.getSteps().stream().flatMap(step -> step.getTools().stream())).forEach(tool ->
+			{
+				// The ordinary one is first, as that is what to show if the player has none. The others are better.
+				final List<Integer> bestFirst = new ArrayList<>(choose(tool, shown));
+				Collections.reverse(bestFirst);
+				tools.add(bestFirst);
+			});
+			recipe.getHelpers().stream().filter(helper -> helper.getItems().stream().anyMatch(shown::test))
+				.forEach(helper -> tools.add(choose(helper, shown)));
+			y = addTools(tools, y, headings, cells);
 		}
 		return new BankLayout(headings, cells, y);
 	}
 
-	private static int add(String heading, List<BankRecipe.Material> materials, boolean tools, int top, IntPredicate shown,
+	/** @param tools each kind gets a column, with the ones that do the same below each other */
+	private static int addTools(List<List<Integer>> tools, int top, List<Heading> headings, List<Cell> cells)
+	{
+		final Set<Integer> added = new HashSet<>();
+		cells.forEach(cell -> added.add(cell.getItemId()));
+		int column = 0;
+		int y = top + HEADING_HEIGHT;
+		int bottom = y;
+		for (List<Integer> kind : tools)
+		{
+			// Several steps can take the same tool
+			final List<Integer> items = kind.stream().filter(added::add).collect(Collectors.toList());
+			if (items.isEmpty())
+			{
+				continue;
+			}
+			if (column == COLUMNS)
+			{
+				column = 0;
+				y = bottom;
+			}
+			for (int i = 0; i < items.size(); i++)
+			{
+				cells.add(new Cell(items.get(i), 0, i > 0, LEFT + column * COLUMN_WIDTH, y + i * (ITEM_HEIGHT + GAP)));
+			}
+			bottom = Math.max(bottom, y + items.size() * (ITEM_HEIGHT + GAP));
+			column++;
+		}
+		if (bottom == top + HEADING_HEIGHT)
+		{
+			return top;
+		}
+		headings.add(new Heading("Tools", top));
+		return bottom;
+	}
+
+	private static int add(String heading, List<BankRecipe.Material> materials, int top, IntPredicate shown,
 		List<Heading> headings, List<Cell> cells)
 	{
 		if (materials.isEmpty())
 		{
 			return top;
 		}
-		final int rowHeight = ITEM_HEIGHT + GAP + (tools ? 0 : LABEL_HEIGHT);
 		final int before = cells.size();
 		int column = 0;
 		int y = top + HEADING_HEIGHT;
@@ -155,9 +206,9 @@ class BankLayout
 				if (column == COLUMNS)
 				{
 					column = 0;
-					y += rowHeight;
+					y += ROW_HEIGHT;
 				}
-				cells.add(new Cell(item, tools ? 0 : material.getQuantity(), alternative, LEFT + column * COLUMN_WIDTH, y));
+				cells.add(new Cell(item, material.getQuantity(), alternative, LEFT + column * COLUMN_WIDTH, y));
 				alternative = true;
 				column++;
 			}
@@ -168,7 +219,7 @@ class BankLayout
 			return top;
 		}
 		headings.add(new Heading(heading, top));
-		return y + rowHeight;
+		return y + ROW_HEIGHT;
 	}
 
 	private static List<Integer> choose(BankRecipe.Material material, IntPredicate shown)

@@ -71,11 +71,14 @@ The search bar, or **Ctrl+F**, searches all skills by name, skill, section and m
 Click something to see only its materials and tools. They are the items in your bank, so you withdraw them as usual.
 
 - Below each material is how many you need. What you do not have is faded. Click it to see how to make it, if you can.
+- Below them is how to make the materials themselves, step by step. A dragonfruit pie also shows the pie shell, the pastry
+  dough, and the flour and water for it. **Can make** counts all of it.
 - Potions also show the herb and the vial of water for the unfinished potion, and runes show the essence and the talisman
   or tiara.
 - Bags and pouches that save you trips show among the tools if they are in your bank: the reagent pouch, coal bag, plank
   sack, gem bags, log basket, essence pouches, rune pouch, seed box and bottomless compost bucket. What is inside them is
   not counted.
+- Tools that do the same are below each other, with the best one at the top.
 - A costume needle, jeweller's chisel, fletching knife, crystal saw and Imcando hammer count as the tools they replace.
 
 ![The materials for a Prayer restore potion in the bank](docs/bank_materials.png)

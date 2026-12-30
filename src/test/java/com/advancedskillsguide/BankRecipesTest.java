@@ -3,6 +3,7 @@ package com.advancedskillsguide;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -40,26 +41,27 @@ public class BankRecipesTest
 	public void unfinishedPotionsCanBeMadeOnTheSpot() throws IOException
 	{
 		final BankRecipe recipe = strength();
-		assertEquals(KWUARM_UNF, recipe.getMadeItem());
+		assertEquals(1, recipe.getSteps().size());
+		assertEquals(KWUARM_UNF, recipe.getSteps().get(0).getItem());
 		assertEquals(157, recipe.getIcon());
 		assertEquals(List.of(new BankRecipe.Material(List.of(KWUARM, GRIMY_KWUARM), 1), new BankRecipe.Material(List.of(VIAL), 1)),
-			recipe.getMadeFrom());
+			recipe.getSteps().get(0).getMaterials());
 	}
 
 	@Test
 	public void costumeNeedleReplacesNeedleAndThread() throws IOException
 	{
 		final BankRecipe recipe = BankRecipes.load().find(Recipes.key(GuideSkill.CRAFTING.getId(), "11", "Leather vambraces")).get(0);
-		assertEquals(List.of(1734, BankRecipe.COSTUME_NEEDLE, 1741, 1733), items(BankLayout.of(recipe, true, 0, i -> true, "")));
-		final BankLayout only = BankLayout.of(recipe, true, 0, i -> i == BankRecipe.COSTUME_NEEDLE, "");
-		assertEquals(List.of(BankRecipe.COSTUME_NEEDLE, 1741), items(only));
-		assertEquals(1, only.getHeadings().size());
+		assertEquals(List.of(1734, BankRecipe.COSTUME_NEEDLE, 1741, 995, 1739, 1733), items(BankLayout.of(recipe, true, 0, i -> true, String::valueOf)));
+		final BankLayout only = BankLayout.of(recipe, true, 0, i -> i == BankRecipe.COSTUME_NEEDLE, String::valueOf);
+		assertEquals(List.of(BankRecipe.COSTUME_NEEDLE, 1741, 995, 1739), items(only));
+		assertEquals(2, only.getHeadings().size());
 	}
 
 	@Test
 	public void canBeArranged() throws IOException
 	{
-		final BankLayout layout = BankLayout.of(strength(), true, 50, i -> false, "");
+		final BankLayout layout = BankLayout.of(strength(), true, 50, i -> false, String::valueOf);
 		assertEquals(Map.of(KWUARM_UNF, 0, LIMPWURT, 1, KWUARM, 8, VIAL, 9), layout.getSlots(50));
 		// The vial has no slot, so it comes last
 		final BankLayout arranged = layout.arrange(Map.of(KWUARM_UNF, 12, LIMPWURT, 9, KWUARM, 10), 50);
@@ -71,21 +73,21 @@ public class BankRecipesTest
 	@Test
 	public void showsAlternativesThatAreInTheBank() throws IOException
 	{
-		assertEquals(List.of(KWUARM_UNF, LIMPWURT, KWUARM, VIAL), items(BankLayout.of(strength(), true, 0, i -> false, "")));
+		assertEquals(List.of(KWUARM_UNF, LIMPWURT, KWUARM, VIAL), items(BankLayout.of(strength(), true, 0, i -> false, String::valueOf)));
 		assertEquals(List.of(KWUARM_UNF, LIMPWURT, KWUARM, GRIMY_KWUARM, VIAL),
-			items(BankLayout.of(strength(), false, 0, i -> true, "")));
+			items(BankLayout.of(strength(), false, 0, i -> true, String::valueOf)));
 	}
 
 	@Test
 	public void showsBagsOnlyIfTheyAreInTheBank() throws IOException
 	{
 		final int openPouch = 29998;
-		final List<Integer> without = items(BankLayout.of(strength(), true, 0, i -> false, ""));
+		final List<Integer> without = items(BankLayout.of(strength(), true, 0, i -> false, String::valueOf));
 		assertTrue(without.stream().noneMatch(item -> item == 29996 || item == openPouch));
-		final BankLayout with = BankLayout.of(strength(), true, 0, i -> i == openPouch, "");
+		final BankLayout with = BankLayout.of(strength(), true, 0, i -> i == openPouch, String::valueOf);
 		assertEquals(List.of(KWUARM_UNF, LIMPWURT, KWUARM, VIAL, openPouch), items(with));
 		assertEquals("Tools", with.getHeadings().get(2).getText());
-		assertEquals(without, items(BankLayout.of(strength(), false, 0, i -> i == openPouch, "")));
+		assertEquals(without, items(BankLayout.of(strength(), false, 0, i -> i == openPouch, String::valueOf)));
 	}
 
 	@Test
@@ -96,5 +98,73 @@ public class BankRecipesTest
 			.getHelpers().get(0).getItems());
 		assertEquals(List.of(), recipes.find(Recipes.key(GuideSkill.HERBLORE.getId(), "15", "Serum 207")).get(0).getHelpers());
 		assertEquals(5, recipes.find(Recipes.key(GuideSkill.RUNECRAFT.getId(), "65", "Death runes")).get(0).getHelpers().size());
+	}
+
+	@Test
+	public void showsTheWholeProcess() throws IOException
+	{
+		final int pie = 22789;
+		final int shell = 2315;
+		final int dough = 1953;
+		final int dish = 2313;
+		final int fruit = 22929;
+		final int water = 1929;
+		final int flour = 1933;
+		final BankRecipe recipe = BankRecipes.load().find(Recipes.key(GuideSkill.COOKING.getId(), "73", "Dragonfruit pie")).get(0);
+		final BankLayout layout = BankLayout.of(recipe, true, 0, i -> false, String::valueOf);
+		assertEquals(List.of("Materials", "Or make the " + pie + " from", "Or make the " + shell + " from", "Or make the " + dough + " from"),
+			layout.getHeadings().stream().map(BankLayout.Heading::getText).collect(Collectors.toList()));
+		assertEquals(List.of(pie, shell, fruit, dough, dish, water, flour), items(layout));
+
+		final Map<Integer, Long> owned = Map.of(pie, 2L, shell, 1L, fruit, 10L, dish, 5L, 1937, 9L, flour, 4L);
+		assertEquals(2 + 1 + 4, Stock.countMakeable(recipe, item -> owned.getOrDefault(item, 0L)));
+	}
+
+	@Test
+	public void toolsOfAKindAreBelowEachOther() throws IOException
+	{
+		final BankRecipe recipe = BankRecipes.load().find(Recipes.key(GuideSkill.CONSTRUCTION.getId(), "3", "Clay fireplace")).get(0);
+		final BankLayout layout = BankLayout.of(recipe, true, 0, i -> i != 29775, String::valueOf);
+		final Map<Integer, BankLayout.Cell> cells = layout.getCells().stream().collect(Collectors.toMap(BankLayout.Cell::getItemId, cell -> cell));
+		// Amy's saw, crystal saw, saw
+		assertEquals(cells.get(24880).getX(), cells.get(9625).getX());
+		assertEquals(cells.get(24880).getX(), cells.get(8794).getX());
+		assertTrue(cells.get(24880).getY() < cells.get(9625).getY() && cells.get(9625).getY() < cells.get(8794).getY());
+		// The Imcando hammer and the hammer are in the next column
+		assertEquals(cells.get(24880).getY(), cells.get(25644).getY());
+		assertTrue(cells.get(25644).getX() > cells.get(24880).getX() && cells.get(25644).getY() < cells.get(2347).getY());
+	}
+
+	@Test
+	public void countsWhatIsSharedOnlyOnce()
+	{
+		// Two of the material each need one of the same thing
+		final BankRecipe.Material shared = new BankRecipe.Material(List.of(3), 1);
+		final BankRecipe recipe = new BankRecipe("", 1, List.of(new BankRecipe.Material(List.of(1), 1), new BankRecipe.Material(List.of(2), 1)),
+			List.of(), List.of(), List.of(new BankRecipe.Step(1, 1, List.of(shared), List.of()), new BankRecipe.Step(2, 15, List.of(shared), List.of())), -1);
+		assertEquals(0, Stock.countMakeable(recipe, item -> item == 3 ? 1 : 0));
+		// One of it makes fifteen of the second material
+		assertEquals(15, Stock.countMakeable(recipe, item -> item == 3 ? 16 : 0));
+		assertEquals(14, Stock.countMakeable(recipe, item -> item == 3 ? 15 : 0));
+	}
+
+	@Test
+	public void everyStepIsNeededBeforeIt() throws IOException
+	{
+		final BankRecipes recipes = BankRecipes.load();
+		int steps = 0;
+		for (BankRecipe recipe : recipes.all())
+		{
+			final List<BankRecipe.Material> before = new ArrayList<>(recipe.getMaterials());
+			for (BankRecipe.Step step : recipe.getSteps())
+			{
+				assertTrue(before.stream().anyMatch(material -> material.getItems().contains(step.getItem())));
+				before.addAll(step.getMaterials());
+				steps++;
+			}
+			// Everything without end would never stop counting
+			assertTrue(Stock.countMakeable(recipe, item -> 0) == 0);
+		}
+		assertTrue(steps > 1000);
 	}
 }

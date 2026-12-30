@@ -112,6 +112,7 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	private boolean toldAboutOldGuide;
 
 	private OwnedItems ownedItems;
+	private BankRecipes bankRecipes;
 	/** Whether the player has got or lost items that the list shows. */
 	private boolean ownedChanged;
 
@@ -165,10 +166,11 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	{
 		skillPicker = new SkillPicker(client, this::pick);
 		final Recipes recipes = Recipes.load();
+		bankRecipes = BankRecipes.load();
 		itemName = id -> itemManager.getItemComposition(id).getMembersName();
 		index = new GuideIndex(client, recipes, itemName);
 		ownedItems = new OwnedItems(client, itemManager);
-		materialRows = new MaterialRows(client, recipes, itemName, index, ownedItems, new MaterialRows.Listener()
+		materialRows = new MaterialRows(client, recipes, bankRecipes, itemName, index, ownedItems, new MaterialRows.Listener()
 		{
 			@Override
 			public void onChange()
@@ -447,14 +449,7 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 			bankSkills.stop();
 			return;
 		}
-		try
-		{
-			bankSkills.start(index, ownedItems, itemName);
-		}
-		catch (IOException e)
-		{
-			log.warn("The recipes for the bank could not be read", e);
-		}
+		bankSkills.start(index, bankRecipes, ownedItems, itemName);
 	}
 
 	private void placeSearchBar()

@@ -1,13 +1,16 @@
 package com.advancedskillsguide;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.IntFunction;
 import java.util.function.IntPredicate;
 import java.util.function.IntUnaryOperator;
+import java.util.stream.Collectors;
 import net.runelite.api.Client;
 import net.runelite.api.FontID;
 import net.runelite.api.FontTypeFace;
@@ -46,6 +49,7 @@ class MaterialRows
 
 	private final Client client;
 	private final Recipes recipes;
+	private final BankRecipes bankRecipes;
 	private final IntFunction<String> itemName;
 	private final GuideIndex index;
 	private final OwnedItems ownedItems;
@@ -87,10 +91,12 @@ class MaterialRows
 		void onShowInBank(String key);
 	}
 
-	MaterialRows(Client client, Recipes recipes, IntFunction<String> itemName, GuideIndex index, OwnedItems ownedItems, Listener listener)
+	MaterialRows(Client client, Recipes recipes, BankRecipes bankRecipes, IntFunction<String> itemName, GuideIndex index,
+		OwnedItems ownedItems, Listener listener)
 	{
 		this.client = client;
 		this.recipes = recipes;
+		this.bankRecipes = bankRecipes;
 		this.itemName = itemName;
 		this.index = index;
 		this.ownedItems = ownedItems;
@@ -181,7 +187,7 @@ class MaterialRows
 				left = right - text.getOriginalWidth();
 				final int bottom = background.getOriginalY() + background.getOriginalHeight();
 				y = bottom;
-				addRecipes(found, key, startsOpen.test(i / PARTS), showTools);
+				addRecipes(found, key, startsOpen.test(i / PARTS), showTools, skill != GuideSkill.HERBLORE.getId());
 				final int extra = y + BOTTOM_PADDING - bottom;
 				background.setOriginalHeight(background.getOriginalHeight() + extra);
 				background.revalidate();
@@ -221,7 +227,7 @@ class MaterialRows
 		}
 	}
 
-	private void addRecipes(List<Recipe> found, String key, boolean startsOpen, boolean showTools)
+	private void addRecipes(List<Recipe> found, String key, boolean startsOpen, boolean showTools, boolean showSteps)
 	{
 		final int makes = found.get(0).getMakes();
 		final boolean sameMakes = found.stream().allMatch(recipe -> recipe.getMakes() == makes);
@@ -261,6 +267,44 @@ class MaterialRows
 				addTools(recipe, showTools);
 			}
 		}
+		if (showSteps && found.get(0).getLabel().isEmpty())
+		{
+			bankRecipes.find(key).stream().findFirst().ifPresent(recipe -> addSteps(recipe, key, amount, showTools));
+		}
+	}
+
+	/** How to make the materials themselves, which is closed until the player opens it. */
+	private void addSteps(BankRecipe recipe, String key, int amount, boolean showTools)
+	{
+		if (recipe.getSteps().isEmpty() || !addHeader("How to make the materials", key + "|steps", false))
+		{
+			return;
+		}
+		left += INDENT;
+		final Map<Integer, Long> needed = new HashMap<>();
+		addNeeded(needed, recipe.getMaterials(), (amount + recipe.getMakes() - 1) / recipe.getMakes());
+		final Set<Integer> tools = new LinkedHashSet<>();
+		for (BankRecipe.Step step : recipe.getSteps())
+		{
+			final int number = (int) Math.min(Integer.MAX_VALUE, needed.getOrDefault(step.getItem(), 0L));
+			final List<Recipe.Material> materials = new ArrayList<>();
+			for (BankRecipe.Material material : step.getMaterials())
+			{
+				materials.add(new Recipe.Material(material.getItems().stream().map(item -> new Recipe.Option(item, null))
+					.collect(Collectors.toList()), material.getQuantity()));
+			}
+			addMaterials(new Recipe("", step.getMakes(), materials, List.of()), itemName.apply(step.getItem())
+				+ (amount == 0 && step.getMakes() > 1 ? " (makes " + step.getMakes() + "):" : ":"), number);
+			addNeeded(needed, step.getMaterials(), ((long) number + step.getMakes() - 1) / step.getMakes());
+			step.getTools().forEach(tool -> tools.add(tool.getItems().get(0)));
+		}
+		addTools(new Recipe("", 1, List.of(), new ArrayList<>(tools)), showTools);
+		left -= INDENT;
+	}
+
+	private static void addNeeded(Map<Integer, Long> needed, List<BankRecipe.Material> materials, long times)
+	{
+		materials.forEach(material -> needed.merge(material.getItems().get(0), material.getQuantity() * times, Long::sum));
 	}
 
 	/** @return whether what is below it is open */
