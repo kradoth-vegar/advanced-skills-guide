@@ -73,6 +73,28 @@ public class BankRecipesTest
 	{
 		assertEquals(List.of(KWUARM_UNF, LIMPWURT, KWUARM, VIAL), items(BankLayout.of(strength(), true, 0, i -> false, "")));
 		assertEquals(List.of(KWUARM_UNF, LIMPWURT, KWUARM, GRIMY_KWUARM, VIAL),
-			items(BankLayout.of(strength(), true, 0, i -> true, "")));
+			items(BankLayout.of(strength(), false, 0, i -> true, "")));
+	}
+
+	@Test
+	public void showsBagsOnlyIfTheyAreInTheBank() throws IOException
+	{
+		final int openPouch = 29998;
+		final List<Integer> without = items(BankLayout.of(strength(), true, 0, i -> false, ""));
+		assertTrue(without.stream().noneMatch(item -> item == 29996 || item == openPouch));
+		final BankLayout with = BankLayout.of(strength(), true, 0, i -> i == openPouch, "");
+		assertEquals(List.of(KWUARM_UNF, LIMPWURT, KWUARM, VIAL, openPouch), items(with));
+		assertEquals("Tools", with.getHeadings().get(2).getText());
+		assertEquals(without, items(BankLayout.of(strength(), false, 0, i -> i == openPouch, "")));
+	}
+
+	@Test
+	public void bagsAreWhereTheyAreOfUse() throws IOException
+	{
+		final BankRecipes recipes = BankRecipes.load();
+		assertEquals(List.of(12019, 24480), recipes.find(Recipes.key(GuideSkill.SMITHING.getId(), "30", "Steel")).get(0)
+			.getHelpers().get(0).getItems());
+		assertEquals(List.of(), recipes.find(Recipes.key(GuideSkill.HERBLORE.getId(), "15", "Serum 207")).get(0).getHelpers());
+		assertEquals(5, recipes.find(Recipes.key(GuideSkill.RUNECRAFT.getId(), "65", "Death runes")).get(0).getHelpers().size());
 	}
 }

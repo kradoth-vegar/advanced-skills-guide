@@ -6,9 +6,10 @@ usage: build_bank_recipes.py <materials.tsv from build_materials.py> <recipes.js
 Adds what matters when taking things out of the bank: essence and talismans for runes, the herb and vial of water for
 unfinished potions, and the other tools that work just as well.
 
-One line per recipe: skill, level, name, label, makes, materials, tools, from, icon
+One line per recipe: skill, level, name, label, makes, materials, tools, from, icon, helpers
 A material is item:quantity, with | between items of which one is needed. "from" is item>materials, for a material that
-can be made on the spot. "icon" is the potion, as the skill guide shows an ingredient instead.
+can be made on the spot. "icon" is the potion, as the skill guide shows an ingredient instead. "helpers" are bags and
+pouches that save trips to the bank, which only show for players who have them.
 """
 import json
 import re
@@ -27,6 +28,49 @@ TOOLS = {"2347": "2347|25644|29775", "8794": "8794|9625|24880", "946": "946|3104
 # The costume needle replaces both the needle and the thread
 THREAD, NEEDLE, COSTUME_NEEDLE = "1734", "1733", "29920"
 VIAL, COCONUT_MILK = 227, 5935
+
+# What the reagent pouch gives from the inside. It also holds ashes, but those have to be taken out.
+REAGENTS = {221, 235, 225, 223, 1975, 239, 2152, 9736, 231, 2970, 241, 6049, 245, 3138, 6051, 6693, 21975, 9018, 247, 10111,
+            27272, 10937, 6018, 7650, 29993, 6016, 11324, 11326, 30800, 31569, 32357}
+REAGENT_POUCH, COAL_BAG, PLANK_SACK = "29996|29998", "12019|24480", "24882"
+RUNE_POUCH = "27281|27509|12791|24416"
+ESSENCE_POUCHES = "5509,5510|5511,5512|5513,5514|5515,26784|26786"
+LOG_BASKET = "28143|28145|28140|28142"
+SEED_BOX, COMPOST_BUCKET = "13639|24482", "22997|22994"
+COAL, PURE_ESSENCE = 453, 7936
+PLANKS = {960, 8778, 8780, 8782, 31432, 31435, 31438}
+GEMS, SEMIPRECIOUS_GEMS = {1617, 1619, 1621, 1623, 1631}, {1625, 1627, 1629}
+GEM_BAG, SEMIPRECIOUS_GEM_BAG = "33393|33395|12020|24481", "33393|33395|33390|33392|33387|33389|33384|33386"
+# Raids, coral, and seeds that need no compost or are not planted from the seed box
+NO_COMPOST = {13657, 22875, 23659, 22881, 22883, 22885, 31511, 31513, 31515}
+RAID_SEEDS = {20903, 20906, 20909, 13423, 13424, 13425}
+
+
+def helpers(skill, name, materials, names):
+    """The bags and pouches that are of use for a recipe."""
+    used = {int(i) for m in materials.split(",") if m for i in m.split(":")[0].split("|")}
+    called = [names.get(i, "").lower() for i in used]
+    if skill == "9" and used & REAGENTS:
+        return REAGENT_POUCH
+    if skill == "14" and COAL in used:
+        return COAL_BAG
+    if skill in ("22", "24") and used & PLANKS:
+        return PLANK_SACK
+    if skill == "4" and any(n.endswith(" rune") for n in called):
+        return RUNE_POUCH
+    if skill == "12" and name.endswith(" runes") and PURE_ESSENCE in used:
+        return ESSENCE_POUCHES
+    if skill == "11" and name.startswith("Cut ") and used & GEMS:
+        return GEM_BAG
+    if skill == "11" and name.startswith("Cut ") and used & SEMIPRECIOUS_GEMS:
+        return SEMIPRECIOUS_GEM_BAG
+    if skill in ("17", "19") and any(n.endswith("logs") for n in called):
+        return LOG_BASKET
+    if skill == "21" and not used & RAID_SEEDS:
+        seeds = any(n.endswith((" seed", " spore", " frag")) for n in called)
+        compost = (seeds or any(n.endswith(" sapling") for n in called)) and not used & NO_COMPOST
+        return ",".join(([SEED_BOX] if seeds else []) + ([COMPOST_BUCKET] if compost else []))
+    return ""
 
 
 def item_names(dump):
@@ -100,8 +144,9 @@ def main():
 
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write("# Recipes for skill guide entries. Recipe data: OSRS Wiki contributors, CC BY-NC-SA 3.0\n")
-        f.writelines("\t".join(r) + "\n" for r in out)
+        f.writelines("\t".join(r + (helpers(r[0], r[2], r[5], names),)) + "\n" for r in out)
     print(len(out), "recipes,", sum(1 for r in out if r[7]), "with an unfinished potion; paints", paints, "nails", nails)
 
 
-main()
+if __name__ == "__main__":
+    main()

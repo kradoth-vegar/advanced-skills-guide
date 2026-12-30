@@ -42,7 +42,7 @@ class BankRecipes
 	{
 		final int split = fields[7].indexOf('>');
 		recipes.computeIfAbsent(Recipes.key(Integer.parseInt(fields[0]), fields[1], fields[2]), k -> new ArrayList<>())
-			.add(new BankRecipe(fields[3], Integer.parseInt(fields[4]), materials(fields[5]), materials(fields[6]),
+			.add(new BankRecipe(fields[3], Integer.parseInt(fields[4]), materials(fields[5]), materials(fields[6]), materials(fields[9]),
 				split < 0 ? -1 : Integer.parseInt(fields[7].substring(0, split)), materials(fields[7].substring(split + 1)),
 				fields[8].isEmpty() ? -1 : Integer.parseInt(fields[8])));
 	}

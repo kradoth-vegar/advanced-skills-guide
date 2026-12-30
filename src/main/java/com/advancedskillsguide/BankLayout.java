@@ -124,7 +124,9 @@ class BankLayout
 		y = add("Or make the " + madeName + " from", recipe.getMadeFrom(), false, y, shown, headings, cells);
 		if (showTools)
 		{
-			y = add("Tools", recipe.getTools(), true, y, shown, headings, cells);
+			final List<BankRecipe.Material> tools = new ArrayList<>(recipe.getTools());
+			recipe.getHelpers().stream().filter(helper -> helper.getItems().stream().anyMatch(shown::test)).forEach(tools::add);
+			y = add("Tools", tools, true, y, shown, headings, cells);
 		}
 		return new BankLayout(headings, cells, y);
 	}

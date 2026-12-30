@@ -17,6 +17,8 @@ class BankRecipe
 	List<Material> materials;
 	/** Items that are needed but not used up. */
 	List<Material> tools;
+	/** Items that save trips to the bank, such as a coal bag. They are not needed, so they only show if they are in the bank. */
+	List<Material> helpers;
 	/** The material that can be made on the spot, or -1. */
 	int madeItem;
 	/** What to make that material from. */

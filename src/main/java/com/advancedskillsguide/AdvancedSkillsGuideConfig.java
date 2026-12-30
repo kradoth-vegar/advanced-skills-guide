@@ -152,7 +152,7 @@ public interface AdvancedSkillsGuideConfig extends Config
 	@ConfigItem(
 		keyName = "bankShowTools",
 		name = "Show tools",
-		description = "Also show the tools you need but do not use up, such as a hammer or a mould",
+		description = "Also show the tools you need but do not use up, such as a hammer or a mould,<br>and bags that help if you have them, such as a coal bag or a reagent pouch",
 		position = 3,
 		section = BANK_SECTION
 	)

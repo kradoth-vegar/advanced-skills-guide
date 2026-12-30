@@ -10,9 +10,11 @@ import lombok.Value;
 import net.runelite.api.Client;
 import net.runelite.api.FontID;
 import net.runelite.api.FontTypeFace;
+import net.runelite.api.Point;
 import net.runelite.api.ScriptEvent;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.SpriteID;
+import net.runelite.api.widgets.ItemQuantityMode;
 import net.runelite.api.widgets.JavaScriptCallback;
 import net.runelite.api.widgets.Widget;
 import net.runelite.api.widgets.WidgetTextAlignment;
@@ -120,6 +122,11 @@ class BankWindow
 	@Getter
 	private int lastRow;
 	private int thumbHeight;
+	private int firstRow;
+	/** Whether the player holds the scrollbar. It follows the mouse until they let go, also next to it. */
+	private boolean scrolling;
+	/** Where on the thumb the player holds it. */
+	private int grabbedAt;
 	private boolean hidden;
 
 	/** A row of the list: the title of a section, or up to two things to make. */
@@ -158,7 +165,6 @@ class BankWindow
 		target = parent.createChild(-1, WidgetType.RECTANGLE).setTextColor(ORANGE).setHidden(true);
 		track = parent.createChild(-1, WidgetType.RECTANGLE).setFilled(true).setTextColor(0).setOpacity(OPACITY);
 		track.setOnClickListener((JavaScriptCallback) this::onTrack);
-		track.setOnHoldListener((JavaScriptCallback) this::onTrack);
 		track.setOnScrollWheelListener((JavaScriptCallback) this::onWheel);
 		track.setHasListener(true);
 		thumb = parent.createChild(-1, WidgetType.GRAPHIC).setSpriteId(SpriteID.ScrollbarDraggerV2.MIDDLE);
@@ -556,14 +562,20 @@ class BankWindow
 		return (cell.isAlternative() ? "or " : "") + "x" + format(cell.getQuantity());
 	}
 
-	/** Something that is not in the bank, so there is no item to show there. */
+	/** Something that is not in the bank itself, so there is no item to show there. */
 	private void drawMissing(BankLayout.Cell cell, int x, int y)
 	{
 		final BankEntry maker = index.findMaker(cell.getItemId());
 		rectangles.next(x, y, BankLayout.ITEM_WIDTH, BankLayout.ITEM_HEIGHT).setTextColor(0).setOpacity(215);
-		final Widget item = graphics.nextItem(x, y, cell.getItemId(), 150);
+		final long stored = ownedItems.countInPotionStorage(cell.getItemId());
+		final Widget item = graphics.nextItem(x, y, cell.getItemId(), stored > 0 ? 0 : 150);
+		if (stored > 0)
+		{
+			item.setItemQuantity((int) Math.min(stored, Integer.MAX_VALUE));
+			item.setItemQuantityMode(ItemQuantityMode.ALWAYS);
+		}
 		item.setName("<col=ff9040>" + itemName.apply(cell.getItemId()) + "</col>");
-		item.setAction(0, maker == null ? "Not in your bank:" : "How to make");
+		item.setAction(0, maker != null ? "How to make" : stored > 0 ? "In your potion storage:" : "Not in your bank:");
 		item.setOnOpListener((JavaScriptCallback) e ->
 		{
 			if (maker != null)
@@ -580,6 +592,7 @@ class BankWindow
 
 	private void drawScrollbar(int areaTop, int firstRow, int shownRows, int rows)
 	{
+		this.firstRow = firstRow;
 		final int x = right - SCROLLBAR_WIDTH;
 		final int height = bottom - areaTop;
 		WidgetPool.place(track, x, areaTop, SCROLLBAR_WIDTH, height);
@@ -591,11 +604,45 @@ class BankWindow
 
 	private void onTrack(ScriptEvent event)
 	{
+		final int onThumb = event.getMouseY() - (thumb.getRelativeY() - track.getRelativeY());
+		// Next to the thumb, its middle goes to the mouse
+		grabbedAt = onThumb >= 0 && onThumb < thumbHeight ? onThumb : thumbHeight / 2;
+		scrolling = true;
+		scrollTo(event.getMouseY());
+	}
+
+	/** Scrolls along with the mouse while the player holds the scrollbar. */
+	void trackScroll()
+	{
+		if (!scrolling)
+		{
+			return;
+		}
+		if (hidden || track.isSelfHidden() || client.getMouseCurrentButton() == 0)
+		{
+			scrolling = false;
+			return;
+		}
+		final Point origin = track.getCanvasLocation();
+		final Point mouse = client.getMouseCanvasPosition();
+		// The mouse has no position outside the game
+		if (origin != null && mouse != null && mouse.getX() >= 0 && mouse.getY() >= 0)
+		{
+			scrollTo(mouse.getY() - origin.getY());
+		}
+	}
+
+	/** @param y of the mouse on the track */
+	private void scrollTo(int y)
+	{
 		final int room = track.getHeight() - thumbHeight;
 		if (lastRow > 0 && room > 0)
 		{
-			final int row = Math.round((event.getMouseY() - thumbHeight / 2f) * lastRow / room);
-			listener.onScroll(Math.max(0, Math.min(row, lastRow)));
+			final int row = Math.max(0, Math.min(Math.round((float) (y - grabbedAt) * lastRow / room), lastRow));
+			if (row != firstRow)
+			{
+				listener.onScroll(row);
+			}
 		}
 	}
 

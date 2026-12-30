@@ -73,6 +73,9 @@ Click something to see only its materials and tools. They are the items in your 
 - Below each material is how many you need. What you do not have is faded. Click it to see how to make it, if you can.
 - Potions also show the herb and the vial of water for the unfinished potion, and runes show the essence and the talisman
   or tiara.
+- Bags and pouches that save you trips show among the tools if they are in your bank: the reagent pouch, coal bag, plank
+  sack, gem bags, log basket, essence pouches, rune pouch, seed box and bottomless compost bucket. What is inside them is
+  not counted.
 - A costume needle, jeweller's chisel, fletching knife, crystal saw and Imcando hammer count as the tools they replace.
 
 ![The materials for a Prayer restore potion in the bank](docs/bank_materials.png)
@@ -95,7 +98,8 @@ If you only want the skill guide, turn off **Show skills in the bank** in the se
 - Entries without materials are not made from anything, or the materials are not known yet. Please open an issue if
   something is missing or wrong.
 - Levels in the bank include boosts.
-- Potions in the potion storage are not counted. Close it before you open the skills in your bank.
+- Potions in the potion storage count as yours, but you withdraw them there. Close it before you open the skills in your
+  bank.
 - The materials are part of the plugin. It makes no network requests.
 
 ## Credits

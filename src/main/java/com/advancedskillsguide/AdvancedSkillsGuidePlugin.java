@@ -22,6 +22,7 @@ import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.ScriptPostFired;
 import net.runelite.api.events.ScriptPreFired;
+import net.runelite.api.events.VarbitChanged;
 import net.runelite.api.events.WidgetClosed;
 import net.runelite.api.events.WidgetLoaded;
 import net.runelite.api.gameval.InterfaceID;
@@ -374,8 +375,19 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	}
 
 	@Subscribe
+	public void onVarbitChanged(VarbitChanged event)
+	{
+		ownedItems.onVarpChanged(event.getVarpId());
+	}
+
+	@Subscribe
 	public void onClientTick(ClientTick event)
 	{
+		if (ownedItems.updatePotions())
+		{
+			ownedChanged = true;
+			bankSkills.redraw();
+		}
 		final boolean open = isOpen();
 		searchable = open && config.showSearch();
 		if (!open)

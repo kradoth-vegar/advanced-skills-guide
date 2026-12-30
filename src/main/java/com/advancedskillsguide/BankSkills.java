@@ -3,12 +3,14 @@ package com.advancedskillsguide;
 import java.awt.event.KeyEvent;
 import java.io.IOException;
 import java.util.ArrayDeque;
+import java.util.Collection;
 import java.util.Deque;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.IntFunction;
+import java.util.stream.Stream;
 import javax.inject.Inject;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
@@ -333,7 +335,8 @@ class BankSkills implements BankWindow.Listener
 		final int item = itemManager.canonicalize(bankItem);
 		return recipe.getMaterials().stream().anyMatch(material -> material.getItems().contains(item))
 			|| recipe.getMadeFrom().stream().anyMatch(material -> material.getItems().contains(item))
-			|| config.bankShowTools() && recipe.getTools().stream().anyMatch(tool -> tool.getItems().contains(item));
+			|| config.bankShowTools() && Stream.of(recipe.getTools(), recipe.getHelpers()).flatMap(Collection::stream)
+			.anyMatch(tool -> tool.getItems().contains(item));
 	}
 
 	@Subscribe(priority = LAST)
@@ -642,6 +645,7 @@ class BankSkills implements BankWindow.Listener
 		if (visible)
 		{
 			trackDrag();
+			window.trackScroll();
 		}
 		else
 		{
@@ -937,6 +941,12 @@ class BankSkills implements BankWindow.Listener
 	}
 
 	// ---- Other events
+
+	/** What the player has is not the same any more. */
+	void redraw()
+	{
+		dirty = true;
+	}
 
 	@Subscribe
 	public void onItemContainerChanged(ItemContainerChanged event)
