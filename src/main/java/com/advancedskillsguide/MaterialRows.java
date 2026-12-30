@@ -80,6 +80,11 @@ class MaterialRows
 
 		/** The player wants to know how to make a material. */
 		void onShowMaker(GuideEntry entry);
+
+		/** Whether the bank can show the materials of an entry. */
+		boolean canShowInBank(String key);
+
+		void onShowInBank(String key);
 	}
 
 	MaterialRows(Client client, Recipes recipes, IntFunction<String> itemName, GuideIndex index, OwnedItems ownedItems, Listener listener)
@@ -267,8 +272,18 @@ class MaterialRows
 		final Widget area = list.createChild(-1, WidgetType.RECTANGLE).setFilled(true).setTextColor(WHITE).setOpacity(255);
 		area.setName("<col=ff981f>" + title + "</col>");
 		area.setAction(0, open ? "Hide" : "Show");
+		if (listener.canShowInBank(entryKey))
+		{
+			area.setAction(1, "Show in bank");
+		}
 		area.setOnOpListener((JavaScriptCallback) e ->
 		{
+			// Counted from 1
+			if (e.getOp() == 2)
+			{
+				listener.onShowInBank(entryKey);
+				return;
+			}
 			if (!toggled.remove(key))
 			{
 				toggled.add(key);

@@ -1,10 +1,11 @@
 src/main/resources/com/advancedskillsguide/materials.tsv
+src/main/resources/com/advancedskillsguide/bank_recipes.tsv
 
-The facts in this file come from the OSRS Wiki (https://oldschool.runescape.wiki), by its contributors, licensed under
+The facts in these files come from the OSRS Wiki (https://oldschool.runescape.wiki), by its contributors, licensed under
 CC BY-NC-SA 3.0 (https://creativecommons.org/licenses/by-nc-sa/3.0/). They were selected, matched to the entries of the
-skill guide and converted to another format. The file is shared under the same license.
+skill guide and converted to another format. The files are shared under the same license.
 
-It was made from a recipes.json that is distributed under this license:
+They were made from a recipes.json that is distributed under this license:
 
 BSD 2-Clause License
 

@@ -31,6 +31,12 @@ class GuideIndex
 		this.itemName = itemName;
 	}
 
+	List<GuideEntry> getEntries()
+	{
+		load();
+		return entries;
+	}
+
 	/** The entries that have all the words, with those that only have them among their materials last. */
 	List<GuideEntry> search(String query, int limit)
 	{

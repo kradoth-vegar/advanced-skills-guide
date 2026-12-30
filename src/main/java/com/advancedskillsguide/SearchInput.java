@@ -12,12 +12,15 @@ import net.runelite.client.game.chatbox.ChatboxTextInput;
 class SearchInput extends ChatboxTextInput
 {
 	private final ChatboxPanelManager chatboxPanelManager;
+	private final boolean consumeEscape;
 	private final Runnable onEscape;
 
-	SearchInput(ChatboxPanelManager chatboxPanelManager, ClientThread clientThread, Runnable onEscape)
+	/** @param consumeEscape whether to keep Esc from closing the window of the game as well */
+	SearchInput(ChatboxPanelManager chatboxPanelManager, ClientThread clientThread, boolean consumeEscape, Runnable onEscape)
 	{
 		super(chatboxPanelManager, clientThread);
 		this.chatboxPanelManager = chatboxPanelManager;
+		this.consumeEscape = consumeEscape;
 		this.onEscape = onEscape;
 	}
 
@@ -25,7 +28,7 @@ class SearchInput extends ChatboxTextInput
 	protected void update()
 	{
 		ChatboxHint.draw(chatboxPanelManager.getContainerWidget(), getPrompt(),
-			"Enter: keep the results - Esc: clear the search");
+			consumeEscape ? "Enter: keep the results - Esc: clear the search" : "Enter: keep the results");
 	}
 
 	@Override
@@ -34,7 +37,10 @@ class SearchInput extends ChatboxTextInput
 		switch (e.getKeyCode())
 		{
 			case KeyEvent.VK_ESCAPE:
-				e.consume();
+				if (consumeEscape)
+				{
+					e.consume();
+				}
 				onEscape.run();
 				return;
 			case KeyEvent.VK_UP:

@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.IntFunction;
 import javax.inject.Inject;
+import lombok.extern.slf4j.Slf4j;
 import net.runelite.api.ChatMessageType;
 import net.runelite.api.Client;
 import net.runelite.api.GameState;
@@ -37,15 +38,19 @@ import net.runelite.client.game.ItemManager;
 import net.runelite.client.game.chatbox.ChatboxPanelManager;
 import net.runelite.client.input.KeyManager;
 import net.runelite.client.plugins.Plugin;
+import net.runelite.client.plugins.PluginDependency;
 import net.runelite.client.plugins.PluginDescriptor;
+import net.runelite.client.plugins.banktags.BankTagsPlugin;
 import net.runelite.client.util.HotkeyListener;
 
+@Slf4j
 @PluginDescriptor(
 	name = "Advanced Skills Guide",
 	internalName = "advanced-skills-guide",
-	description = "Switch between all skills inside the skill guide, search them all, and see the materials needed for what you can make",
-	tags = {"skill", "skills", "guide", "materials", "ingredients", "recipe", "craft", "crafting", "smithing", "cooking", "herblore", "fletching", "construction", "sailing", "runes", "level", "unlocks", "search"}
+	description = "All skill guides in one window with materials and search, and a skill menu in your bank with everything you can make, to withdraw the materials",
+	tags = {"skill", "skills", "skilling", "guide", "bank", "banking", "withdraw", "materials", "ingredients", "recipe", "recipes", "craft", "crafting", "smithing", "cooking", "herblore", "potion", "potions", "fletching", "construction", "runecraft", "runecrafting", "magic", "spells", "runes", "farming", "firemaking", "prayer", "sailing", "level", "unlocks", "search"}
 )
+@PluginDependency(BankTagsPlugin.class)
 public class AdvancedSkillsGuidePlugin extends Plugin
 {
 	/** [clientscript,skill_guide_v2_init](skill, tab, first level, last level) */
@@ -92,6 +97,10 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	@Inject
 	private AdvancedSkillsGuideConfig config;
 
+	@Inject
+	private BankSkills bankSkills;
+
+	private IntFunction<String> itemName;
 	private SkillPicker skillPicker;
 	private MaterialRows materialRows;
 	private GuideIndex index;
@@ -155,7 +164,7 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	{
 		skillPicker = new SkillPicker(client, this::pick);
 		final Recipes recipes = Recipes.load();
-		final IntFunction<String> itemName = id -> itemManager.getItemComposition(id).getMembersName();
+		itemName = id -> itemManager.getItemComposition(id).getMembersName();
 		index = new GuideIndex(client, recipes, itemName);
 		ownedItems = new OwnedItems(client, itemManager);
 		materialRows = new MaterialRows(client, recipes, itemName, index, ownedItems, new MaterialRows.Listener()
@@ -177,12 +186,25 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 			{
 				goTo(entry);
 			}
+
+			@Override
+			public boolean canShowInBank(String key)
+			{
+				return bankSkills.canShow(key);
+			}
+
+			@Override
+			public void onShowInBank(String key)
+			{
+				bankSkills.showNext(key);
+			}
 		});
 		searchResults = new SearchResults(client, this::goTo);
 		replacement = new GuideReplacement(client, this::pick);
 		keyManager.registerKeyListener(searchHotkey);
 		active = true;
 		toldAboutOldGuide = false;
+		updateBankSkills();
 		clientThread.invokeLater(this::rebuild);
 	}
 
@@ -191,6 +213,7 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	{
 		active = false;
 		searchable = false;
+		bankSkills.stop();
 		keyManager.unregisterKeyListener(searchHotkey);
 		final SkillPicker picker = skillPicker;
 		clientThread.invokeLater(() ->
@@ -391,8 +414,9 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	@Subscribe
 	public void onConfigChanged(ConfigChanged event)
 	{
-		if (AdvancedSkillsGuideConfig.GROUP.equals(event.getGroup()))
+		if (AdvancedSkillsGuideConfig.GROUP.equals(event.getGroup()) && !BankSkills.isOwnSetting(event.getKey()))
 		{
+			updateBankSkills();
 			clientThread.invokeLater(() ->
 			{
 				if (!config.showSearch())
@@ -401,6 +425,23 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 				}
 				rebuild();
 			});
+		}
+	}
+
+	private void updateBankSkills()
+	{
+		if (!config.showInBank())
+		{
+			bankSkills.stop();
+			return;
+		}
+		try
+		{
+			bankSkills.start(index, ownedItems, itemName);
+		}
+		catch (IOException e)
+		{
+			log.warn("The recipes for the bank could not be read", e);
 		}
 	}
 
@@ -446,7 +487,7 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 		{
 			return;
 		}
-		final SearchInput input = new SearchInput(chatboxPanelManager, clientThread,
+		final SearchInput input = new SearchInput(chatboxPanelManager, clientThread, true,
 			() -> clientThread.invokeLater(this::clearSearch));
 		input.prompt("Type to search all skill guides")
 			.value(query)

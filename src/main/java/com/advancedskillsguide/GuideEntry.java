@@ -19,6 +19,12 @@ class GuideEntry
 
 	/** Identifies the entry, see {@link Recipes#key}. */
 	String key;
+	/** The first line of the text. */
+	String getName()
+	{
+		return key.substring(key.indexOf('|', key.indexOf('|') + 1) + 1).replaceAll("<[^>]*>", "");
+	}
+
 	/** In lower case, for the search. */
 	String searchText;
 	String materialText;

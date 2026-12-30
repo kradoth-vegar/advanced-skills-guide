@@ -31,6 +31,8 @@ class OwnedItems
 		{VarbitID.RUNE_POUCH_TYPE_6, VarbitID.RUNE_POUCH_QUANTITY_6},
 	};
 
+	private static final int USES_OF_THREAD = 5;
+
 	private final Client client;
 	private final ItemManager itemManager;
 
@@ -87,7 +89,38 @@ class OwnedItems
 		return total;
 	}
 
-	private long count(int itemId)
+	/** How many times there is enough for the whole recipe, counting what a part can be made from. */
+	long countMakeable(BankRecipe recipe)
+	{
+		long times = Long.MAX_VALUE;
+		for (BankRecipe.Material material : recipe.getMaterials())
+		{
+			if (material.getItems().contains(BankRecipe.COSTUME_NEEDLE) && count(BankRecipe.COSTUME_NEEDLE) > 0)
+			{
+				// It takes no thread
+				continue;
+			}
+			long owned = count(material);
+			if (material.getItems().contains(ItemID.THREAD))
+			{
+				owned *= USES_OF_THREAD;
+			}
+			if (material.getItems().contains(recipe.getMadeItem()))
+			{
+				owned += recipe.getMadeFrom().stream().mapToLong(part -> count(part) / part.getQuantity()).min().orElse(0);
+			}
+			times = Math.min(times, owned / material.getQuantity());
+		}
+		return times == Long.MAX_VALUE ? 0 : times * recipe.getMakes();
+	}
+
+	/** Of the item there is most of, as they can not always be mixed. */
+	private long count(BankRecipe.Material material)
+	{
+		return material.getItems().stream().mapToLong(this::count).max().orElse(0);
+	}
+
+	long count(int itemId)
 	{
 		if (inventory == null)
 		{
