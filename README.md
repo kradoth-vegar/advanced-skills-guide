@@ -62,6 +62,8 @@ Click the button on the edge of your bank to open the skills. In fixed mode it i
 Pick a skill to see everything you can make with it. Green means that you have the level, red that you do not. It also says
 how many you can make with what you have. Click the title of a section to hide it.
 
+![What can be made with Herblore: green with the level for it, red without](docs/bank_list.png)
+
 The search bar, or **Ctrl+F**, searches all skills by name, skill, section and material.
 
 ### Withdraw the materials
