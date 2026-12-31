@@ -14,6 +14,7 @@ import java.util.stream.Collectors;
 import net.runelite.api.Client;
 import net.runelite.api.FontID;
 import net.runelite.api.FontTypeFace;
+import net.runelite.api.Point;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.widgets.ItemQuantityMode;
 import net.runelite.api.widgets.JavaScriptCallback;
@@ -62,6 +63,8 @@ class MaterialRows
 
 	/** The headers that the player has clicked, which are the other way around from how they start. */
 	private final Set<String> toggled = new HashSet<>();
+
+	private final WikiLinks links = new WikiLinks();
 
 	private Widget list;
 	/** Where the next material goes. */
@@ -133,6 +136,48 @@ class MaterialRows
 	int getPosition(String key)
 	{
 		return positions.getOrDefault(key, -1);
+	}
+
+	/** Before the list is built again. */
+	void clearLinks()
+	{
+		links.clear();
+	}
+
+	/**
+	 * @param skillOf the skill of each entry
+	 * @return the material or the entry at the point, or null
+	 */
+	WikiLinks.Page findPage(Point point, IntUnaryOperator skillOf)
+	{
+		final Widget shown = client.getWidget(InterfaceID.SkillGuideV2.LIST);
+		final Widget[] parts = shown == null ? null : shown.getChildren();
+		if (parts == null || !WikiLinks.contains(shown, point))
+		{
+			return null;
+		}
+		final WikiLinks.Page material = links.find(point);
+		if (material != null)
+		{
+			return material;
+		}
+		for (int i = 0; i + PARTS <= parts.length && isEntry(parts, i); i += PARTS)
+		{
+			if (WikiLinks.contains(parts[i], point))
+			{
+				final GuideEntry entry = index.get(Recipes.key(skillOf.applyAsInt(i / PARTS), parts[i + 1].getText(), parts[i + 3].getText()));
+				return entry == null ? null : pageOf(entry);
+			}
+		}
+		return null;
+	}
+
+	private WikiLinks.Page pageOf(GuideEntry entry)
+	{
+		// The skill guide shows an ingredient for potions
+		final int made = bankRecipes.find(entry.getKey()).stream().findFirst().map(BankRecipe::getIcon).orElse(-1);
+		return made < 0 ? WikiLinks.Page.of(entry.getSkill(), entry.getName(), entry.getItemId(), entry.getSprite() != null)
+			: new WikiLinks.Page(made, entry.getName());
 	}
 
 	/** Whether the list looks different when the player gets or loses items. */
@@ -474,6 +519,9 @@ class MaterialRows
 		final int height = width > room ? LINE_HEIGHT + TEXT_LINE_HEIGHT : LINE_HEIGHT;
 		SkillPicker.place(icon, x, y + (height - ICON_HEIGHT) / 2, ICON_WIDTH, ICON_HEIGHT);
 		SkillPicker.place(label, x + ICON_WIDTH + ICON_GAP, y, Math.min(width, room), height);
+		final WikiLinks.Page page = new WikiLinks.Page(itemId, itemName.apply(itemId));
+		links.add(icon, page);
+		links.add(label, page);
 		if (maker != null)
 		{
 			final Widget area = list.createChild(-1, WidgetType.RECTANGLE).setFilled(true).setTextColor(WHITE).setOpacity(255);

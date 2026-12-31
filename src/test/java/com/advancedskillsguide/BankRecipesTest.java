@@ -38,6 +38,27 @@ public class BankRecipesTest
 	}
 
 	@Test
+	public void bankedXpIsForEachTimeItIsMade() throws IOException
+	{
+		final BankRecipes recipes = BankRecipes.load();
+		// 15 at a time for 55 experience
+		final BankRecipe tar = recipes.find(Recipes.key(GuideSkill.HERBLORE.getId(), "39", "Tarromin tar")).get(0);
+		assertEquals(55, tar.getXp(15));
+		assertEquals(56980, tar.getXp(15540));
+		// 1.3 for each arrow
+		assertEquals(1300, recipes.find(Recipes.key(GuideSkill.FLETCHING.getId(), "1", "Bronze arrows")).get(0).getXp(1000));
+	}
+
+	@Test
+	public void wikiPages()
+	{
+		assertEquals("https://oldschool.runescape.wiki/w/Special:Lookup?type=item&id=10144&name=Tarromin%20tar",
+			new WikiLinks.Page(10144, "Tarromin tar").getUrl());
+		assertEquals("https://oldschool.runescape.wiki/w/Special:Search?search=Wind%20Strike&go=Go",
+			WikiLinks.Page.of(GuideSkill.MAGIC, "Wind Strike", 556, false).getUrl());
+	}
+
+	@Test
 	public void unfinishedPotionsCanBeMadeOnTheSpot() throws IOException
 	{
 		final BankRecipe recipe = strength();
@@ -141,7 +162,7 @@ public class BankRecipesTest
 		// Two of the material each need one of the same thing
 		final BankRecipe.Material shared = new BankRecipe.Material(List.of(3), 1);
 		final BankRecipe recipe = new BankRecipe("", 1, List.of(new BankRecipe.Material(List.of(1), 1), new BankRecipe.Material(List.of(2), 1)),
-			List.of(), List.of(), List.of(new BankRecipe.Step(1, 1, List.of(shared), List.of()), new BankRecipe.Step(2, 15, List.of(shared), List.of())), -1);
+			List.of(), List.of(), List.of(new BankRecipe.Step(1, 1, List.of(shared), List.of()), new BankRecipe.Step(2, 15, List.of(shared), List.of())), -1, 0);
 		assertEquals(0, Stock.countMakeable(recipe, item -> item == 3 ? 1 : 0));
 		// One of it makes fifteen of the second material
 		assertEquals(15, Stock.countMakeable(recipe, item -> item == 3 ? 16 : 0));

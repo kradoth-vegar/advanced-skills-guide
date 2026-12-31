@@ -20,6 +20,7 @@ import net.runelite.api.SoundEffectID;
 import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.ItemContainerChanged;
 import net.runelite.api.events.MenuEntryAdded;
+import net.runelite.api.events.MenuOpened;
 import net.runelite.api.events.MenuOptionClicked;
 import net.runelite.api.events.ScriptCallbackEvent;
 import net.runelite.api.events.ScriptPreFired;
@@ -116,6 +117,7 @@ class BankSkills implements BankWindow.Listener
 	private boolean loaded;
 
 	private BankArrangements arrangements;
+	private BankFavourites favourites;
 	private BankLayout layout;
 	/** The items of the layout that are in the bank. */
 	private final Set<Integer> placed = new HashSet<>();
@@ -190,6 +192,7 @@ class BankSkills implements BankWindow.Listener
 		this.itemName = itemName;
 		index = new BankIndex(guide, recipes, itemName);
 		arrangements = new BankArrangements(configManager);
+		favourites = new BankFavourites(configManager);
 		loaded = false;
 		dirty = true;
 		active = true;
@@ -240,7 +243,7 @@ class BankSkills implements BankWindow.Listener
 	/** Whether a setting is where this remembers something, and not something the player has changed. */
 	static boolean isOwnSetting(String key)
 	{
-		return AdvancedSkillsGuideConfig.BANK_PLACE_KEY.equals(key) || key.startsWith(BankArrangements.KEY_PREFIX);
+		return AdvancedSkillsGuideConfig.BANK_PLACE_KEY.equals(key) || BankFavourites.KEY.equals(key) || key.startsWith(BankArrangements.KEY_PREFIX);
 	}
 
 	/** @param key see {@link Recipes#key} */
@@ -566,7 +569,9 @@ class BankSkills implements BankWindow.Listener
 		{
 			return;
 		}
-		final BankEntry maker = index.findMaker(itemManager.canonicalize(event.getItemId()));
+		final int item = itemManager.canonicalize(event.getItemId());
+		WikiLinks.addToMenu(client, -1, new WikiLinks.Page(item, itemName.apply(item)));
+		final BankEntry maker = index.findMaker(item);
 		if (maker != null)
 		{
 			client.createMenuEntry(-1)
@@ -574,6 +579,17 @@ class BankSkills implements BankWindow.Listener
 				.setTarget(event.getTarget())
 				.setType(MenuAction.RUNELITE)
 				.onClick(e -> onMaker(maker));
+		}
+	}
+
+	@Subscribe
+	public void onMenuOpened(MenuOpened event)
+	{
+		final WikiLinks.Page page = searchable && window != null ? window.getLinks().find(client.getMouseCanvasPosition()) : null;
+		if (page != null)
+		{
+			// Above Cancel
+			WikiLinks.addToMenu(client, 1, page);
 		}
 	}
 
@@ -668,7 +684,7 @@ class BankSkills implements BankWindow.Listener
 			toggleButton.draw(infinite, universe, isShown());
 			if (visible)
 			{
-				window.draw(place, layout, placed);
+				window.draw(place, layout, placed, favourites.get());
 			}
 			else
 			{
@@ -874,6 +890,23 @@ class BankSkills implements BankWindow.Listener
 	{
 		client.playSoundEffect(SoundEffectID.UI_BOOP);
 		dirty = true;
+	}
+
+	@Override
+	public void onFavourite(BankEntry entry)
+	{
+		later(() ->
+		{
+			final boolean list = window != null && place.getEntry() == null && place.getQuery().isEmpty() && place.getSkill() != null;
+			final int before = list ? window.countFavouriteRows(place.getSkill(), favourites.get()) : 0;
+			favourites.toggle(entry);
+			if (list && place.getRow() > 0)
+			{
+				// Keeps what the player clicked under the mouse
+				onScroll(Math.max(0, place.getRow() + window.countFavouriteRows(place.getSkill(), favourites.get()) - before));
+			}
+			dirty = true;
+		});
 	}
 
 	@Override

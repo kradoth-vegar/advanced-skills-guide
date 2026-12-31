@@ -368,4 +368,5 @@ def main():
             print("==", s, [m for m in misses[s] if 0 < m[0] < 99 and m[1] != 0 and not (s in ("Sailing", "Construction") and m[1] < 5)])
 
 
-main()
+if __name__ == "__main__":
+    main()

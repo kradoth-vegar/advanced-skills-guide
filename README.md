@@ -62,6 +62,8 @@ Click the button on the edge of your bank to open the skills. In fixed mode it i
 Pick a skill to see everything you can make with it. Green means that you have the level, red that you do not. It also says
 how many you can make with what you have. Click the title of a section to hide it.
 
+Click the star of something to make it a favourite. Favourites are also at the top of the list of their skill.
+
 ![What can be made with Herblore: green with the level for it, red without](docs/bank_list.png)
 
 The search bar, or **Ctrl+F**, searches all skills by name, skill, section and material.
@@ -71,6 +73,9 @@ The search bar, or **Ctrl+F**, searches all skills by name, skill, section and m
 Click something to see only its materials and tools. They are the items in your bank, so you withdraw them as usual.
 
 - Below each material is how many you need. What you do not have is faded. Click it to see how to make it, if you can.
+- Below **Can make** is the experience for making all of that. It is only for the last step, and without bonuses such as
+  outfits. For Farming it is for planting, and for checking the health of trees and bushes. It is left out where it is not
+  known, such as for boat parts.
 - Below them is how to make the materials themselves, step by step. A dragonfruit pie also shows the pie shell, the pastry
   dough, and the flour and water for it. **Can make** counts all of it.
 - Potions also show the herb and the vial of water for the unfinished potion, and runes show the essence and the talisman
@@ -103,7 +108,9 @@ If you only want the skill guide, turn off **Show skills in the bank** in the se
 - Levels in the bank include boosts.
 - Potions in the potion storage count as yours, but you withdraw them there. Close it before you open the skills in your
   bank.
-- The materials are part of the plugin. It makes no network requests.
+- The materials are part of the plugin. It makes no network requests. **Wiki** opens the page in your browser.
+- Right-click something to make, or a material, and choose **Wiki** to open its page on the OSRS Wiki. This works in the
+  skill guide and in the bank.
 
 ## Credits
 

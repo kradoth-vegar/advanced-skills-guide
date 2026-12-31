@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.IntFunction;
+import java.util.stream.Collectors;
 import lombok.Getter;
 import lombok.Value;
 import net.runelite.api.Client;
@@ -48,9 +49,14 @@ class BankWindow
 	private static final int SKILL_ICON_SIZE = 25;
 	private static final int CARD_HEIGHT = 36;
 	private static final int SECTION_HEIGHT = 20;
+	private static final int STAR_SIZE = 14;
+	private static final int STAR_OPACITY = 150;
+	private static final int STAR_OPACITY_HOVERED = 40;
+	private static final String FAVOURITES = "Favourites";
 
 	private static final int MAX_RECTANGLES = 190;
-	private static final int MAX_GRAPHICS = 70;
+	/** An icon and a star for each. */
+	private static final int MAX_GRAPHICS = 190;
 	private static final int MAX_TEXTS = 170;
 
 	private static final int ORANGE = 0xff981f;
@@ -83,6 +89,8 @@ class BankWindow
 
 		void onSection();
 
+		void onFavourite(BankEntry entry);
+
 		void onBack();
 
 		void onSearch();
@@ -111,6 +119,8 @@ class BankWindow
 	/** Never shown, only for the width of texts. */
 	private final Widget measure;
 	private final SearchBar searchBar;
+	@Getter
+	private final WikiLinks links = new WikiLinks();
 
 	/** The sections the player has closed, by their skill and title. */
 	private final Set<String> closedSections;
@@ -128,6 +138,8 @@ class BankWindow
 	/** Where on the thumb the player holds it. */
 	private int grabbedAt;
 	private boolean hidden;
+	/** The keys of the entries that are also at the top. */
+	private Set<String> favourites = Set.of();
 
 	/** A row of the list: the title of a section, or up to two things to make. */
 	@Value
@@ -135,11 +147,17 @@ class BankWindow
 	{
 		BankEntry first;
 		BankEntry second;
-		boolean section;
+		/** The title of the section, or null for things to make. */
+		String title;
+
+		boolean isSection()
+		{
+			return title != null;
+		}
 
 		int getHeight()
 		{
-			return (section ? SECTION_HEIGHT : CARD_HEIGHT) + GAP;
+			return (isSection() ? SECTION_HEIGHT : CARD_HEIGHT) + GAP;
 		}
 	}
 
@@ -204,9 +222,11 @@ class BankWindow
 	/**
 	 * @param layout of the materials, or null if the place has none
 	 * @param placed the items of the layout that the bank shows itself
+	 * @param favourites the keys of the entries that are also at the top
 	 */
-	void draw(BankPlace place, BankLayout layout, Set<Integer> placed)
+	void draw(BankPlace place, BankLayout layout, Set<Integer> placed, Set<String> favourites)
 	{
+		this.favourites = favourites;
 		final Widget container = client.getWidget(InterfaceID.Bankmain.ITEMS_CONTAINER);
 		final Widget items = client.getWidget(InterfaceID.Bankmain.ITEMS);
 		final Widget scrollbar = client.getWidget(InterfaceID.Bankmain.SCROLLBAR);
@@ -260,6 +280,7 @@ class BankWindow
 
 	private void begin()
 	{
+		links.clear();
 		rectangles.begin();
 		graphics.begin();
 		texts.begin();
@@ -327,7 +348,7 @@ class BankWindow
 
 	private void drawSkill(BankPlace place)
 	{
-		final List<Row> rows = new ArrayList<>();
+		final List<Row> rows = favouriteRows(place.getSkill());
 		String section = null;
 		List<BankEntry> entries = new ArrayList<>();
 		for (BankEntry entry : index.of(place.getSkill()))
@@ -337,15 +358,39 @@ class BankWindow
 				addRows(rows, entries);
 				entries = new ArrayList<>();
 				section = entry.getSection();
-				rows.add(new Row(entry, null, true));
+				rows.add(new Row(entry, null, section));
 			}
-			if (!closedSections.contains(sectionKey(entry)))
+			if (!closedSections.contains(sectionKey(entry, section)))
 			{
 				entries.add(entry);
 			}
 		}
 		addRows(rows, entries);
 		drawList(rows, place.getRow(), false);
+	}
+
+	/** They are in their own section as well. */
+	private List<Row> favouriteRows(GuideSkill skill)
+	{
+		final List<Row> rows = new ArrayList<>();
+		final List<BankEntry> entries = index.of(skill).stream().filter(entry -> favourites.contains(entry.getKey()))
+			.collect(Collectors.toList());
+		if (!entries.isEmpty())
+		{
+			rows.add(new Row(entries.get(0), null, FAVOURITES));
+			if (!closedSections.contains(sectionKey(entries.get(0), FAVOURITES)))
+			{
+				addRows(rows, entries);
+			}
+		}
+		return rows;
+	}
+
+	/** How many rows the favourites take, which the rest of the list moves down by. */
+	int countFavouriteRows(GuideSkill skill, Set<String> favourites)
+	{
+		this.favourites = favourites;
+		return favouriteRows(skill).size();
 	}
 
 	private void drawResults(BankPlace place)
@@ -364,7 +409,7 @@ class BankWindow
 	{
 		for (int i = 0; i < entries.size(); i += 2)
 		{
-			rows.add(new Row(entries.get(i), i + 1 < entries.size() ? entries.get(i + 1) : null, false));
+			rows.add(new Row(entries.get(i), i + 1 < entries.size() ? entries.get(i + 1) : null, null));
 		}
 	}
 
@@ -387,7 +432,7 @@ class BankWindow
 			final Row current = rows.get(row);
 			if (current.isSection())
 			{
-				drawSection(current.getFirst(), y, 2 * width + GAP);
+				drawSection(current, y, 2 * width + GAP);
 			}
 			else
 			{
@@ -405,17 +450,17 @@ class BankWindow
 		}
 	}
 
-	private static String sectionKey(BankEntry entry)
+	private static String sectionKey(BankEntry entry, String title)
 	{
-		return entry.getSkill() + "|" + entry.getSection();
+		return entry.getSkill() + "|" + title;
 	}
 
-	private void drawSection(BankEntry entry, int y, int width)
+	private void drawSection(Row row, int y, int width)
 	{
-		final String key = sectionKey(entry);
+		final String key = sectionKey(row.getFirst(), row.getTitle());
 		final boolean closed = closedSections.contains(key);
 		final int x = left + GAP;
-		rectangles.nextButton(x, y, width, SECTION_HEIGHT, OPACITY_SELECTED, closed ? "Show" : "Hide", entry.getSection(), () ->
+		rectangles.nextButton(x, y, width, SECTION_HEIGHT, OPACITY_SELECTED, closed ? "Show" : "Hide", row.getTitle(), () ->
 		{
 			if (!closedSections.remove(key))
 			{
@@ -423,7 +468,7 @@ class BankWindow
 			}
 			listener.onSection();
 		});
-		texts.nextText(x + 6, y, width - 30, SECTION_HEIGHT, entry.getSection(), ORANGE).setFontId(FontID.BOLD_12);
+		texts.nextText(x + 6, y, width - 30, SECTION_HEIGHT, row.getTitle(), ORANGE).setFontId(FontID.BOLD_12);
 		texts.nextText(x + width - 20, y, 14, SECTION_HEIGHT, closed ? "+" : "-", ORANGE)
 			.setFontId(FontID.BOLD_12).setXTextAlignment(WidgetTextAlignment.CENTER);
 	}
@@ -433,13 +478,16 @@ class BankWindow
 		final boolean able = level(entry.getSkill()) >= entry.getLevel();
 		final Widget card = rectangles.nextButton(x, y, width, CARD_HEIGHT, able ? OPACITY : OPACITY_MISSING, "Materials",
 			entry.getName(), () -> listener.onEntry(entry));
+		links.add(card, pageOf(entry, -1));
 		card.setTextColor(able ? 0 : DARK_RED);
 		rectangles.next(x, y, 3, CARD_HEIGHT).setTextColor(able ? GREEN : RED);
 
 		drawIcon(entry, x + 5, y + 2, able ? 0 : 130);
+		drawStar(entry, x + width - STAR_SIZE - 3, y + 3);
 		final int textX = x + 45;
 		final int textWidth = width - 48;
-		texts.nextText(textX, y + 3, textWidth, 15, fit(entry.getName(), textWidth, FontID.PLAIN_12), able ? WHITE : GRAY)
+		final int nameWidth = textWidth - STAR_SIZE - 2;
+		texts.nextText(textX, y + 3, nameWidth, 15, fit(entry.getName(), nameWidth, FontID.PLAIN_12), able ? WHITE : GRAY)
 			.setFontId(FontID.PLAIN_12);
 		texts.nextText(textX, y + 18, textWidth, 14, (showSkill ? entry.getSkill().getSkill().getName() : "Level")
 			+ " " + entry.getLevel(), able ? GREEN : RED);
@@ -449,6 +497,28 @@ class BankWindow
 			texts.nextText(textX, y + 18, textWidth, 14, "Can make " + format(makeable), able ? YELLOW : GRAY)
 				.setXTextAlignment(WidgetTextAlignment.RIGHT);
 		}
+	}
+
+	/** @param made what it makes, or -1 for what is shown for the entry */
+	private static WikiLinks.Page pageOf(BankEntry entry, int made)
+	{
+		return made < 0 ? WikiLinks.Page.of(entry.getSkill(), entry.getName(), entry.getItemId(), entry.getSprite() != null)
+			: new WikiLinks.Page(made, entry.getName());
+	}
+
+	/** Filled for a favourite. Clicking it changes that. */
+	private void drawStar(BankEntry entry, int x, int y)
+	{
+		final boolean favourite = favourites.contains(entry.getKey());
+		final int opacity = favourite ? 0 : STAR_OPACITY;
+		final Widget star = graphics.next(x, y, STAR_SIZE, STAR_SIZE)
+			.setSpriteId(favourite ? SpriteID.WorldswitcherStars.MEMBERS : SpriteID.WorldswitcherStars.FREE).setOpacity(opacity);
+		star.setName("<col=ff9040>" + entry.getName() + "</col>");
+		star.setAction(0, favourite ? "Unfavourite" : "Favourite");
+		star.setOnOpListener((JavaScriptCallback) e -> listener.onFavourite(entry));
+		star.setOnMouseRepeatListener((JavaScriptCallback) e -> star.setOpacity(favourite ? 0 : STAR_OPACITY_HOVERED));
+		star.setOnMouseLeaveListener((JavaScriptCallback) e -> star.setOpacity(opacity));
+		star.setHasListener(true);
 	}
 
 	private void drawIcon(BankEntry entry, int x, int y, int opacity)
@@ -485,11 +555,18 @@ class BankWindow
 		final int levelWidth = textWidth(level, FontID.PLAIN_11);
 		texts.nextText(left + GAP, titleY, width - levelWidth, TITLE_HEIGHT, amount, makeable > 0 ? YELLOW : GRAY)
 			.setXTextAlignment(WidgetTextAlignment.RIGHT);
-		final int nameWidth = width - levelWidth - textWidth(amount, FontID.PLAIN_11) - 8;
-		texts.nextText(left + GAP + 2, titleY, nameWidth, TITLE_HEIGHT, fit(entry.getName(), nameWidth, FontID.BOLD_12), ORANGE)
-			.setFontId(FontID.BOLD_12);
+		final int nameWidth = width - levelWidth - textWidth(amount, FontID.PLAIN_11) - 8 - STAR_SIZE - 3;
+		drawStar(entry, left + GAP + 1, titleY + 2);
+		final Widget name = texts.nextText(left + GAP + 2 + STAR_SIZE + 3, titleY, nameWidth, TITLE_HEIGHT,
+			fit(entry.getName(), nameWidth, FontID.BOLD_12), ORANGE).setFontId(FontID.BOLD_12);
+		links.add(name, pageOf(entry, recipe.getIcon()));
 
 		texts.nextText(left + GAP + 2, titleY + TITLE_HEIGHT - 2, width, HINT_HEIGHT, "Drag materials to reorder tab", GRAY);
+		if (recipe.getXp() > 0)
+		{
+			texts.nextText(left + GAP, titleY + TITLE_HEIGHT - 2, width, HINT_HEIGHT, "Banked XP: " + format(recipe.getXp(makeable)),
+				makeable > 0 ? YELLOW : GRAY).setXTextAlignment(WidgetTextAlignment.RIGHT);
+		}
 
 		final int variants = entry.getRecipes().size();
 		if (variants > 1)
@@ -500,7 +577,7 @@ class BankWindow
 				final int variant = i;
 				final String label = entry.getRecipes().get(i).getLabel();
 				button(left + GAP + i * (variantWidth + GAP), titleY + TITLE_HEIGHT + HINT_HEIGHT, variantWidth, VARIANT_HEIGHT - 2, "Choose",
-					label.isEmpty() ? "BankRecipe " + (i + 1) : label, entry.getRecipes().get(i) == recipe,
+					label.isEmpty() ? "Recipe " + (i + 1) : label, entry.getRecipes().get(i) == recipe,
 					() -> listener.onVariant(variant));
 			}
 		}
@@ -575,6 +652,7 @@ class BankWindow
 			item.setItemQuantityMode(ItemQuantityMode.ALWAYS);
 		}
 		item.setName("<col=ff9040>" + itemName.apply(cell.getItemId()) + "</col>");
+		links.add(item, new WikiLinks.Page(cell.getItemId(), itemName.apply(cell.getItemId())));
 		item.setAction(0, maker != null ? "How to make" : stored > 0 ? "In your potion storage:" : "Not in your bank:");
 		item.setOnOpListener((JavaScriptCallback) e ->
 		{

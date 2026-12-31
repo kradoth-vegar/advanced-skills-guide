@@ -23,6 +23,7 @@ class GuideIndex
 	private List<GuideEntry> entries;
 	/** The entry that shows how to make an item. */
 	private final Map<Integer, GuideEntry> makers = new HashMap<>();
+	private final Map<String, GuideEntry> byKey = new HashMap<>();
 
 	GuideIndex(Client client, Recipes recipes, IntFunction<String> itemName)
 	{
@@ -44,6 +45,13 @@ class GuideIndex
 		return search(entries, query, limit);
 	}
 
+	/** @return the entry with the key, or null */
+	GuideEntry get(String key)
+	{
+		load();
+		return byKey.get(key);
+	}
+
 	/** @return the entry that shows how to make the item, or null */
 	GuideEntry findMaker(int itemId)
 	{
@@ -60,6 +68,7 @@ class GuideIndex
 		entries = read();
 		for (GuideEntry entry : entries)
 		{
+			byKey.putIfAbsent(entry.getKey(), entry);
 			// Spells have an item as their icon that is not what they make, and logs are not made by burning them
 			final List<Recipe> found = recipes.find(entry.getSkill().getId(), Integer.toString(entry.getLevel()), entry.getText());
 			if (entry.getSkill() != GuideSkill.MAGIC && entry.getSkill() != GuideSkill.FIREMAKING && entry.getSprite() == null

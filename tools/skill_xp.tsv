@@ -1,0 +1,1355 @@
+Cooking	SINEW	itemId=9436	level=1	xp=3.0	isMembersOverride=false
+Cooking	ANCHOVIES	itemId=319	level=1	xp=30.0	isMembersOverride=false
+Cooking	COOKED_CHICKEN	itemId=2140	level=1	xp=30.0	isMembersOverride=false
+Cooking	COOKED_MEAT	itemId=2142	level=1	xp=30.0	isMembersOverride=false
+Cooking	COOKED_RABBIT	itemId=3228	level=1	xp=30.0	isMembersOverride=false
+Cooking	SHRIMPS	itemId=315	level=1	xp=30.0	isMembersOverride=false
+Cooking	BREAD	itemId=2309	level=1	xp=40.0	isMembersOverride=false
+Cooking	SARDINE	itemId=325	level=1	xp=40.0	isMembersOverride=false
+Cooking	UGTHANKI_MEAT	itemId=1861	level=1	xp=40.0	isMembersOverride=false
+Cooking	POISON_KARAMBWAN	itemId=3146	level=1	xp=80.0	isMembersOverride=false
+Cooking	HERRING	itemId=347	level=5	xp=50.0	isMembersOverride=false
+Cooking	FRUIT_BLAST	itemId=2084	level=6	xp=50.0	isMembersOverride=false
+Cooking	GUPPY	itemId=25654	level=7	xp=12.0	isMembersOverride=false
+Cooking	BAKED_POTATO	itemId=6701	level=7	xp=15.0	isMembersOverride=false
+Cooking	PINEAPPLE_PUNCH	itemId=2048	level=8	xp=70.0	isMembersOverride=false
+Cooking	SPICY_SAUCE	itemId=7072	level=9	xp=25.0	isMembersOverride=false
+Cooking	MACKEREL	itemId=355	level=10	xp=60.0	isMembersOverride=false
+Cooking	REDBERRY_PIE	itemId=2325	level=10	xp=78.0	isMembersOverride=false
+Cooking	TOAD_CRUNCHIES	itemId=2217	level=10	xp=100.0	isMembersOverride=false
+Cooking	CHILLI_CON_CARNE	itemId=7062	level=11	xp=55.0	isMembersOverride=false
+Cooking	ROAST_BIRD_MEAT	itemId=9980	level=11	xp=62.5	isMembersOverride=false
+Cooking	THIN_SNAIL_MEAT	itemId=3369	level=12	xp=70.0	isMembersOverride=false
+Cooking	SPICY_CRUNCHIES	itemId=2213	level=12	xp=100.0	isMembersOverride=false
+Cooking	SCRAMBLED_EGG	itemId=7078	level=13	xp=50.0	isMembersOverride=false
+Cooking	WORM_CRUNCHIES	itemId=2205	level=14	xp=104.0	isMembersOverride=false
+Cooking	CIDER	itemId=5763	level=14	xp=182.0	isMembersOverride=false
+Cooking	TROUT	itemId=333	level=15	xp=70.0	isMembersOverride=false
+Cooking	ROAST_RABBIT	itemId=7223	level=16	xp=72.5	isMembersOverride=false
+Cooking	SPIDER_ON_SHAFT	itemId=6295	level=16	xp=80.0	isMembersOverride=false
+Cooking	SPIDER_ON_STICK	itemId=6293	level=16	xp=80.0	isMembersOverride=false
+Cooking	CHOCCHIP_CRUNCHIES	itemId=2209	level=16	xp=100.0	isMembersOverride=false
+Cooking	LEAN_SNAIL_MEAT	itemId=3371	level=17	xp=80.0	isMembersOverride=false
+Cooking	COD	itemId=339	level=18	xp=75.0	isMembersOverride=false
+Cooking	WIZARD_BLIZZARD	itemId=2054	level=18	xp=110.0	isMembersOverride=false
+Cooking	DWARVEN_STOUT	itemId=1913	level=19	xp=215.0	isMembersOverride=true
+Cooking	CAVEFISH	itemId=25660	level=20	xp=23.0	isMembersOverride=false
+Cooking	CUP_OF_TEA	itemId=712	level=20	xp=52.0	isMembersOverride=false
+Cooking	PIKE	itemId=351	level=20	xp=80.0	isMembersOverride=false
+Cooking	MEAT_PIE	itemId=2327	level=20	xp=110.0	isMembersOverride=false
+Cooking	SHORT_GREEN_GUY	itemId=2080	level=20	xp=120.0	isMembersOverride=false
+Cooking	SERVERY_MEAT_PIE	itemId=13403	level=20	xp=160.0	isMembersOverride=false
+Cooking	POT_OF_CREAM	itemId=2130	level=21	xp=18.0	isMembersOverride=false
+Cooking	ROAST_BEAST_MEAT	itemId=9988	level=21	xp=82.5	isMembersOverride=false
+Cooking	RED_CRAB_MEAT	itemId=31689	level=21	xp=90.0	isMembersOverride=false
+Cooking	COOKED_CRAB_MEAT	itemId=7521	level=21	xp=100.0	isMembersOverride=false
+Cooking	FAT_SNAIL_MEAT	itemId=3373	level=22	xp=95.0	isMembersOverride=false
+Cooking	EGG_AND_TOMATO	itemId=7064	level=23	xp=50.0	isMembersOverride=false
+Cooking	COOKED_WILD_KEBBIT	itemId=29128	level=23	xp=73.0	isMembersOverride=false
+Cooking	ASGARNIAN_ALE	itemId=1905	level=24	xp=248.0	isMembersOverride=true
+Cooking	SALMON	itemId=329	level=25	xp=90.0	isMembersOverride=false
+Cooking	STEW	itemId=2003	level=25	xp=117.0	isMembersOverride=false
+Cooking	FRUIT_BATTA	itemId=2277	level=25	xp=150.0	isMembersOverride=false
+Cooking	SERVERY_STEW	itemId=13418	level=25	xp=168.0	isMembersOverride=false
+Cooking	TOAD_BATTA	itemId=2255	level=26	xp=152.0	isMembersOverride=false
+Cooking	WORM_BATTA	itemId=2253	level=27	xp=154.0	isMembersOverride=false
+Cooking	COOKED_SLIMY_EEL	itemId=3381	level=28	xp=95.0	isMembersOverride=false
+Cooking	SWEETCORN	itemId=5988	level=28	xp=104.0	isMembersOverride=false
+Cooking	VEGETABLE_BATTA	itemId=2281	level=28	xp=156.0	isMembersOverride=false
+Cooking	MUD_PIE	itemId=7170	level=29	xp=128.0	isMembersOverride=false
+Cooking	CHEESE_AND_TOMATO_BATTA	itemId=2259	level=29	xp=158.0	isMembersOverride=false
+Cooking	GREENMANS_ALE	itemId=1909	level=29	xp=281.0	isMembersOverride=false
+Cooking	COOKED_BREAM	itemId=29217	level=30	xp=45.0	isMembersOverride=false
+Cooking	COOKED_MOSS_LIZARD	itemId=29077	level=30	xp=60.0	isMembersOverride=false
+Cooking	ROASTED_CHOMPY	itemId=2878	level=30	xp=100.0	isMembersOverride=false
+Cooking	TUNA	itemId=361	level=30	xp=100.0	isMembersOverride=false
+Cooking	APPLE_PIE	itemId=2323	level=30	xp=130.0	isMembersOverride=false
+Cooking	WORM_HOLE	itemId=2191	level=30	xp=170.0	isMembersOverride=false
+Cooking	COOKED_KARAMBWAN	itemId=3144	level=30	xp=190.0	isMembersOverride=false
+Cooking	COOKED_LARUPIA	itemId=29146	level=31	xp=92.0	isMembersOverride=false
+Cooking	FISHCAKE	itemId=7530	level=31	xp=100.0	isMembersOverride=false
+Cooking	COOKED_BARBTAILED_KEBBIT	itemId=29131	level=32	xp=106.0	isMembersOverride=false
+Cooking	DRUNK_DRAGON	itemId=2092	level=32	xp=160.0	isMembersOverride=false
+Cooking	TETRA	itemId=25666	level=33	xp=31.0	isMembersOverride=false
+Cooking	CHOC_SATURDAY	itemId=2074	level=33	xp=170.0	isMembersOverride=false
+Cooking	GARDEN_PIE	itemId=7178	level=34	xp=138.0	isMembersOverride=false
+Cooking	WIZARDS_MIND_BOMB	itemId=1907	level=34	xp=314.0	isMembersOverride=true
+Cooking	RAINBOW_FISH	itemId=10136	level=35	xp=110.0	isMembersOverride=false
+Cooking	PLAIN_PIZZA	itemId=2289	level=35	xp=143.0	isMembersOverride=false
+Cooking	VEG_BALL	itemId=2195	level=35	xp=175.0	isMembersOverride=false
+Cooking	JUG_OF_WINE	itemId=1993	level=35	xp=200.0	isMembersOverride=false
+Cooking	BLURBERRY_SPECIAL	itemId=2064	level=37	xp=180.0	isMembersOverride=false
+Cooking	PAT_OF_BUTTER	itemId=6697	level=38	xp=40.5	isMembersOverride=false
+Cooking	CAVE_EEL	itemId=5003	level=38	xp=115.0	isMembersOverride=false
+Cooking	POTATO_WITH_BUTTER	itemId=6703	level=39	xp=40.0	isMembersOverride=false
+Cooking	DRAGON_BITTER	itemId=1911	level=39	xp=347.0	isMembersOverride=false
+Cooking	LOBSTER	itemId=379	level=40	xp=120.0	isMembersOverride=false
+Cooking	CAKE	itemId=1891	level=40	xp=180.0	isMembersOverride=false
+Cooking	TANGLED_TOADS_LEGS	itemId=2187	level=40	xp=185.0	isMembersOverride=false
+Cooking	COOKED_GRAAHK	itemId=29149	level=41	xp=124.0	isMembersOverride=false
+Cooking	COOKED_JUBBLY	itemId=7568	level=41	xp=160.0	isMembersOverride=false
+Cooking	CHILLI_POTATO	itemId=7054	level=41	xp=165.5	isMembersOverride=false
+Cooking	FRIED_ONIONS	itemId=7084	level=42	xp=60.0	isMembersOverride=false
+Cooking	CHOCOLATE_BOMB	itemId=2185	level=42	xp=190.0	isMembersOverride=false
+Cooking	BASS	itemId=365	level=43	xp=130.0	isMembersOverride=false
+Cooking	MOONLIGHT_MEAD	itemId=2955	level=44	xp=380.0	isMembersOverride=false
+Cooking	SWORDFISH	itemId=373	level=45	xp=140.0	isMembersOverride=false
+Cooking	MEAT_PIZZA	itemId=2293	level=45	xp=169.0	isMembersOverride=false
+Cooking	CATFISH	itemId=25672	level=46	xp=43.0	isMembersOverride=false
+Cooking	FRIED_MUSHROOMS	itemId=7082	level=46	xp=60.0	isMembersOverride=false
+Cooking	POTATO_WITH_CHEESE	itemId=6705	level=47	xp=40.0	isMembersOverride=false
+Cooking	FISH_PIE	itemId=7188	level=47	xp=164.0	isMembersOverride=false
+Cooking	CHEESE	itemId=1985	level=48	xp=64.0	isMembersOverride=true
+Cooking	BLUE_CRAB_MEAT	itemId=31695	level=48	xp=153.0	isMembersOverride=false
+Cooking	AXEMANS_FOLLY	itemId=5751	level=49	xp=413.0	isMembersOverride=false
+Cooking	COOKED_OOMLIE_WRAP	itemId=2343	level=50	xp=30.0	isMembersOverride=false
+Cooking	CHOCOLATE_CAKE	itemId=1897	level=50	xp=210.0	isMembersOverride=false
+Cooking	COOKED_KYATT	itemId=29152	level=51	xp=143.0	isMembersOverride=false
+Cooking	EGG_POTATO	itemId=7056	level=51	xp=195.5	isMembersOverride=false
+Cooking	BOTANICAL_PIE	itemId=19662	level=52	xp=180.0	isMembersOverride=false
+Cooking	LAVA_EEL	itemId=2149	level=53	xp=30.0	isMembersOverride=false
+Cooking	CHEFS_DELIGHT	itemId=5755	level=54	xp=446.0	isMembersOverride=false
+Cooking	ANCHOVY_PIZZA	itemId=2297	level=55	xp=182.0	isMembersOverride=false
+Cooking	SWORDTIP_SQUID	itemId=31556	level=56	xp=150.0	isMembersOverride=false
+Cooking	MUSHROOM_AND_ONION	itemId=7066	level=57	xp=120.0	isMembersOverride=false
+Cooking	PITTA_BREAD	itemId=1865	level=58	xp=40.0	isMembersOverride=false
+Cooking	UGTHANKI_KEBAB_FRESH	itemId=1883	level=58	xp=80.0	isMembersOverride=false
+Cooking	PYRE_FOX	itemId=29137	level=59	xp=154.0	isMembersOverride=false
+Cooking	SLAYERS_RESPITE	itemId=5759	level=59	xp=479.0	isMembersOverride=false
+Cooking	MUSHROOM_PIE	itemId=21690	level=60	xp=200.0	isMembersOverride=false
+Cooking	CURRY	itemId=2011	level=60	xp=280.0	isMembersOverride=false
+Cooking	MONKFISH	itemId=7946	level=62	xp=150.0	isMembersOverride=false
+Cooking	MUSHROOM_POTATO	itemId=7058	level=64	xp=270.5	isMembersOverride=false
+Cooking	PINEAPPLE_PIZZA	itemId=2301	level=65	xp=188.0	isMembersOverride=false
+Cooking	WINE_OF_ZAMORAK	itemId=245	level=65	xp=200.0	isMembersOverride=true
+Cooking	SERVERY_PINEAPPLE_PIZZA	itemId=13412	level=65	xp=369.0	isMembersOverride=false
+Cooking	TUNA_AND_CORN	itemId=7068	level=67	xp=204.0	isMembersOverride=false
+Cooking	COOKED_SUNLIGHT_ANTELOPE	itemId=29140	level=68	xp=175.0	isMembersOverride=false
+Cooking	TUNA_POTATO	itemId=7060	level=68	xp=309.5	isMembersOverride=false
+Cooking	GIANT_KRILL	itemId=32312	level=69	xp=177.5	isMembersOverride=false
+Cooking	ADMIRAL_PIE	itemId=7198	level=70	xp=210.0	isMembersOverride=false
+Cooking	JUMBO_SQUID	itemId=31564	level=71	xp=180.0	isMembersOverride=false
+Cooking	SACRED_EEL	itemId=13339	level=72	xp=109.0	isMembersOverride=false
+Cooking	HADDOCK	itemId=32320	level=73	xp=180.0	isMembersOverride=false
+Cooking	DRAGONFRUIT_PIE	itemId=22795	level=73	xp=220.0	isMembersOverride=false
+Cooking	RAINBOW_CRAB_MEAT	itemId=31703	level=77	xp=212.0	isMembersOverride=false
+Cooking	YELLOWFIN	itemId=32328	level=79	xp=200.0	isMembersOverride=false
+Cooking	SHARK	itemId=385	level=80	xp=210.0	isMembersOverride=false
+Cooking	SEA_TURTLE	itemId=397	level=82	xp=211.3	isMembersOverride=false
+Cooking	COOKED_DASHING_KEBBIT	itemId=29134	level=82	xp=215.0	isMembersOverride=false
+Cooking	HALIBUT	itemId=32336	level=83	xp=212.5	isMembersOverride=false
+Cooking	ANGLERFISH	itemId=13441	level=84	xp=230.0	isMembersOverride=false
+Cooking	WILD_PIE	itemId=7208	level=85	xp=240.0	isMembersOverride=false
+Cooking	BLUEFIN	itemId=32344	level=87	xp=215.0	isMembersOverride=false
+Cooking	DARK_CRAB	itemId=11936	level=90	xp=215.0	isMembersOverride=false
+Cooking	MANTA_RAY	itemId=391	level=91	xp=216.3	isMembersOverride=false
+Cooking	MARLIN	itemId=32352	level=91	xp=225.0	isMembersOverride=false
+Cooking	COOKED_MOONLIGHT_ANTELOPE	itemId=29143	level=92	xp=220.0	isMembersOverride=false
+Cooking	SUMMER_PIE	itemId=7218	level=95	xp=260.0	isMembersOverride=false
+Construction	PLANK	name=Plank	level=1	xp=29.0	icon=960
+Construction	DOCK_LEAF	name=Dock Leaf	level=1	xp=31.0	icon=8183
+Construction	FERN_BIG_PLANT	name=Fern (big plant)	level=1	xp=31.0	icon=8186
+Construction	PLANT	name=Plant	level=1	xp=31.0	icon=8180
+Construction	SHORT_PLANT	name=Short Plant	level=1	xp=31.0	icon=8189
+Construction	REPAIR_KIT	name=Repair Kit	level=1	xp=43.5	icon=31964
+Construction	CRUDE_WOODEN_CHAIR	name=Crude Wooden Chair	level=1	xp=58.0	icon=8309
+Construction	WOODEN_HULL_PARTS	name=Wooden Hull Parts	level=1	xp=72.5	icon=32041
+Construction	EXIT_PORTAL	name=Exit Portal	level=1	xp=100.0	icon=8168
+Construction	BROWN_RUG	name=Brown Rug	level=2	xp=30.0	icon=8316
+Construction	TORN_CURTAINS	name=Torn Curtains	level=2	xp=132.0	icon=8322
+Construction	CLAY_FIREPLACE	name=Clay Fireplace	level=3	xp=30.0	icon=8325
+Construction	WOODEN_BOOKCASE	name=Wooden Bookcase	level=4	xp=115.0	icon=8319
+Construction	CAT_BLANKET	name=Cat Blanket	level=5	xp=15.0	icon=8236
+Construction	TREE	name=Tree	level=5	xp=31.0	icon=8173
+Construction	FIREPIT	name=Firepit	level=5	xp=40.0	icon=8216
+Construction	DECORATIVE_ROCK	name=Decorative Rock	level=5	xp=100.0	icon=8169
+Construction	BUSH	name=Bush	level=6	xp=70.0	icon=8187
+Construction	LARGE_LEAF_BUSH	name=Large Leaf Bush	level=6	xp=70.0	icon=8190
+Construction	SMALL_FERN	name=Small Fern	level=6	xp=70.0	icon=8181
+Construction	THISTLE	name=Thistle	level=6	xp=70.0	icon=8184
+Construction	WOODEN_SHELVES_1	name=Wooden Shelves 1	level=6	xp=87.0	icon=8223
+Construction	BEER_BARREL	name=Beer Barrel	level=7	xp=87.0	icon=8239
+Construction	PUMP_AND_DRAIN	name=Pump and Drain	level=7	xp=100.0	icon=8230
+Construction	WOODEN_CHAIR	name=Wooden Chair	level=8	xp=87.0	icon=8310
+Construction	OAK_HULL_PARTS	name=Oak Hull Parts	level=8	xp=150.0	icon=32044
+Construction	WOODEN_LARDER	name=Wooden Larder	level=9	xp=228.0	icon=8233
+Construction	NICE_TREE	name=Nice Tree	level=10	xp=44.0	icon=8174
+Construction	POND	name=Pond	level=10	xp=100.0	icon=8170
+Construction	WOODEN_BENCH	name=Wooden Bench	level=10	xp=115.0	icon=8108
+Construction	WOOD_DINING_TABLE	name=Wood Dining Table	level=10	xp=115.0	icon=8115
+Construction	FIREPIT_WITH_HOOK	name=Firepit with Hook	level=11	xp=60.0	icon=8217
+Construction	WOOD_TABLE	name=Wood Table	level=12	xp=87.0	icon=8115
+Construction	CIDER_BARREL	name=Cider Barrel	level=12	xp=91.0	icon=8240
+Construction	FERN_SMALL_PLANT	name=Fern (small plant)	level=12	xp=100.0	icon=8182
+Construction	HUGE_PLANT	name=Huge Plant	level=12	xp=100.0	icon=8191
+Construction	REEDS	name=Reeds	level=12	xp=100.0	icon=8185
+Construction	TALL_PLANT	name=Tall Plant	level=12	xp=100.0	icon=8188
+Construction	WOODEN_SHELVES_2	name=Wooden Shelves 2	level=12	xp=147.0	icon=8224
+Construction	RUG	name=Rug	level=13	xp=60.0	icon=8317
+Construction	ROCKING_CHAIR	name=Rocking Chair	level=14	xp=87.0	icon=8311
+Construction	OAK_PLANK	name=Oak Plank	level=15	xp=60.0	icon=8778
+Construction	OAK_TREE	name=Oak Tree	level=15	xp=70.0	icon=8175
+Construction	IMP_STATUE	name=Imp Statue	level=15	xp=150.0	icon=8171
+Construction	OAK_DECORATION	name=Oak Decoration	level=16	xp=120.0	icon=8102
+Construction	FIREPIT_WITH_POT	name=Firepit with Pot	level=17	xp=80.0	icon=8218
+Construction	ASGARNIAN_ALE	name=Asgarnian Ale	level=18	xp=184.0	icon=1905
+Construction	CURTAINS	name=Curtains	level=18	xp=225.0	icon=8323
+Construction	CAT_BASKET	name=Cat Basket	level=19	xp=58.0	icon=8237
+Construction	OAK_REPAIR_KIT	name=Oak Repair Kit	level=19	xp=90.0	icon=31967
+Construction	OAK_CHAIR	name=Oak Chair	level=19	xp=120.0	icon=8312
+Construction	SHOE_BOX	name=Shoe Box	level=20	xp=58.0	icon=8038
+Construction	WOODEN_BED	name=Wooden Bed	level=20	xp=117.0	icon=8031
+Construction	SHAVING_STAND	name=Shaving Stand	level=21	xp=30.0	icon=8045
+Construction	OAK_BENCH	name=Oak Bench	level=22	xp=240.0	icon=8109
+Construction	OAK_DINING_TABLE	name=Oak Dining Table	level=22	xp=240.0	icon=8116
+Construction	WOODEN_SHELVES_3	name=Wooden Shelves 3	level=23	xp=147.0	icon=8225
+Construction	TEAK_HULL_PARTS	name=Teak Hull Parts	level=23	xp=225.0	icon=32047
+Construction	SMALL_OVEN	name=Small Oven	level=24	xp=80.0	icon=8219
+Construction	OAK_CLOCK	name=Oak Clock	level=25	xp=142.0	icon=8052
+Construction	ROPE_BELL_PULL	name=Rope Bell-Pull	level=26	xp=64.0	icon=8099
+Construction	OAK_ARMCHAIR	name=Oak Armchair	level=26	xp=180.0	icon=8313
+Construction	GREENMANS_ALE	name=Greenman's Ale	level=26	xp=184.0	icon=1909
+Construction	OAK_DRAWERS	name=Oak Drawers	level=27	xp=120.0	icon=8039
+Construction	PUMP_AND_TUB	name=Pump and Tub	level=27	xp=200.0	icon=8231
+Construction	DEADMAN_RUG	name=Deadman rug	level=28	xp=283.0	icon=29598
+Construction	OAK_SHAVING_STAND	name=Oak Shaving Stand	level=29	xp=61.0	icon=8046
+Construction	LARGE_OVEN	name=Large Oven	level=29	xp=100.0	icon=8220
+Construction	OAK_BOOKCASE	name=Oak Bookcase	level=29	xp=180.0	icon=8320
+Construction	WILLOW_TREE	name=Willow Tree	level=30	xp=100.0	icon=8176
+Construction	TEAK_REPAIR_KIT	name=Teak Repair Kit	level=30	xp=135.0	icon=31970
+Construction	OAK_BED	name=Oak Bed	level=30	xp=210.0	icon=8032
+Construction	LONG_BONE	name=Long Bone	level=30	xp=4500.0	icon=10976
+Construction	CURVED_BONE	name=Curved Bone	level=30	xp=6750.0	icon=10977
+Construction	CARVED_OAK_BENCH	name=Carved Oak Bench	level=31	xp=240.0	icon=8110
+Construction	CARVED_OAK_TABLE	name=Carved Oak Table	level=31	xp=360.0	icon=8117
+Construction	OAK_KITCHEN_TABLE	name=Oak Kitchen Table	level=32	xp=180.0	icon=8118
+Construction	BOXING_RING	name=Boxing Ring	level=32	xp=420.0	icon=8023
+Construction	STONE_FIREPLACE	name=Stone Fireplace	level=33	xp=40.0	icon=8326
+Construction	CUSHIONED_BASKET	name=Cushioned Basket	level=33	xp=58.0	icon=8238
+Construction	OAK_LARDER	name=Oak Larder	level=33	xp=480.0	icon=8234
+Construction	GLOVE_RACK	name=Glove Rack	level=34	xp=120.0	icon=8028
+Construction	STEEL_RANGE	name=Steel Range	level=34	xp=120.0	icon=8221
+Construction	OAK_SHELVES_1	name=Oak Shelves 1	level=34	xp=240.0	icon=8226
+Construction	LARGE_OAK_BED	name=Large Oak Bed	level=34	xp=330.0	icon=8033
+Construction	TEAK_PLANK	name=Teak Plank	level=35	xp=90.0	icon=8780
+Construction	TEAK_ARMCHAIR	name=Teak Armchair	level=35	xp=180.0	icon=8314
+Construction	TEAK_DECORATION	name=Teak Decoration	level=36	xp=180.0	icon=8103
+Construction	DRAGON_BITTER	name=Dragon Bitter	level=36	xp=224.0	icon=1911
+Construction	BELL_PULL	name=Bell-Pull	level=37	xp=120.0	icon=8100
+Construction	OAK_DRESSER	name=Oak Dresser	level=37	xp=121.0	icon=8047
+Construction	TEAK_BENCH	name=Teak Bench	level=38	xp=360.0	icon=8112
+Construction	TEAK_TABLE	name=Teak Table	level=38	xp=360.0	icon=8118
+Construction	OAK_WARDROBE	name=Oak Wardrobe	level=39	xp=180.0	icon=8040
+Construction	OAK_LECTERN	name=Oak Lectern	level=40	xp=60.0	icon=8334
+Construction	MAHOGANY_PLANK	name=Mahogany Plank	level=40	xp=140.0	icon=8782
+Construction	TEAK_BED	name=Teak Bed	level=40	xp=300.0	icon=8034
+Construction	OPULENT_CURTAINS	name=Opulent Curtains	level=40	xp=315.0	icon=8324
+Construction	MAHOGANY_BOOKCASE	name=Mahogany Bookcase	level=40	xp=420.0	icon=8321
+Construction	GLOBE	name=Globe	level=41	xp=180.0	icon=8341
+Construction	MAHOGANY_HULL_PARTS	name=Mahogany Hull Parts	level=41	xp=350.0	icon=32050
+Construction	FENCING_RING	name=Fencing Ring	level=41	xp=570.0	icon=8024
+Construction	FANCY_RANGE	name=Fancy Range	level=42	xp=160.0	icon=8222
+Construction	CRYSTAL_BALL	name=Crystal Ball	level=42	xp=280.0	icon=8351
+Construction	ALCHEMICAL_CHART	name=Alchemical Chart	level=43	xp=30.0	icon=8354
+Construction	TEAK_LARDER	name=Teak larder	level=43	xp=750.0	icon=8235
+Construction	WOODEN_TELESCOPE	name=Wooden Telescope	level=44	xp=121.0	icon=8348
+Construction	WEAPONS_RACK	name=Weapons Rack	level=44	xp=180.0	icon=8029
+Construction	CARVED_TEAK_BENCH	name=Carved Teak Bench	level=44	xp=360.0	icon=8112
+Construction	MAPLE_TREE	name=Maple Tree	level=45	xp=122.0	icon=8177
+Construction	OAK_SHELVES_2	name=Oak Shelves 2	level=45	xp=240.0	icon=8227
+Construction	LARGE_TEAK_BED	name=Large Teak Bed	level=45	xp=480.0	icon=8035
+Construction	CARVED_TEAK_TABLE	name=Carved Teak Table	level=45	xp=600.0	icon=8119
+Construction	TEAK_DRESSER	name=Teak Dresser	level=46	xp=181.0	icon=8048
+Construction	DEMON_LECTERN	name=Demon Lectern	level=47	xp=120.0	icon=8336
+Construction	EAGLE_LECTERN	name=Eagle Lectern	level=47	xp=120.0	icon=8335
+Construction	MAHOGANY_REPAIR_KIT	name=Mahogany Repair Kit	level=47	xp=210.0	icon=31973
+Construction	SINK	name=Sink	level=47	xp=300.0	icon=8232
+Construction	MOUNTED_MYTHICAL_CAPE	name=Mounted Mythical Cape	level=47	xp=370.0	icon=21913
+Construction	GOLD_SINK	name=Gold Sink	level=47	xp=11144.0	icon=26269
+Construction	CHEFS_DELIGHT	name=Chef's Delight	level=48	xp=224.0	icon=5755
+Construction	TELEPORT_FOCUS	name=Teleport Focus	level=50	xp=40.0	icon=8331
+Construction	ORNAMENTAL_GLOBE	name=Ornamental Globe	level=50	xp=270.0	icon=8342
+Construction	TEAK_PORTAL	name=Teak Portal	level=50	xp=270.0	icon=8328
+Construction	MAHOGANY_ARMCHAIR	name=Mahogany Armchair	level=50	xp=280.0	icon=8315
+Construction	TEAK_DRAWERS	name=Teak Drawers	level=51	xp=180.0	icon=8041
+Construction	COMBAT_RING	name=Combat Ring	level=51	xp=630.0	icon=8025
+Construction	TEAK_KITCHEN_TABLE	name=Teak Kitchen Table	level=52	xp=270.0	icon=8118
+Construction	MAHOGANY_BENCH	name=Mahogany Bench	level=52	xp=560.0	icon=8113
+Construction	MAHOGANY_TABLE	name=Mahogany Table	level=52	xp=840.0	icon=8120
+Construction	CAMPHOR_HULL_PARTS	name=Camphor Hull Parts	level=53	xp=400.0	icon=32053
+Construction	FOUR_POSTER_BED	name=4-Poster Bed	level=53	xp=450.0	icon=8036
+Construction	EXTRA_WEAPONS_RACK	name=Extra Weapons Rack	level=54	xp=440.0	icon=8030
+Construction	ELEMENTAL_SPHERE	name=Elemental Sphere	level=54	xp=580.0	icon=8352
+Construction	TEAK_CLOCK	name=Teak Clock	level=55	xp=202.0	icon=8053
+Construction	FANCY_TEAK_DRESSER	name=Fancy Teak Dresser	level=56	xp=182.0	icon=8049
+Construction	TEAK_SHELVES_1	name=Teak Shelves 1	level=56	xp=330.0	icon=8228
+Construction	GILDED_DECORATION	name=Gilded Decoration	level=56	xp=1020.0	icon=8104
+Construction	TEAK_DEMON_LECTERN	name=Teak Demon Lectern	level=57	xp=180.0	icon=8338
+Construction	TEAK_EAGLE_LECTERN	name=Teak Eagle Lectern	level=57	xp=180.0	icon=8337
+Construction	LIMESTONE_ATTACK_STONE	name=Limestone attack stone	level=59	xp=200.0	icon=8154
+Construction	LUNAR_GLOBE	name=Lunar Globe	level=59	xp=570.0	icon=8343
+Construction	YEW_TREE	name=Yew Tree	level=60	xp=141.0	icon=8178
+Construction	SPICE_RACK	name=Spice Rack	level=60	xp=374.0	icon=24479
+Construction	POSH_BELL_PULL	name=Posh Bell-Pull	level=60	xp=420.0	icon=8101
+Construction	GILDED_FOUR_POSTER_BED	name=Gilded 4-Poster Bed	level=60	xp=1330.0	icon=8037
+Construction	GILDED_BENCH	name=Gilded Bench	level=61	xp=1760.0	icon=8114
+Construction	ASTRONOMICAL_CHART	name=Astronomical Chart	level=63	xp=45.0	icon=8355
+Construction	TEAK_WARDROBE	name=Teak Wardrobe	level=63	xp=270.0	icon=8042
+Construction	MARBLE_FIREPLACE	name=Marble Fireplace	level=63	xp=500.0	icon=8327
+Construction	TEAK_TELESCOPE	name=Teak Telescope	level=64	xp=181.0	icon=8349
+Construction	MAHOGANY_DRESSER	name=Mahogany Dresser	level=64	xp=281.0	icon=8050
+Construction	OPULENT_RUG	name=Opulent Rug	level=65	xp=360.0	icon=8318
+Construction	MAHOGANY_PORTAL	name=Mahogany Portal	level=65	xp=420.0	icon=8329
+Construction	GREATER_FOCUS	name=Greater Focus	level=65	xp=500.0	icon=8332
+Construction	CAMPHOR_REPAIR_KIT	name=Camphor Repair Kit	level=66	xp=255.0	icon=31976
+Construction	TEAK_GARDEN_BENCH	name=Teak Garden Bench	level=66	xp=540.0	icon=20649
+Construction	CRYSTAL_OF_POWER	name=Crystal of Power	level=66	xp=890.0	icon=8353
+Construction	MAHOGANY_DEMON_LECTERN	name=Mahogany Demon Lectern	level=67	xp=580.0	icon=8340
+Construction	MAHOGANY_EAGLE_LECTERN	name=Mahogany Eagle Lectern	level=67	xp=580.0	icon=8339
+Construction	TEAK_SHELVES_2	name=Teak Shelves 2	level=67	xp=930.0	icon=8229
+Construction	CELESTIAL_GLOBE	name=Celestial Globe	level=68	xp=570.0	icon=8344
+Construction	DUNGEON_ENTRANCE	name=Dungeon Entrance	level=70	xp=500.0	icon=8172
+Construction	RANGING_PEDESTALS	name=Ranging Pedestals	level=71	xp=720.0	icon=8026
+Construction	OPULENT_TABLE	name=Opulent Table	level=72	xp=3100.0	icon=8121
+Construction	GILDED_DRESSER	name=Gilded Dresser	level=74	xp=582.0	icon=8051
+Construction	OAK_DOOR	name=Oak Door	level=74	xp=600.0	icon=8122
+Construction	MAGIC_TREE	name=Magic Tree	level=75	xp=223.0	icon=8179
+Construction	MAHOGANY_WARDROBE	name=Mahogany Wardrobe	level=75	xp=420.0	icon=8043
+Construction	IRONWOOD_HULL_PARTS	name=Ironwood Hull Parts	level=77	xp=437.5	icon=32056
+Construction	GNOME_BENCH	name=Gnome Bench	level=77	xp=840.0	icon=20650
+Construction	ARMILLARY_GLOBE	name=Armillary Globe	level=77	xp=960.0	icon=8341
+Construction	MARBLE_WALL	name=Marble Wall	level=79	xp=4000.0	icon=8202
+Construction	IRONWOOD_REPAIR_KIT	name=Ironwood Repair Kit	level=80	xp=300.0	icon=31979
+Construction	MARBLE_PORTAL	name=Marble Portal	level=80	xp=1500.0	icon=8330
+Construction	SCRYING_POOL	name=Scrying Pool	level=80	xp=2000.0	icon=8333
+Construction	BALANCE_BEAM	name=Balance Beam	level=81	xp=1000.0	icon=8027
+Construction	INFERNAL_CHART	name=Infernal Chart	level=83	xp=60.0	icon=8356
+Construction	MAHOGANY_TELESCOPE	name=Mahogany Telescope	level=84	xp=281.0	icon=8350
+Construction	ROSEWOOD_HULL_PARTS	name=Rosewood Hull Parts	level=84	xp=475.0	icon=32059
+Construction	GILDED_CLOCK	name=Gilded Clock	level=85	xp=602.0	icon=8054
+Construction	SMALL_ORRERY	name=Small Orrery	level=86	xp=1320.0	icon=8346
+Construction	GILDED_WARDROBE	name=Gilded Wardrobe	level=87	xp=720.0	icon=8044
+Construction	ROSEWOOD_REPAIR_KIT	name=Rosewood Repair Kit	level=92	xp=330.0	icon=31982
+Construction	LARGE_ORRERY	name=Large Orrery	level=95	xp=1420.0	icon=8347
+Construction	CRYSTAL_THRONE	name=Crystal Throne	level=95	xp=15000.0	icon=8362
+Construction	DEMONIC_THRONE	name=Demonic Throne	level=99	xp=25000.0	icon=8363
+Crafting	BALL_OF_WOOL	itemId=1759	level=1	xp=2.5	isMembersOverride=false
+Crafting	POT	itemId=1931	level=1	xp=6.3	isMembersOverride=false
+Crafting	UNFIRED_POT	itemId=1787	level=1	xp=6.3	isMembersOverride=false
+Crafting	OPAL_RING	itemId=21081	level=1	xp=10.0	isMembersOverride=false
+Crafting	LEATHER_GLOVES	itemId=1059	level=1	xp=13.8	isMembersOverride=false
+Crafting	OPAL	itemId=1609	level=1	xp=15.0	isMembersOverride=false
+Crafting	BEER_GLASS	itemId=1919	level=1	xp=17.5	isMembersOverride=true
+Crafting	MOLTEN_GLASS	itemId=1775	level=1	xp=20.0	isMembersOverride=false
+Crafting	EMPTY_CANDLE_LANTERN	itemId=4527	level=4	xp=19.0	isMembersOverride=false
+Crafting	BIRD_HOUSE	itemId=21512	level=5	xp=15.0	isMembersOverride=false
+Crafting	GOLD_RING	itemId=1635	level=5	xp=15.0	isMembersOverride=false
+Crafting	GOLD_NECKLACE	itemId=1654	level=6	xp=20.0	isMembersOverride=false
+Crafting	PIE_DISH	itemId=2313	level=7	xp=10.0	isMembersOverride=false
+Crafting	UNFIRED_PIE_DISH	itemId=1789	level=7	xp=15.0	isMembersOverride=false
+Crafting	LEATHER_BOOTS	itemId=1061	level=7	xp=16.3	isMembersOverride=false
+Crafting	GOLD_BRACELET	itemId=11069	level=7	xp=25.0	isMembersOverride=false
+Crafting	BOWL	itemId=1923	level=8	xp=15.0	isMembersOverride=false
+Crafting	UNFIRED_BOWL	itemId=1791	level=8	xp=18.0	isMembersOverride=false
+Crafting	GOLD_AMULET_U	itemId=1673	level=8	xp=30.0	isMembersOverride=false
+Crafting	COWL	itemId=1167	level=9	xp=18.5	isMembersOverride=false
+Crafting	BOW_STRING	itemId=1777	level=10	xp=15.0	isMembersOverride=false
+Crafting	CROSSBOW_STRING	itemId=9438	level=10	xp=15.0	isMembersOverride=false
+Crafting	LEATHER_VAMBRACES	itemId=1063	level=11	xp=22.0	isMembersOverride=false
+Crafting	LINEN_YARN	itemId=31463	level=12	xp=16.0	isMembersOverride=false
+Crafting	BOLT_OF_LINEN	itemId=31472	level=12	xp=20.0	isMembersOverride=false
+Crafting	EMPTY_OIL_LAMP	itemId=4525	level=12	xp=25.0	isMembersOverride=false
+Crafting	JADE	itemId=1611	level=13	xp=20.0	isMembersOverride=false
+Crafting	JADE_RING	itemId=21084	level=13	xp=32.0	isMembersOverride=false
+Crafting	LEATHER_BODY	itemId=1129	level=14	xp=25.0	isMembersOverride=false
+Crafting	OAK_BIRD_HOUSE	itemId=21515	level=15	xp=20.0	isMembersOverride=false
+Crafting	RED_TOPAZ	itemId=1613	level=16	xp=25.0	isMembersOverride=false
+Crafting	OPAL_NECKLACE	itemId=21090	level=16	xp=35.0	isMembersOverride=false
+Crafting	TOPAZ_RING	itemId=21087	level=16	xp=35.0	isMembersOverride=false
+Crafting	HOLY_SYMBOL	itemId=1718	level=16	xp=50.0	isMembersOverride=false
+Crafting	UNHOLY_SYMBOL	itemId=1724	level=17	xp=50.0	isMembersOverride=false
+Crafting	LEATHER_CHAPS	itemId=1095	level=18	xp=27.0	isMembersOverride=false
+Crafting	EMPTY_PLANT_POT	itemId=5350	level=19	xp=17.5	isMembersOverride=false
+Crafting	UNFIRED_PLANT_POT	itemId=5352	level=19	xp=20.0	isMembersOverride=false
+Crafting	MAGIC_STRING	itemId=6038	level=19	xp=30.0	isMembersOverride=false
+Crafting	SAPPHIRE_RING	itemId=1637	level=20	xp=40.0	isMembersOverride=false
+Crafting	SAPPHIRE	itemId=1607	level=20	xp=50.0	isMembersOverride=false
+Crafting	EMPTY_SACK	itemId=5418	level=21	xp=38.0	isMembersOverride=false
+Crafting	OPAL_BRACELET	itemId=21117	level=22	xp=45.0	isMembersOverride=false
+Crafting	SAPPHIRE_NECKLACE	itemId=1656	level=22	xp=55.0	isMembersOverride=false
+Crafting	TIARA	itemId=5525	level=23	xp=52.5	isMembersOverride=false
+Crafting	SAPPHIRE_BRACELET	itemId=11072	level=23	xp=60.0	isMembersOverride=false
+Crafting	SAPPHIRE_AMULET_U	itemId=1675	level=24	xp=65.0	isMembersOverride=false
+Crafting	POT_LID	itemId=4440	level=25	xp=20.0	isMembersOverride=false
+Crafting	UNFIRED_POT_LID	itemId=4438	level=25	xp=20.0	isMembersOverride=false
+Crafting	WILLOW_BIRD_HOUSE	itemId=21518	level=25	xp=25.0	isMembersOverride=false
+Crafting	JADE_NECKLACE	itemId=21093	level=25	xp=54.0	isMembersOverride=false
+Crafting	DRIFT_NET	itemId=21652	level=26	xp=55.0	isMembersOverride=false
+Crafting	EMERALD_RING	itemId=1639	level=27	xp=55.0	isMembersOverride=false
+Crafting	OPAL_AMULET_U	itemId=21099	level=27	xp=55.0	isMembersOverride=false
+Crafting	EMERALD	itemId=1605	level=27	xp=67.5	isMembersOverride=false
+Crafting	HARDLEATHER_BODY	itemId=1131	level=28	xp=35.0	isMembersOverride=false
+Crafting	EMERALD_NECKLACE	itemId=1658	level=29	xp=60.0	isMembersOverride=false
+Crafting	JADE_BRACELET	itemId=21120	level=29	xp=60.0	isMembersOverride=false
+Crafting	ROPE	itemId=954	level=30	xp=25.0	isMembersOverride=true
+Crafting	EMERALD_BRACELET	itemId=11076	level=30	xp=65.0	isMembersOverride=false
+Crafting	EMERALD_AMULET_U	itemId=1677	level=31	xp=70.0	isMembersOverride=false
+Crafting	SPIKY_VAMBRACES	itemId=10077	level=32	xp=6.0	isMembersOverride=false
+Crafting	TOPAZ_NECKLACE	itemId=21096	level=32	xp=70.0	isMembersOverride=false
+Crafting	VIAL	itemId=229	level=33	xp=35.0	isMembersOverride=true
+Crafting	JADE_AMULET_U	itemId=21102	level=34	xp=70.0	isMembersOverride=false
+Crafting	RUBY_RING	itemId=1641	level=34	xp=70.0	isMembersOverride=false
+Crafting	RUBY	itemId=1603	level=34	xp=85.0	isMembersOverride=false
+Crafting	TEAK_BIRD_HOUSE	itemId=21521	level=35	xp=30.0	isMembersOverride=false
+Crafting	BROODOO_SHIELD	itemId=6235	level=35	xp=100.0	isMembersOverride=false
+Crafting	BASKET	itemId=5376	level=36	xp=56.0	isMembersOverride=false
+Crafting	COIF	itemId=1169	level=38	xp=37.0	isMembersOverride=true
+Crafting	TOPAZ_BRACELET	itemId=21123	level=38	xp=75.0	isMembersOverride=false
+Crafting	HEMP_YARN	itemId=31466	level=39	xp=60.0	isMembersOverride=false
+Crafting	BOLT_OF_CANVAS	itemId=31475	level=39	xp=75.0	isMembersOverride=false
+Crafting	RUBY_NECKLACE	itemId=1660	level=40	xp=75.0	isMembersOverride=false
+Crafting	HARD_LEATHER_SHIELD	itemId=22269	level=41	xp=70.0	isMembersOverride=false
+Crafting	GOLD_TIARA	itemId=26788	level=42	xp=35.0	isMembersOverride=false
+Crafting	FISHBOWL	itemId=6668	level=42	xp=42.5	isMembersOverride=false
+Crafting	RUBY_BRACELET	itemId=11085	level=42	xp=80.0	isMembersOverride=false
+Crafting	DIAMOND_RING	itemId=1643	level=43	xp=85.0	isMembersOverride=false
+Crafting	DIAMOND	itemId=1601	level=43	xp=107.5	isMembersOverride=false
+Crafting	SNAKESKIN_BOOTS	itemId=6328	level=45	xp=30.0	isMembersOverride=false
+Crafting	MAPLE_BIRD_HOUSE	itemId=22192	level=45	xp=35.0	isMembersOverride=false
+Crafting	TOPAZ_AMULET_U	itemId=21105	level=45	xp=80.0	isMembersOverride=false
+Crafting	UNPOWERED_ORB	itemId=567	level=46	xp=52.5	isMembersOverride=false
+Crafting	SNAKESKIN_VAMBRACES	itemId=6330	level=47	xp=35.0	isMembersOverride=false
+Crafting	SNAKESKIN_BANDANA	itemId=6326	level=48	xp=45.0	isMembersOverride=false
+Crafting	LANTERN_LENS	itemId=4542	level=49	xp=55.0	isMembersOverride=false
+Crafting	MAHOGANY_BIRD_HOUSE	itemId=22195	level=50	xp=40.0	isMembersOverride=false
+Crafting	RUBY_AMULET_U	itemId=1679	level=50	xp=85.0	isMembersOverride=false
+Crafting	SNAKESKIN_CHAPS	itemId=6324	level=51	xp=50.0	isMembersOverride=false
+Crafting	SNAKESKIN_BODY	itemId=6322	level=53	xp=55.0	isMembersOverride=false
+Crafting	WATER_BATTLESTAFF	itemId=1395	level=54	xp=100.0	isMembersOverride=false
+Crafting	DRAGONSTONE_RING	itemId=1645	level=55	xp=100.0	isMembersOverride=false
+Crafting	DRAGONSTONE	itemId=1615	level=55	xp=137.5	isMembersOverride=false
+Crafting	DIAMOND_NECKLACE	itemId=1662	level=56	xp=90.0	isMembersOverride=false
+Crafting	SNAKESKIN_SHIELD	itemId=22272	level=56	xp=100.0	isMembersOverride=false
+Crafting	GREEN_DHIDE_VAMB	itemId=1065	level=57	xp=62.0	isMembersOverride=true
+Crafting	DIAMOND_BRACELET	itemId=11092	level=58	xp=95.0	isMembersOverride=false
+Crafting	EARTH_BATTLESTAFF	itemId=1399	level=58	xp=112.5	isMembersOverride=false
+Crafting	YEW_BIRD_HOUSE	itemId=22198	level=60	xp=45.0	isMembersOverride=false
+Crafting	GREEN_DHIDE_CHAPS	itemId=1099	level=60	xp=124.0	isMembersOverride=true
+Crafting	CAMPHOR_CRATE	itemId=32364	level=62	xp=50.0	isMembersOverride=false
+Crafting	GREEN_DHIDE_SHIELD	itemId=22275	level=62	xp=124.0	isMembersOverride=false
+Crafting	FIRE_BATTLESTAFF	itemId=1393	level=62	xp=125.0	isMembersOverride=false
+Crafting	GREEN_DHIDE_BODY	itemId=1135	level=63	xp=186.0	isMembersOverride=true
+Crafting	BLUE_DHIDE_VAMB	itemId=2487	level=66	xp=70.0	isMembersOverride=false
+Crafting	AIR_BATTLESTAFF	itemId=1397	level=66	xp=137.5	isMembersOverride=false
+Crafting	ONYX_RING	itemId=6575	level=67	xp=115.0	isMembersOverride=false
+Crafting	ONYX	itemId=6573	level=67	xp=167.5	isMembersOverride=false
+Crafting	BLUE_DHIDE_CHAPS	itemId=2493	level=68	xp=140.0	isMembersOverride=false
+Crafting	BLUE_DHIDE_SHIELD	itemId=22278	level=69	xp=140.0	isMembersOverride=false
+Crafting	DIAMOND_AMULET_U	itemId=1681	level=70	xp=100.0	isMembersOverride=false
+Crafting	BLUE_DHIDE_BODY	itemId=2499	level=71	xp=210.0	isMembersOverride=false
+Crafting	DRAGONSTONE_NECKLACE	itemId=1664	level=72	xp=105.0	isMembersOverride=false
+Crafting	RED_DHIDE_VAMB	itemId=2489	level=73	xp=78.0	isMembersOverride=false
+Crafting	COTTON_YARN	itemId=31469	level=73	xp=105.0	isMembersOverride=false
+Crafting	BOLT_OF_COTTON	itemId=31478	level=73	xp=132.0	isMembersOverride=false
+Crafting	DRAGONSTONE_BRACELET	itemId=11115	level=74	xp=110.0	isMembersOverride=false
+Crafting	MAGIC_BIRD_HOUSE	itemId=22201	level=75	xp=50.0	isMembersOverride=false
+Crafting	RED_DHIDE_CHAPS	itemId=2495	level=75	xp=156.0	isMembersOverride=false
+Crafting	RED_DHIDE_SHIELD	itemId=22281	level=76	xp=156.0	isMembersOverride=false
+Crafting	RED_DHIDE_BODY	itemId=2501	level=77	xp=234.0	isMembersOverride=false
+Crafting	BLACK_DHIDE_VAMB	itemId=2491	level=79	xp=86.0	isMembersOverride=false
+Crafting	DRAGONSTONE_AMULET_U	itemId=1683	level=80	xp=150.0	isMembersOverride=false
+Crafting	ONYX_NECKLACE	itemId=6577	level=82	xp=120.0	isMembersOverride=false
+Crafting	BLACK_DHIDE_CHAPS	itemId=2497	level=82	xp=172.0	isMembersOverride=false
+Crafting	AMETHYST_BOLT_TIPS	itemId=21338	level=83	xp=4.0	isMembersOverride=false
+Crafting	BLACK_DHIDE_SHIELD	itemId=22284	level=83	xp=172.0	isMembersOverride=false
+Crafting	ONYX_BRACELET	itemId=11130	level=84	xp=125.0	isMembersOverride=false
+Crafting	BLACK_DHIDE_BODY	itemId=2503	level=84	xp=258.0	isMembersOverride=false
+Crafting	AMETHYST_ARROWTIPS	itemId=21350	level=85	xp=4.0	isMembersOverride=false
+Crafting	AMETHYST_JAVELIN_HEADS	itemId=21352	level=87	xp=12.0	isMembersOverride=false
+Crafting	LIGHT_ORB	itemId=10973	level=87	xp=70.0	isMembersOverride=false
+Crafting	AMETHYST_DART_TIP	itemId=25853	level=89	xp=7.5	isMembersOverride=false
+Crafting	ZENYTE_RING	itemId=19538	level=89	xp=150.0	isMembersOverride=false
+Crafting	ZENYTE	itemId=19493	level=89	xp=200.0	isMembersOverride=false
+Crafting	REDWOOD_BIRD_HOUSE	itemId=22204	level=90	xp=55.0	isMembersOverride=false
+Crafting	ONYX_AMULET_U	itemId=6579	level=90	xp=165.0	isMembersOverride=false
+Crafting	ZENYTE_NECKLACE	itemId=19535	level=92	xp=165.0	isMembersOverride=false
+Crafting	ZENYTE_BRACELET	itemId=19532	level=95	xp=180.0	isMembersOverride=false
+Crafting	ZENYTE_AMULET_U	itemId=19501	level=98	xp=200.0	isMembersOverride=false
+Farming	POTATOES	name=Potatoes	level=1	xp=8.0	icon=1942
+Farming	WINTER_SQIRK	name=Winter Sq'irk	level=1	xp=30.0	icon=10847
+Farming	DOCK_LEAF	name=Dock Leaf	level=1	xp=31.0	icon=8183
+Farming	FERN_BIG_PLANT	name=Fern (big plant)	level=1	xp=31.0	icon=8186
+Farming	PLANT	name=Plant	level=1	xp=31.0	icon=8180
+Farming	SHORT_PLANT	name=Short Plant	level=1	xp=31.0	icon=8189
+Farming	SPRING_SQIRK	name=Spring Sq'irk	level=1	xp=40.0	icon=10844
+Farming	AUTUMN_SQIRK	name=Autumn Sq'irk	level=1	xp=50.0	icon=10846
+Farming	SUMMER_SQIRK	name=Summer Sq'irk	level=1	xp=60.0	icon=10845
+Farming	BUSH	name=Bush	level=1	xp=70.0	icon=8187
+Farming	LARGE_LEAF_BUSH	name=Large Leaf Bush	level=1	xp=70.0	icon=8190
+Farming	SMALL_FERN	name=Small Fern	level=1	xp=70.0	icon=8181
+Farming	THISTLE	name=Thistle	level=1	xp=70.0	icon=8184
+Farming	FERN_SMALL_PLANT	name=Fern (small plant)	level=1	xp=100.0	icon=8182
+Farming	HUGE_PLANT	name=Huge Plant	level=1	xp=100.0	icon=8191
+Farming	REEDS	name=Reeds	level=1	xp=100.0	icon=8185
+Farming	TALL_PLANT	name=Tall Plant	level=1	xp=100.0	icon=8188
+Farming	ONIONS	name=Onions	level=5	xp=10.0	icon=1957
+Farming	CABBAGES	name=Cabbages	level=7	xp=10.0	icon=1965
+Farming	GUAM_LEAF	name=Guam Leaf	level=9	xp=11.0	icon=249
+Farming	TOMATOES	name=Tomatoes	level=12	xp=12.5	icon=1982
+Farming	MARRENTILL	name=Marrentill	level=14	xp=13.5	icon=251
+Farming	OAK_TREE	name=Oak Tree	level=15	xp=481.3	icon=1521
+Farming	FLAX	name=Flax	level=18	xp=16.0	icon=1779
+Farming	TARROMIN	name=Tarromin	level=19	xp=16.0	icon=253
+Farming	SWEETCORN	name=Sweetcorn	level=20	xp=17.0	icon=5986
+Farming	GIANT_SEAWEED	name=Giant seaweed	level=23	xp=21.0	icon=21504
+Farming	HARRALANDER	name=Harralander	level=26	xp=21.5	icon=255
+Farming	LIMPWURT_PLANT	name=Limpwurt Plant	level=26	xp=40.0	icon=225
+Farming	APPLE_TREE	name=Apple Tree	level=27	xp=1221.5	icon=1955
+Farming	ELKHRON_CORAL	name=Elkhorn Coral	level=28	xp=20.5	icon=31481
+Farming	GOUTWEED	name=Goutweed	level=29	xp=105.0	icon=3261
+Farming	WILLOW_TREE	name=Willow Tree	level=30	xp=1481.5	icon=1519
+Farming	STRAWBERRIES	name=Strawberries	level=31	xp=26.0	icon=5504
+Farming	RANARR_WEED	name=Ranarr Weed	level=32	xp=27.0	icon=257
+Farming	BANANA_TREE	name=Banana Tree	level=33	xp=1778.5	icon=1963
+Farming	TEAK_TREE	name=Teak Tree	level=35	xp=7315.0	icon=6333
+Farming	HEMP	name=Hemp	level=37	xp=33.0	icon=31457
+Farming	TOADFLAX	name=Toadflax	level=38	xp=34.0	icon=2998
+Farming	ORANGE_TREE	name=Orange Tree	level=39	xp=2505.7	icon=2108
+Farming	CURRY_TREE	name=Curry Tree	level=42	xp=2946.9	icon=5970
+Farming	IRIT_LEAF	name=Irit Leaf	level=44	xp=43.0	icon=259
+Farming	MAPLE_TREE	name=Maple Tree	level=45	xp=3448.4	icon=1517
+Farming	WATERMELONS	name=Watermelons	level=47	xp=49.0	icon=5982
+Farming	AVANTOE	name=Avantoe	level=50	xp=54.5	icon=261
+Farming	PINEAPPLE_PLANT	name=Pineapple Plant	level=51	xp=4662.7	icon=2114
+Farming	PILLAR_CORAL	name=Pillar Coral	level=52	xp=52.0	icon=31484
+Farming	MAHOGANY_TREE	name=Mahogany Tree	level=55	xp=15783.0	icon=6332
+Farming	KWUARM	name=Kwuarm	level=56	xp=69.0	icon=263
+Farming	PAPAYA_TREE	name=Papaya Tree	level=57	xp=6218.4	icon=5972
+Farming	WHITE_LILY	name=White lily	level=58	xp=292.0	icon=22932
+Farming	YEW_TREE	name=Yew Tree	level=60	xp=7150.9	icon=1515
+Farming	SNAPE_GRASS	name=Snape grass	level=61	xp=82.0	icon=231
+Farming	SNAPDRAGON	name=Snapdragon	level=62	xp=87.5	icon=3000
+Farming	HUASCA	name=Huasca	level=65	xp=86.5	icon=30097
+Farming	HESPORI	name=Hespori	level=65	xp=12662.0	icon=23044
+Farming	CAMPHOR_TREE	name=Camphor Tree	level=66	xp=17928.0	icon=32904
+Farming	CADANTINE	name=Cadantine	level=67	xp=106.5	icon=265
+Farming	PALM_TREE	name=Palm Tree	level=68	xp=10260.6	icon=5974
+Farming	COTTON_BOLL	name=Cotton Boll	level=71	xp=72.0	icon=31460
+Farming	CALQUAT_TREE	name=Calquat Tree	level=72	xp=12225.5	icon=5980
+Farming	LANTADYME	name=Lantadyme	level=73	xp=134.5	icon=2481
+Farming	CRYSTAL_TREE	name=Crystal Tree	level=74	xp=13366.0	icon=23962
+Farming	MAGIC_TREE	name=Magic Tree	level=75	xp=13913.8	icon=1513
+Farming	UMBRAL_CORAL	name=Umbral Coral	level=77	xp=136.0	icon=31487
+Farming	DWARF_WEED	name=Dwarf Weed	level=79	xp=170.5	icon=267
+Farming	IRONWOOD_TREE	name=Ironwood Tree	level=80	xp=20525.0	icon=32907
+Farming	DRAGONFRUIT_TREE	name=Dragonfruit Tree	level=81	xp=17895.0	icon=22929
+Farming	SPIRIT_TREE	name=Spirit Tree	level=83	xp=19501.3	icon=6063
+Farming	TORSTOL	name=Torstol	level=85	xp=199.5	icon=269
+Farming	CELASTRUS_TREE	name=Celastrus Tree	level=85	xp=14334.0	icon=22935
+Farming	REDWOOD_TREE	name=Redwood Tree	level=90	xp=22680.0	icon=19669
+Farming	ROSEWOOD_TREE	name=Rosewood Tree	level=92	xp=23352.0	icon=32910
+Firemaking	SACRED_OIL_2	itemId=3434	nameOverride=Applying Sacred oil(2)	level=1	xp=10.0	firemakingMethod=SACRED_OIL
+Firemaking	SACRED_OIL_3	itemId=3432	nameOverride=Applying Sacred oil(3)	level=1	xp=15.0	firemakingMethod=SACRED_OIL
+Firemaking	SACRED_OIL_4	itemId=3430	nameOverride=Applying Sacred oil(4)	level=1	xp=20.0	firemakingMethod=SACRED_OIL
+Firemaking	ACHEY_TREE_LOGS	itemId=2862	nameOverride=null	level=1	xp=40.0	firemakingMethod=NORMAL_LOGS
+Firemaking	LOGS	itemId=1511	nameOverride=null	level=1	xp=40.0	firemakingMethod=NORMAL_LOGS
+Firemaking	PYRE_LOGS	itemId=3438	nameOverride=null	level=5	xp=50.0	firemakingMethod=PYRE_LOGS
+Firemaking	OAK_LOGS	itemId=1521	nameOverride=null	level=15	xp=60.0	firemakingMethod=NORMAL_LOGS
+Firemaking	OAK_PYRE_LOGS	itemId=3440	nameOverride=null	level=20	xp=70.0	firemakingMethod=PYRE_LOGS
+Firemaking	WILLOW_LOGS	itemId=1519	nameOverride=null	level=30	xp=90.0	firemakingMethod=NORMAL_LOGS
+Firemaking	WILLOW_PYRE_LOGS	itemId=3442	nameOverride=null	level=35	xp=100.0	firemakingMethod=PYRE_LOGS
+Firemaking	TEAK_LOGS	itemId=6333	nameOverride=null	level=35	xp=105.0	firemakingMethod=NORMAL_LOGS
+Firemaking	JATOBA_LOGS	itemId=32902	nameOverride=null	level=40	xp=120.0	firemakingMethod=NORMAL_LOGS
+Firemaking	TEAK_PYRE_LOGS	itemId=6211	nameOverride=null	level=40	xp=120.0	firemakingMethod=PYRE_LOGS
+Firemaking	ARCTIC_PINE_LOGS	itemId=10810	nameOverride=null	level=42	xp=125.0	firemakingMethod=NORMAL_LOGS
+Firemaking	MAPLE_LOGS	itemId=1517	nameOverride=null	level=45	xp=135.0	firemakingMethod=NORMAL_LOGS
+Firemaking	ARCTIC_PYRE_LOGS	itemId=10808	nameOverride=null	level=47	xp=158.0	firemakingMethod=PYRE_LOGS
+Firemaking	MAHOGANY_LOGS	itemId=6332	nameOverride=null	level=50	xp=157.5	firemakingMethod=NORMAL_LOGS
+Firemaking	MAPLE_PYRE_LOGS	itemId=3444	nameOverride=null	level=50	xp=175.0	firemakingMethod=PYRE_LOGS
+Firemaking	MAHOGANY_PYRE_LOGS	itemId=6213	nameOverride=null	level=55	xp=210.0	firemakingMethod=PYRE_LOGS
+Firemaking	YEW_LOGS	itemId=1515	nameOverride=null	level=60	xp=202.5	firemakingMethod=NORMAL_LOGS
+Firemaking	BLISTERWOOD_LOGS	itemId=24691	nameOverride=null	level=62	xp=96.0	firemakingMethod=NORMAL_LOGS
+Firemaking	YEW_PYRE_LOGS	itemId=3446	nameOverride=null	level=65	xp=255.0	firemakingMethod=PYRE_LOGS
+Firemaking	CAMPHOR_LOGS	itemId=32904	nameOverride=null	level=66	xp=180.0	firemakingMethod=NORMAL_LOGS
+Firemaking	CAMPHOR_PYRE_LOGS	itemId=31383	nameOverride=null	level=71	xp=320.0	firemakingMethod=PYRE_LOGS
+Firemaking	MAGIC_LOGS	itemId=1513	nameOverride=null	level=75	xp=303.8	firemakingMethod=NORMAL_LOGS
+Firemaking	IRONWOOD_LOGS	itemId=32907	nameOverride=null	level=80	xp=220.5	firemakingMethod=NORMAL_LOGS
+Firemaking	MAGIC_PYRE_LOGS	itemId=3448	nameOverride=null	level=80	xp=404.5	firemakingMethod=PYRE_LOGS
+Firemaking	IRONWOOD_PYRE_LOGS	itemId=31386	nameOverride=null	level=85	xp=435.0	firemakingMethod=PYRE_LOGS
+Firemaking	REDWOOD_LOGS	itemId=19669	nameOverride=null	level=90	xp=350.0	firemakingMethod=NORMAL_LOGS
+Firemaking	ROSEWOOD_LOGS	itemId=32910	nameOverride=null	level=92	xp=268.0	firemakingMethod=NORMAL_LOGS
+Firemaking	REDWOOD_PYRE_LOGS	itemId=19672	nameOverride=null	level=95	xp=500.0	firemakingMethod=PYRE_LOGS
+Firemaking	ROSEWOOD_PYRE_LOGS	itemId=31389	nameOverride=null	level=97	xp=580.0	firemakingMethod=PYRE_LOGS
+Fletching	ARROW_SHAFT	itemId=52	level=1	xp=0.33
+Fletching	HEADLESS_ARROW	itemId=53	level=1	xp=1.0
+Fletching	BRONZE_ARROW	itemId=882	level=1	xp=1.3
+Fletching	BRONZE_JAVELIN	itemId=825	level=3	xp=1.0
+Fletching	OGRE_ARROW	itemId=2866	level=5	xp=1.0
+Fletching	SHORTBOW	itemId=841	level=5	xp=5.0
+Fletching	SHORTBOW_U	itemId=50	level=5	xp=5.0
+Fletching	BRONZE_BOLTS	itemId=877	level=9	xp=0.5
+Fletching	BRONZE_CROSSBOW	itemId=9174	level=9	xp=6.0
+Fletching	WOODEN_STOCK	itemId=9440	level=9	xp=6.0
+Fletching	BRONZE_CROSSBOW_U	itemId=9454	level=9	xp=12.0
+Fletching	BRONZE_DART	itemId=806	level=10	xp=1.8
+Fletching	LONGBOW	itemId=839	level=10	xp=10.0
+Fletching	LONGBOW_U	itemId=48	level=10	xp=10.0
+Fletching	OPAL_BOLTS	itemId=879	level=11	xp=1.6
+Fletching	IRON_ARROW	itemId=884	level=15	xp=2.5
+Fletching	IRON_JAVELIN	itemId=826	level=17	xp=2.0
+Fletching	OAK_SHORTBOW	itemId=843	level=20	xp=16.5
+Fletching	OAK_SHORTBOW_U	itemId=54	level=20	xp=16.5
+Fletching	OAK_VALE_TOTEM	itemId=31054	level=20	xp=254.8
+Fletching	IRON_DART	itemId=807	level=22	xp=3.8
+Fletching	BLURITE_CROSSBOW	itemId=9176	level=24	xp=16.0
+Fletching	OAK_STOCK	itemId=9442	level=24	xp=16.0
+Fletching	BLURITE_CROSSBOW_U	itemId=9456	level=24	xp=32.0
+Fletching	OAK_LONGBOW	itemId=845	level=25	xp=25.0
+Fletching	OAK_LONGBOW_U	itemId=56	level=25	xp=25.0
+Fletching	OAK_SHIELD	itemId=22251	level=27	xp=50.0
+Fletching	STEEL_ARROW	itemId=886	level=30	xp=5.0
+Fletching	KEBBIT_BOLTS	itemId=10158	level=32	xp=1.0
+Fletching	STEEL_JAVELIN	itemId=827	level=32	xp=5.0
+Fletching	WILLOW_SHORTBOW	itemId=849	level=35	xp=33.3
+Fletching	WILLOW_SHORTBOW_U	itemId=60	level=35	xp=33.3
+Fletching	WILLOW_VALE_TOTEM	itemId=31054	level=35	xp=634.4
+Fletching	STEEL_DART	itemId=808	level=37	xp=7.5
+Fletching	IRON_BOLTS	itemId=9140	level=39	xp=1.5
+Fletching	IRON_CROSSBOW	itemId=9177	level=39	xp=22.0
+Fletching	WILLOW_STOCK	itemId=9444	level=39	xp=22.0
+Fletching	IRON_CROSSBOW_U	itemId=9457	level=39	xp=44.0
+Fletching	WILLOW_LONGBOW	itemId=847	level=40	xp=41.5
+Fletching	WILLOW_LONGBOW_U	itemId=58	level=40	xp=41.5
+Fletching	BATTLESTAFF	itemId=1391	level=40	xp=80.0
+Fletching	PEARL_BOLTS	itemId=880	level=41	xp=3.2
+Fletching	LONG_KEBBIT_BOLTS	itemId=10159	level=42	xp=1.3
+Fletching	WILLOW_SHIELD	itemId=22254	level=42	xp=83.0
+Fletching	SILVER_BOLTS	itemId=9145	level=43	xp=2.5
+Fletching	MITHRIL_ARROW	itemId=888	level=45	xp=7.5
+Fletching	STEEL_BOLTS	itemId=9141	level=46	xp=3.5
+Fletching	STEEL_CROSSBOW	itemId=9179	level=46	xp=27.0
+Fletching	TEAK_STOCK	itemId=9446	level=46	xp=27.0
+Fletching	STEEL_CROSSBOW_U	itemId=9459	level=46	xp=54.0
+Fletching	MITHRIL_JAVELIN	itemId=828	level=47	xp=8.0
+Fletching	MAPLE_SHORTBOW	itemId=853	level=50	xp=50.0
+Fletching	MAPLE_SHORTBOW_U	itemId=64	level=50	xp=50.0
+Fletching	MAPLE_VALE_TOTEM	itemId=31054	level=50	xp=1007.2
+Fletching	BARBED_BOLTS	itemId=881	level=51	xp=9.5
+Fletching	BROAD_ARROWS	itemId=4150	level=52	xp=10.0
+Fletching	MITHRIL_DART	itemId=809	level=52	xp=11.2
+Fletching	GREENMAN_STATUE	itemId=31027	level=53	xp=55.0
+Fletching	MITHRIL_BOLTS	itemId=9142	level=54	xp=5.0
+Fletching	MAPLE_STOCK	itemId=9448	level=54	xp=32.0
+Fletching	MITHRIL_CROSSBOW	itemId=9181	level=54	xp=32.0
+Fletching	MITHRIL_CROSSBOW_U	itemId=9461	level=54	xp=64.0
+Fletching	BROAD_BOLTS	itemId=11875	level=55	xp=3.0
+Fletching	MAPLE_LONGBOW	itemId=851	level=55	xp=58.2
+Fletching	MAPLE_LONGBOW_U	itemId=62	level=55	xp=58.3
+Fletching	SAPPHIRE_BOLTS	itemId=9337	level=56	xp=4.7
+Fletching	MAPLE_SHIELD	itemId=22257	level=57	xp=116.5
+Fletching	EMERALD_BOLTS	itemId=9338	level=58	xp=5.5
+Fletching	CAMPHOR_BLOWPIPE	itemId=31575	level=58	xp=140.0
+Fletching	HUNTERS_SPEAR	itemId=29305	level=60	xp=9.5
+Fletching	ADAMANT_ARROW	itemId=890	level=60	xp=10.0
+Fletching	ADAMANT_BOLTS	itemId=9143	level=61	xp=7.0
+Fletching	ADAMANT_CROSSBOW	itemId=9183	level=61	xp=41.0
+Fletching	MAHOGANY_STOCK	itemId=9450	level=61	xp=41.0
+Fletching	ADAMANT_CROSSBOW_U	itemId=9463	level=61	xp=82.0
+Fletching	ADAMANT_JAVELIN	itemId=829	level=62	xp=10.0
+Fletching	RUBY_BOLTS	itemId=9339	level=63	xp=6.3
+Fletching	DIAMOND_BOLTS	itemId=9340	level=65	xp=7.0
+Fletching	YEW_SHORTBOW	itemId=857	level=65	xp=67.5
+Fletching	YEW_SHORTBOW_U	itemId=68	level=65	xp=67.5
+Fletching	YEW_VALE_TOTEM	itemId=31054	level=65	xp=1635.2
+Fletching	ADAMANT_DART	itemId=810	level=67	xp=15.0
+Fletching	RUNITE_BOLTS	itemId=9144	level=69	xp=10.0
+Fletching	RUNE_CROSSBOW	itemId=9185	level=69	xp=50.0
+Fletching	YEW_STOCK	itemId=9452	level=69	xp=50.0
+Fletching	RUNITE_CROSSBOW_U	itemId=9465	level=69	xp=100.0
+Fletching	YEW_LONGBOW	itemId=855	level=70	xp=75.0
+Fletching	YEW_LONGBOW_U	itemId=66	level=70	xp=75.0
+Fletching	DRAGONSTONE_BOLTS	itemId=9341	level=71	xp=8.2
+Fletching	YEW_SHIELD	itemId=22260	level=72	xp=150.0
+Fletching	IRONWOOD_BLOWPIPE	itemId=31579	level=72	xp=170.0
+Fletching	ONYX_BOLTS	itemId=9342	level=73	xp=9.4
+Fletching	ATLATL_DART_TIPS	itemId=30998	level=74	xp=0.1
+Fletching	ATLATL_DART_SHAFT	itemId=31004	level=74	xp=0.3
+Fletching	HEADLESS_ATLATL_DART	itemId=31010	level=74	xp=1.0
+Fletching	ATLATL_DART	itemId=28991	level=74	xp=9.5
+Fletching	RUNE_ARROW	itemId=892	level=75	xp=12.5
+Fletching	AMETHYST_BROAD_BOLTS	itemId=21316	level=76	xp=10.6
+Fletching	RUNE_JAVELIN	itemId=830	level=77	xp=12.4
+Fletching	DRAGON_CROSSBOW	itemId=21902	level=78	xp=70.0
+Fletching	MAGIC_STOCK	itemId=21952	level=78	xp=70.0
+Fletching	TOXIC_BLOWPIPE	itemId=12926	level=78	xp=120.0
+Fletching	DRAGON_CROSSBOW_U	itemId=21921	level=78	xp=135.0
+Fletching	GREENMAN_CARVING	itemId=31024	level=79	xp=70.0
+Fletching	MAGIC_SHORTBOW	itemId=861	level=80	xp=83.3
+Fletching	MAGIC_SHORTBOW_U	itemId=72	level=80	xp=83.3
+Fletching	MAGIC_VALE_TOTEM	itemId=31054	level=80	xp=3103.6
+Fletching	RUNE_DART	itemId=811	level=81	xp=18.8
+Fletching	AMETHYST_ARROW	itemId=21326	level=82	xp=13.5
+Fletching	DRAGON_BOLTS	itemId=21930	level=84	xp=12.0
+Fletching	AMETHYST_JAVELIN	itemId=21318	level=84	xp=13.5
+Fletching	ROSEWOOD_BLOWPIPE	itemId=31583	level=84	xp=200.0
+Fletching	MAGIC_LONGBOW	itemId=859	level=85	xp=91.5
+Fletching	MAGIC_LONGBOW_U	itemId=70	level=85	xp=91.5
+Fletching	MAGIC_SHIELD	itemId=22263	level=87	xp=183.0
+Fletching	REDWOOD_HIKING_STAFF	itemId=31049	level=90	xp=10.5
+Fletching	DRAGON_ARROW	itemId=11212	level=90	xp=15.0
+Fletching	AMETHYST_DART	itemId=25849	level=90	xp=21.0
+Fletching	REDWOOD_VALE_TOTEM	itemId=31054	level=90	xp=3787.2
+Fletching	DRAGON_JAVELIN	itemId=19484	level=92	xp=15.0
+Fletching	REDWOOD_SHIELD	itemId=22266	level=92	xp=216.0
+Fletching	DRAGON_DART	itemId=11230	level=95	xp=25.0
+Herblore	GUAM_LEAF	itemId=249	level=3	xp=2.5
+Herblore	ATTACK_POTION_3	itemId=121	level=3	xp=25.0
+Herblore	MARRENTILL	itemId=251	level=5	xp=3.8
+Herblore	ANTIPOISON_3	itemId=175	level=5	xp=37.5
+Herblore	RELICYMS_BALM_3	itemId=4844	level=8	xp=40.0
+Herblore	TARROMIN	itemId=253	level=11	xp=5.0
+Herblore	STRENGTH_POTION_3	itemId=115	level=12	xp=50.0
+Herblore	SERUM_207_3	itemId=3410	level=15	xp=50.0
+Herblore	GUTHIX_REST_3	itemId=4419	level=18	xp=59.0
+Herblore	GUAM_TAR	itemId=10142	level=19	xp=30.0
+Herblore	HARRALANDER	itemId=255	level=20	xp=6.3
+Herblore	COMPOST_POTION_3	itemId=6472	level=22	xp=60.0
+Herblore	RESTORE_POTION_3	itemId=127	level=22	xp=62.5
+Herblore	RANARR_WEED	itemId=257	level=25	xp=7.5
+Herblore	ENERGY_POTION_3	itemId=3010	level=26	xp=67.5
+Herblore	TOADFLAX	itemId=2998	level=30	xp=8.0
+Herblore	DEFENCE_POTION_3	itemId=133	level=30	xp=75.0
+Herblore	MARRENTILL_TAR	itemId=10143	level=31	xp=42.5
+Herblore	AGILITY_POTION_3	itemId=3034	level=34	xp=80.0
+Herblore	COMBAT_POTION_3	itemId=9741	level=36	xp=84.0
+Herblore	PRAYER_POTION_3	itemId=139	level=38	xp=87.5
+Herblore	TARROMIN_TAR	itemId=10144	level=39	xp=55.0
+Herblore	IRIT_LEAF	itemId=259	level=40	xp=8.8
+Herblore	HARRALANDER_TAR	itemId=10145	level=44	xp=72.5
+Herblore	SUPER_ATTACK_3	itemId=145	level=45	xp=100.0
+Herblore	AVANTOE	itemId=261	level=48	xp=10.0
+Herblore	SUPERANTIPOISON_3	itemId=181	level=48	xp=106.3
+Herblore	ANTI_ODOUR_SALT	itemId=31712	level=49	xp=11.0
+Herblore	FISHING_POTION_3	itemId=151	level=50	xp=112.5
+Herblore	SUPER_ENERGY_3	itemId=3018	level=52	xp=117.5
+Herblore	HUNTER_POTION_3	itemId=10000	level=53	xp=120.0
+Herblore	KWUARM	itemId=263	level=54	xp=11.3
+Herblore	GOADING_POTION_3	itemId=30140	level=54	xp=132.0
+Herblore	IRIT_TAR	itemId=28837	level=55	xp=85.0
+Herblore	SUPER_STRENGTH_3	itemId=157	level=55	xp=125.0
+Herblore	HAEMOSTATIC_POULTICE	itemId=31587	level=56	xp=27.0
+Herblore	HAEMOSTATIC_DRESSING_3	itemId=31593	level=56	xp=100.0
+Herblore	MAGIC_ESSENCE_POTION_3	itemId=9022	level=57	xp=130.0
+Herblore	HUASCA	itemId=30097	level=58	xp=11.8
+Herblore	PRAYER_REGENERATION_POTION	itemId=30128	level=58	xp=132.0
+Herblore	SNAPDRAGON	itemId=3000	level=59	xp=11.8
+Herblore	WEAPON_POISON	itemId=187	level=60	xp=137.5
+Herblore	ALCOAUGMENTATOR	itemId=30014	level=60	xp=190.0
+Herblore	LIPLACK_LIQUOR	itemId=30017	level=60	xp=190.0
+Herblore	MAMMOTHMIGHT_MIX	itemId=30011	level=60	xp=190.0
+Herblore	SUPER_FISHING_POTION_3	itemId=31605	level=62	xp=140.5
+Herblore	SUPER_RESTORE_3	itemId=3026	level=63	xp=142.5
+Herblore	MYSTIC_MANA_AMALGAM	itemId=30012	level=63	xp=215.0
+Herblore	CADANTINE	itemId=265	level=65	xp=12.5
+Herblore	SANFEW_SERUM_3	itemId=10927	level=65	xp=160.0
+Herblore	EXTREME_ENERGY_POTION_4	itemId=31614	level=66	xp=84.0
+Herblore	SUPER_DEFENCE_3	itemId=163	level=66	xp=150.0
+Herblore	MARLEYS_MOONLIGHT	itemId=30013	level=66	xp=240.0
+Herblore	LANTADYME	itemId=2481	level=67	xp=13.1
+Herblore	SUPER_HUNTER_POTION_3	itemId=31629	level=67	xp=154.0
+Herblore	ANTIDOTE_PLUS_4	itemId=5943	level=68	xp=155.0
+Herblore	ANTIFIRE_POTION_3	itemId=2454	level=69	xp=157.5
+Herblore	AZURE_AURA_MIX	itemId=30016	level=69	xp=265.0
+Herblore	DIVINE_SUPER_ATTACK_POTION_4	itemId=23697	level=70	xp=2.0
+Herblore	DIVINE_SUPER_DEFENCE_POTION_4	itemId=23721	level=70	xp=2.0
+Herblore	DIVINE_SUPER_STRENGTH_POTION_4	itemId=23709	level=70	xp=2.0
+Herblore	DWARF_WEED	itemId=267	level=70	xp=13.8
+Herblore	RANGING_POTION_3	itemId=169	level=72	xp=162.5
+Herblore	AQUALUX_AMALGAM	itemId=30015	level=72	xp=290.0
+Herblore	WEAPON_POISON_PLUS	itemId=5937	level=73	xp=190.0
+Herblore	DIVINE_RANGING_POTION_4	itemId=23733	level=74	xp=2.0
+Herblore	TORSTOL	itemId=269	level=75	xp=15.0
+Herblore	MEGALITE_LIQUID	itemId=30019	level=75	xp=315.0
+Herblore	MAGIC_POTION_3	itemId=3042	level=76	xp=172.5
+Herblore	STAMINA_POTION_4	itemId=12625	level=77	xp=102.0
+Herblore	DIVINE_MAGIC_POTION_4	itemId=23745	level=78	xp=2.0
+Herblore	ZAMORAK_BREW_3	itemId=189	level=78	xp=175.0
+Herblore	ANTILEECH_LOTION	itemId=30018	level=78	xp=340.0
+Herblore	ANTIDOTE_PLUS_PLUS_4	itemId=5952	level=79	xp=177.5
+Herblore	BASTION_POTION_3	itemId=22464	level=80	xp=155.0
+Herblore	BATTLEMAGE_POTION_3	itemId=22452	level=80	xp=155.0
+Herblore	SARADOMIN_BREW_3	itemId=6687	level=81	xp=180.0
+Herblore	SURGE_POTION_3	itemId=30878	level=81	xp=185.0
+Herblore	MIXALOT	itemId=30020	level=81	xp=365.0
+Herblore	WEAPON_POISON_PLUS_PLUS	itemId=5940	level=82	xp=190.0
+Herblore	EXTENDED_ANTIFIRE_4	itemId=11951	level=84	xp=110.0
+Herblore	EXTENDED_STAMINA_POTION_4	itemId=31638	level=85	xp=110.0
+Herblore	ANCIENT_BREW_4	itemId=26340	level=85	xp=190.0
+Herblore	DIVINE_BASTION_POTION_4	itemId=24635	level=86	xp=2.0
+Herblore	DIVINE_BATTLEMAGE_POTION_4	itemId=24623	level=86	xp=2.0
+Herblore	ANTIVENOM_4	itemId=12905	level=87	xp=120.0
+Herblore	MENAPHITE_REMEDY_3	itemId=27205	level=88	xp=200.0
+Herblore	ARMADYL_BREW_3	itemId=31653	level=89	xp=205.0
+Herblore	SUPER_COMBAT_POTION_4	itemId=12695	level=90	xp=150.0
+Herblore	FORGOTTEN_BREW_4	itemId=27629	level=91	xp=145.0
+Herblore	SUPER_ANTIFIRE_4	itemId=21978	level=92	xp=130.0
+Herblore	EXTENDED_ANTIVENOM_PLUS_4	itemId=29824	level=94	xp=80.0
+Herblore	ANTIVENOM_PLUS_4	itemId=12913	level=94	xp=125.0
+Herblore	DIVINE_SUPER_COMBAT_POTION_4	itemId=23685	level=97	xp=2.0
+Herblore	EXTENDED_SUPER_ANTIFIRE_4	itemId=22209	level=98	xp=160.0
+Magic	WIND_STRIKE	name=Wind Strike	level=1	xp=5.5	sprite=15	isMembers=false
+Magic	CONFUSE	name=Confuse	level=3	xp=13.0	sprite=16	isMembers=false
+Magic	ENCHANT_OPAL_BOLT	name=Enchant Opal Bolt	level=4	xp=9.0	sprite=358	isMembers=true
+Magic	WATER_STRIKE	name=Water Strike	level=5	xp=7.5	sprite=17	isMembers=false
+Magic	ARCEUUS_LIBRARY_TELEPORT	name=Arceuus Library Teleport	level=6	xp=10.0	sprite=1252	isMembers=true
+Magic	ENCHANT_SAPPHIRE_BOLT	name=Enchant Sapphire Bolt	level=7	xp=17.5	sprite=358	isMembers=true
+Magic	ENCHANT_SAPPHIRE_JEWELLERY	name=Enchant Sapphire Jewellery	level=7	xp=17.5	sprite=18	isMembers=false
+Magic	EARTH_STRIKE	name=Earth Strike	level=9	xp=9.5	sprite=19	isMembers=false
+Magic	WEAKEN	name=Weaken	level=11	xp=21.0	sprite=20	isMembers=false
+Magic	FIRE_STRIKE	name=Fire Strike	level=13	xp=11.5	sprite=21	isMembers=false
+Magic	ENCHANT_JADE_BOLT	name=Enchant Jade Bolt	level=14	xp=19.0	sprite=358	isMembers=true
+Magic	BONES_TO_BANANAS	name=Bones To Bananas	level=15	xp=25.0	sprite=22	isMembers=false
+Magic	BASIC_REANIMATION	name=Basic Reanimation	level=16	xp=32.0	sprite=1247	isMembers=true
+Magic	WIND_BOLT	name=Wind Bolt	level=17	xp=13.5	sprite=23	isMembers=false
+Magic	DRAYNOR_MANOR_TELEPORT	name=Draynor Manor Teleport	level=17	xp=16.0	sprite=1253	isMembers=true
+Magic	CURSE	name=Curse	level=19	xp=29.0	sprite=24	isMembers=false
+Magic	BIND	name=Bind	level=20	xp=30.0	sprite=319	isMembers=false
+Magic	LOW_LEVEL_ALCHEMY	name=Low Level Alchemy	level=21	xp=31.0	sprite=25	isMembers=false
+Magic	WATER_BOLT	name=Water Bolt	level=23	xp=16.5	sprite=26	isMembers=false
+Magic	ENCHANT_PEARL_BOLT	name=Enchant Pearl Bolt	level=24	xp=29.0	sprite=358	isMembers=true
+Magic	VARROCK_TELEPORT	name=Varrock Teleport	level=25	xp=35.0	sprite=27	isMembers=false
+Magic	ENCHANT_EMERALD_BOLT	name=Enchant Emerald Bolt	level=27	xp=37.0	sprite=358	isMembers=true
+Magic	ENCHANT_EMERALD_JEWELLERY	name=Enchant Emerald Jewellery	level=27	xp=37.0	sprite=28	isMembers=false
+Magic	MIND_ALTAR_TELEPORT	name=Mind Altar Teleport	level=28	xp=22.0	sprite=1256	isMembers=true
+Magic	EARTH_BOLT	name=Earth Bolt	level=29	xp=19.5	sprite=29	isMembers=false
+Magic	ENCHANT_TOPAZ_BOLT	name=Enchant Topaz Bolt	level=29	xp=33.0	sprite=358	isMembers=true
+Magic	LUMBRIDGE_TELEPORT	name=Lumbridge Teleport	level=31	xp=41.0	sprite=30	isMembers=false
+Magic	TELEKINETIC_GRAB	name=Telekinetic Grab	level=33	xp=43.0	sprite=31	isMembers=false
+Magic	RESPAWN_TELEPORT	name=Respawn Teleport	level=34	xp=27.0	sprite=1257	isMembers=true
+Magic	FIRE_BOLT	name=Fire Bolt	level=35	xp=22.5	sprite=32	isMembers=false
+Magic	GHOSTLY_GRASP	name=Ghostly Grasp	level=35	xp=22.5	sprite=1267	isMembers=true
+Magic	FALADOR_TELEPORT	name=Falador Teleport	level=37	xp=48.0	sprite=33	isMembers=false
+Magic	RESURRECT_LESSER_THRALL	name=Resurrect Lesser Thrall	level=38	xp=55.0	sprite=1270	isMembers=true
+Magic	CRUMBLE_UNDEAD	name=Crumble Undead	level=39	xp=24.5	sprite=34	isMembers=false
+Magic	SALVE_GRAVEYARD_TELEPORT	name=Salve Graveyard Teleport	level=40	xp=30.0	sprite=1254	isMembers=true
+Magic	TELEPORT_TO_HOUSE	name=Teleport To House	level=40	xp=30.0	sprite=355	isMembers=true
+Magic	WIND_BLAST	name=Wind Blast	level=41	xp=25.5	sprite=35	isMembers=false
+Magic	ADEPT_REANIMATION	name=Adept Reanimation	level=41	xp=80.0	sprite=1248	isMembers=true
+Magic	SUPERHEAT_ITEM	name=Superheat Item	level=43	xp=53.0	sprite=36	isMembers=false
+Magic	INFERIOR_DEMONBANE	name=Inferior Demonbane	level=44	xp=27.0	sprite=1302	isMembers=true
+Magic	CAMELOT_TELEPORT	name=Camelot Teleport	level=45	xp=55.5	sprite=37	isMembers=true
+Magic	WATER_BLAST	name=Water Blast	level=47	xp=28.5	sprite=38	isMembers=false
+Magic	SHADOW_VEIL	name=Shadow Veil	level=47	xp=58.0	sprite=1315	isMembers=true
+Magic	FENKENSTRAINS_CASTLE_TELEPORT	name=Fenkenstrain's Castle Teleport	level=48	xp=50.0	sprite=1259	isMembers=true
+Magic	KOUREND_CASTLE_TELEPORT	name=Kourend Castle Teleport	level=48	xp=58.0	sprite=360	isMembers=true
+Magic	ENCHANT_RUBY_BOLT	name=Enchant Ruby Bolt	level=49	xp=59.0	sprite=358	isMembers=true
+Magic	ENCHANT_RUBY_JEWELLERY	name=Enchant Ruby Jewellery	level=49	xp=59.0	sprite=39	isMembers=false
+Magic	IBAN_BLAST	name=Iban Blast	level=50	xp=30.0	sprite=53	isMembers=true
+Magic	MAGIC_DART	name=Magic Dart	level=50	xp=30.0	sprite=324	isMembers=true
+Magic	SMOKE_RUSH	name=Smoke Rush	level=50	xp=30.0	sprite=329	isMembers=true
+Magic	DARK_LURE	name=Dark Lure	level=50	xp=60.0	sprite=1316	isMembers=true
+Magic	SNARE	name=Snare	level=50	xp=60.0	sprite=320	isMembers=false
+Magic	ARDOUGNE_TELEPORT	name=Ardougne Teleport	level=51	xp=61.0	sprite=54	isMembers=true
+Magic	SHADOW_RUSH	name=Shadow Rush	level=52	xp=31.0	sprite=337	isMembers=true
+Magic	EARTH_BLAST	name=Earth Blast	level=53	xp=31.5	sprite=40	isMembers=false
+Magic	CIVITAS_ILLA_FORTIS_TELEPORT	name=Civitas illa Fortis Teleport	level=54	xp=64.0	sprite=367	isMembers=true
+Magic	PADDEWWA_TELEPORT	name=Paddewwa Teleport	level=54	xp=64.0	sprite=341	isMembers=true
+Magic	HIGH_LEVEL_ALCHEMY	name=High Level Alchemy	level=55	xp=65.0	sprite=41	isMembers=false
+Magic	BLOOD_RUSH	name=Blood Rush	level=56	xp=33.0	sprite=333	isMembers=true
+Magic	SKELETAL_GRASP	name=Skeletal Grasp	level=56	xp=33.0	sprite=1268	isMembers=true
+Magic	CHARGE_WATER_ORB	name=Charge Water Orb	level=56	xp=66.0	sprite=42	isMembers=true
+Magic	ENCHANT_DIAMOND_BOLT	name=Enchant Diamond Bolt	level=57	xp=67.0	sprite=358	isMembers=true
+Magic	ENCHANT_DIAMOND_JEWELLERY	name=Enchant Diamond Jewellery	level=57	xp=67.0	sprite=43	isMembers=false
+Magic	RESURRECT_SUPERIOR_THRALL	name=Resurrect Superior Thrall	level=57	xp=70.0	sprite=2981	isMembers=true
+Magic	ICE_RUSH	name=Ice Rush	level=58	xp=34.0	sprite=325	isMembers=true
+Magic	WATCHTOWER_TELEPORT	name=Watchtower Teleport	level=58	xp=68.0	sprite=55	isMembers=true
+Magic	FIRE_BLAST	name=Fire Blast	level=59	xp=34.5	sprite=44	isMembers=false
+Magic	MARK_OF_DARKNESS	name=Mark of Darkness	level=59	xp=70.0	sprite=1305	isMembers=true
+Magic	CLAWS_OF_GUTHIX	name=Claws Of Guthix	level=60	xp=35.0	sprite=60	isMembers=true
+Magic	FLAMES_OF_ZAMORAK	name=Flames Of Zamorak	level=60	xp=35.0	sprite=59	isMembers=true
+Magic	SARADOMIN_STRIKE	name=Saradomin Strike	level=60	xp=35.0	sprite=61	isMembers=true
+Magic	BONES_TO_PEACHES	name=Bones To Peaches	level=60	xp=35.5	sprite=354	isMembers=true
+Magic	CHARGE_EARTH_ORB	name=Charge Earth Orb	level=60	xp=70.0	sprite=45	isMembers=true
+Magic	SENNTISTEN_TELEPORT	name=Senntisten Teleport	level=60	xp=70.0	sprite=342	isMembers=true
+Magic	TROLLHEIM_TELEPORT	name=Trollheim Teleport	level=61	xp=68.0	sprite=323	isMembers=true
+Magic	WEST_ARDOUGNE_TELEPORT	name=West Ardougne Teleport	level=61	xp=68.0	sprite=1260	isMembers=true
+Magic	SMOKE_BURST	name=Smoke Burst	level=62	xp=36.0	sprite=330	isMembers=true
+Magic	SUPERIOR_DEMONBANE	name=Superior Demonbane	level=62	xp=36.0	sprite=1303	isMembers=true
+Magic	WIND_WAVE	name=Wind Wave	level=62	xp=36.0	sprite=46	isMembers=true
+Magic	CHARGE_FIRE_ORB	name=Charge Fire Orb	level=63	xp=73.0	sprite=47	isMembers=true
+Magic	SHADOW_BURST	name=Shadow Burst	level=64	xp=37.0	sprite=338	isMembers=true
+Magic	TELEPORT_APE_ATOLL	name=Teleport Ape Atoll	level=64	xp=74.0	sprite=357	isMembers=true
+Magic	LESSER_CORRUPTION	name=Lesser Corruption	level=64	xp=75.0	sprite=1307	isMembers=true
+Magic	WATER_WAVE	name=Water Wave	level=65	xp=37.5	sprite=48	isMembers=true
+Magic	BAKE_PIE	name=Bake Pie	level=65	xp=60.0	sprite=543	isMembers=true
+Magic	GEOMANCY	name=Geomancy	level=65	xp=60.0	sprite=563	isMembers=true
+Magic	HARMONY_ISLAND_TELEPORT	name=Harmony Island Teleport	level=65	xp=74.0	sprite=1261	isMembers=true
+Magic	CURE_PLANT	name=Cure Plant	level=66	xp=60.0	sprite=567	isMembers=true
+Magic	MONSTER_EXAMINE	name=Monster Examine	level=66	xp=61.0	sprite=577	isMembers=true
+Magic	CHARGE_AIR_ORB	name=Charge Air Orb	level=66	xp=76.0	sprite=49	isMembers=true
+Magic	KHARYRLL_TELEPORT	name=Kharyrll Teleport	level=66	xp=76.0	sprite=343	isMembers=true
+Magic	VILE_VIGOUR	name=Vile Vigour	level=66	xp=76.0	sprite=1317	isMembers=true
+Magic	VULNERABILITY	name=Vulnerability	level=66	xp=76.0	sprite=56	isMembers=true
+Magic	NPC_CONTACT	name=Npc Contact	level=67	xp=63.0	sprite=568	isMembers=true
+Magic	BLOOD_BURST	name=Blood Burst	level=68	xp=39.0	sprite=334	isMembers=true
+Magic	CURE_OTHER	name=Cure Other	level=68	xp=65.0	sprite=559	isMembers=true
+Magic	HUMIDIFY	name=Humidify	level=68	xp=65.0	sprite=578	isMembers=true
+Magic	ENCHANT_DRAGONSTONE_BOLT	name=Enchant Dragonstone Bolt	level=68	xp=78.0	sprite=358	isMembers=true
+Magic	ENCHANT_DRAGONSTONE_JEWELLERY	name=Enchant Dragonstone Jewellery	level=68	xp=78.0	sprite=50	isMembers=true
+Magic	MOONCLAN_TELEPORT	name=Moonclan Teleport	level=69	xp=66.0	sprite=544	isMembers=true
+Magic	EARTH_WAVE	name=Earth Wave	level=70	xp=40.0	sprite=51	isMembers=true
+Magic	ICE_BURST	name=Ice Burst	level=70	xp=40.0	sprite=326	isMembers=true
+Magic	TELE_GROUP_MOONCLAN	name=Tele Group Moonclan	level=70	xp=67.0	sprite=569	isMembers=true
+Magic	DEGRIME	name=Degrime	level=70	xp=83.0	sprite=1318	isMembers=true
+Magic	CURE_ME	name=Cure Me	level=71	xp=69.0	sprite=562	isMembers=true
+Magic	OURANIA_TELEPORT	name=Ourania Teleport	level=71	xp=69.0	sprite=586	isMembers=true
+Magic	HUNTER_KIT	name=Hunter Kit	level=71	xp=70.0	sprite=579	isMembers=true
+Magic	CEMETERY_TELEPORT	name=Cemetery Teleport	level=71	xp=82.0	sprite=1264	isMembers=true
+Magic	WATERBIRTH_TELEPORT	name=Waterbirth Teleport	level=72	xp=71.0	sprite=545	isMembers=true
+Magic	LASSAR_TELEPORT	name=Lassar Teleport	level=72	xp=82.0	sprite=344	isMembers=true
+Magic	EXPERT_REANIMATION	name=Expert Reanimation	level=72	xp=138.0	sprite=1249	isMembers=true
+Magic	TELE_GROUP_WATERBIRTH	name=Tele Group Waterbirth	level=73	xp=72.0	sprite=570	isMembers=true
+Magic	ENFEEBLE	name=Enfeeble	level=73	xp=83.0	sprite=57	isMembers=true
+Magic	WARD_OF_ARCEUUS	name=Ward of Arceuus	level=73	xp=83.0	sprite=1306	isMembers=true
+Magic	SMOKE_BLITZ	name=Smoke Blitz	level=74	xp=42.0	sprite=331	isMembers=true
+Magic	CURE_GROUP	name=Cure Group	level=74	xp=74.0	sprite=565	isMembers=true
+Magic	TELEOTHER_LUMBRIDGE	name=Teleother Lumbridge	level=74	xp=84.0	sprite=349	isMembers=true
+Magic	FIRE_WAVE	name=Fire Wave	level=75	xp=42.5	sprite=52	isMembers=true
+Magic	BARBARIAN_TELEPORT	name=Barbarian Teleport	level=75	xp=76.0	sprite=547	isMembers=true
+Magic	STAT_SPY	name=Stat Spy	level=75	xp=76.0	sprite=576	isMembers=true
+Magic	SHADOW_BLITZ	name=Shadow Blitz	level=76	xp=43.0	sprite=339	isMembers=true
+Magic	SPIN_FLAX	name=Spin Flax	level=76	xp=75.0	sprite=585	isMembers=true
+Magic	TELE_GROUP_BARBARIAN	name=Tele Group Barbarian	level=76	xp=77.0	sprite=575	isMembers=true
+Magic	RESURRECT_GREATER_THRALL	name=Resurrect Greater Thrall	level=76	xp=88.0	sprite=2984	isMembers=true
+Magic	SUPERGLASS_MAKE	name=Superglass Make	level=77	xp=78.0	sprite=548	isMembers=true
+Magic	KHAZARD_TELEPORT	name=Khazard Teleport	level=78	xp=80.0	sprite=549	isMembers=true
+Magic	TAN_LEATHER	name=Tan Leather	level=78	xp=81.0	sprite=583	isMembers=true
+Magic	DAREEYAK_TELEPORT	name=Dareeyak Teleport	level=78	xp=88.0	sprite=345	isMembers=true
+Magic	RESURRECT_CROPS	name=Resurrect Crops	level=78	xp=90.0	sprite=1266	isMembers=true
+Magic	UNDEAD_GRASP	name=Undead Grasp	level=79	xp=46.5	sprite=1269	isMembers=true
+Magic	TELE_GROUP_KHAZARD	name=Tele Group Khazard	level=79	xp=81.0	sprite=572	isMembers=true
+Magic	DREAM	name=Dream	level=79	xp=82.0	sprite=580	isMembers=true
+Magic	ENTANGLE	name=Entangle	level=79	xp=89.0	sprite=321	isMembers=true
+Magic	BLOOD_BLITZ	name=Blood Blitz	level=80	xp=45.0	sprite=335	isMembers=true
+Magic	STRING_JEWELLERY	name=String Jewellery	level=80	xp=83.0	sprite=550	isMembers=true
+Magic	DEATH_CHARGE	name=Death Charge	level=80	xp=90.0	sprite=1310	isMembers=true
+Magic	STUN	name=Stun	level=80	xp=90.0	sprite=58	isMembers=true
+Magic	CHARGE	name=Charge	level=80	xp=180.0	sprite=322	isMembers=true
+Magic	WIND_SURGE	name=Wind Surge	level=81	xp=44.5	sprite=362	isMembers=true
+Magic	STAT_RESTORE_POT_SHARE	name=Stat Restore Pot Share	level=81	xp=84.0	sprite=554	isMembers=true
+Magic	DARK_DEMONBANE	name=Dark Demonbane	level=82	xp=43.5	sprite=1304	isMembers=true
+Magic	ICE_BLITZ	name=Ice Blitz	level=82	xp=46.0	sprite=327	isMembers=true
+Magic	MAGIC_IMBUE	name=Magic Imbue	level=82	xp=86.0	sprite=552	isMembers=true
+Magic	TELEOTHER_FALADOR	name=Teleother Falador	level=82	xp=92.0	sprite=350	isMembers=true
+Magic	FERTILE_SOIL	name=Fertile Soil	level=83	xp=87.0	sprite=553	isMembers=true
+Magic	BARROWS_TELEPORT	name=Barrows Teleport	level=83	xp=90.0	sprite=1262	isMembers=true
+Magic	CARRALLANGER_TELEPORT	name=Carrallanger Teleport	level=84	xp=82.0	sprite=346	isMembers=true
+Magic	BOOST_POTION_SHARE	name=Boost Potion Share	level=84	xp=88.0	sprite=551	isMembers=true
+Magic	DEMONIC_OFFERING	name=Demonic Offering	level=84	xp=175.0	sprite=1311	isMembers=true
+Magic	TELEPORT_TO_TARGET	name=Teleport To Target	level=85	xp=45.0	sprite=359	isMembers=true
+Magic	WATER_SURGE	name=Water Surge	level=85	xp=46.5	sprite=363	isMembers=true
+Magic	TELE_BLOCK	name=Tele Block	level=85	xp=80.0	sprite=352	isMembers=false
+Magic	FISHING_GUILD_TELEPORT	name=Fishing Guild Teleport	level=85	xp=89.0	sprite=555	isMembers=true
+Magic	GREATER_CORRUPTION	name=Greater Corruption	level=85	xp=95.0	sprite=1308	isMembers=true
+Magic	SMOKE_BARRAGE	name=Smoke Barrage	level=86	xp=48.0	sprite=332	isMembers=true
+Magic	PLANK_MAKE	name=Plank Make	level=86	xp=90.0	sprite=581	isMembers=true
+Magic	TELE_GROUP_FISHING_GUILD	name=Tele Group Fishing Guild	level=86	xp=90.0	sprite=573	isMembers=true
+Magic	CATHERBY_TELEPORT	name=Catherby Teleport	level=87	xp=92.0	sprite=556	isMembers=true
+Magic	ENCHANT_ONYX_BOLT	name=Enchant Onyx Bolt	level=87	xp=97.0	sprite=358	isMembers=true
+Magic	ENCHANT_ONYX_JEWELLERY	name=Enchant Onyx Jewellery	level=87	xp=97.0	sprite=353	isMembers=true
+Magic	SHADOW_BARRAGE	name=Shadow Barrage	level=88	xp=48.0	sprite=340	isMembers=true
+Magic	TELE_GROUP_CATHERBY	name=Tele Group Catherby	level=88	xp=93.0	sprite=574	isMembers=true
+Magic	ICE_PLATEAU_TELEPORT	name=Ice Plateau Teleport	level=89	xp=96.0	sprite=557	isMembers=true
+Magic	RECHARGE_DRAGONSTONE	name=Recharge Dragonstone	level=89	xp=97.5	sprite=584	isMembers=true
+Magic	EARTH_SURGE	name=Earth Surge	level=90	xp=48.5	sprite=364	isMembers=true
+Magic	TELE_GROUP_ICE_PLATEAU	name=Tele Group Ice Plateau	level=90	xp=99.0	sprite=575	isMembers=true
+Magic	ANNAKARL_TELEPORT	name=Annakarl Teleport	level=90	xp=100.0	sprite=347	isMembers=true
+Magic	APE_ATOLL_TELEPORT	name=Ape Atoll Teleport	level=90	xp=100.0	sprite=1263	isMembers=true
+Magic	TELEOTHER_CAMELOT	name=Teleother Camelot	level=90	xp=100.0	sprite=351	isMembers=true
+Magic	MASTER_REANIMATION	name=Master Reanimation	level=90	xp=170.0	sprite=1250	isMembers=true
+Magic	ENERGY_TRANSFER	name=Energy Transfer	level=91	xp=100.0	sprite=558	isMembers=true
+Magic	BLOOD_BARRAGE	name=Blood Barrage	level=92	xp=51.0	sprite=336	isMembers=true
+Magic	HEAL_OTHER	name=Heal Other	level=92	xp=101.0	sprite=560	isMembers=true
+Magic	SINISTER_OFFERING	name=Sinister Offering	level=92	xp=180.0	sprite=1312	isMembers=true
+Magic	VENGEANCE_OTHER	name=Vengeance Other	level=93	xp=108.0	sprite=561	isMembers=true
+Magic	ENCHANT_ZENYTE_JEWELLERY	name=Enchant Zenyte Jewellery	level=93	xp=110.0	sprite=361	isMembers=true
+Magic	ICE_BARRAGE	name=Ice Barrage	level=94	xp=52.0	sprite=328	isMembers=true
+Magic	VENGEANCE	name=Vengeance	level=94	xp=112.0	sprite=564	isMembers=true
+Magic	FIRE_SURGE	name=Fire Surge	level=95	xp=50.5	sprite=365	isMembers=true
+Magic	HEAL_GROUP	name=Heal Group	level=95	xp=124.0	sprite=566	isMembers=true
+Magic	GHORROCK_TELEPORT	name=Ghorrock Teleport	level=96	xp=106.0	sprite=348	isMembers=true
+Magic	SPELLBOOK_SWAP	name=Spellbook Swap	level=96	xp=130.0	sprite=582	isMembers=true
+Prayer	GUPPY	itemId=25654	level=1	xp=4.0	methodType=PREPARED_FISH
+Prayer	BONES	itemId=526	level=1	xp=4.5	methodType=BONES
+Prayer	BURNT_BONES	itemId=528	level=1	xp=4.5	methodType=BONES
+Prayer	WOLF_BONES	itemId=2859	level=1	xp=4.5	methodType=BONES
+Prayer	MONKEY_BONES	itemId=3183	level=1	xp=5.0	methodType=BONES
+Prayer	BAT_BONES	itemId=530	level=1	xp=5.3	methodType=BONES
+Prayer	CAVEFISH	itemId=25660	level=1	xp=7.0	methodType=PREPARED_FISH
+Prayer	FIENDISH_ASHES	itemId=25766	level=1	xp=10.0	methodType=DEMONIC_ASHES
+Prayer	TETRA	itemId=25666	level=1	xp=10.0	methodType=PREPARED_FISH
+Prayer	BIG_BONES	itemId=532	level=1	xp=15.0	methodType=BONES
+Prayer	JOGRE_BONES	itemId=3125	level=1	xp=15.0	methodType=BONES
+Prayer	CATFISH	itemId=25672	level=1	xp=16.0	methodType=PREPARED_FISH
+Prayer	WYRMLING_BONES	itemId=28899	level=1	xp=21.0	methodType=BONES
+Prayer	ZOGRE_BONES	itemId=4812	level=1	xp=22.5	methodType=BONES
+Prayer	SHAIKAHAN_BONES	itemId=3123	level=1	xp=25.0	methodType=BONES
+Prayer	VILE_ASHES	itemId=25769	level=1	xp=25.0	methodType=DEMONIC_ASHES
+Prayer	BABYDRAGON_BONES	itemId=534	level=1	xp=30.0	methodType=BONES
+Prayer	LOAR_REMAINS	itemId=3396	level=1	xp=33.0	methodType=SHADE_REMAINS
+Prayer	PHRIN_REMAINS	itemId=3398	level=1	xp=46.5	methodType=SHADE_REMAINS
+Prayer	WYRM_BONES	itemId=22780	level=1	xp=50.0	methodType=BONES
+Prayer	RIYL_REMAINS	itemId=3400	level=1	xp=59.5	methodType=SHADE_REMAINS
+Prayer	STRYKEWYRM_BONES	itemId=31726	level=1	xp=60.0	methodType=BONES
+Prayer	MALICIOUS_ASHES	itemId=25772	level=1	xp=65.0	methodType=DEMONIC_ASHES
+Prayer	DRAGON_BONES	itemId=536	level=1	xp=72.0	methodType=BONES
+Prayer	WYVERN_BONES	itemId=6812	level=1	xp=72.0	methodType=BONES
+Prayer	DRAKE_BONES	itemId=22783	level=1	xp=80.0	methodType=BONES
+Prayer	ASYN_REMAINS	itemId=3402	level=1	xp=82.5	methodType=SHADE_REMAINS
+Prayer	FAYRG_BONES	itemId=4830	level=1	xp=84.0	methodType=BONES
+Prayer	FIYR_REMAINS	itemId=3404	level=1	xp=84.0	methodType=SHADE_REMAINS
+Prayer	ABYSSAL_ASHES	itemId=25775	level=1	xp=85.0	methodType=DEMONIC_ASHES
+Prayer	LAVA_DRAGON_BONES	itemId=11943	level=1	xp=85.0	methodType=BONES
+Prayer	RAURG_BONES	itemId=4832	level=1	xp=96.0	methodType=BONES
+Prayer	FROST_DRAGON_BONES	itemId=31729	level=1	xp=100.0	methodType=BONES
+Prayer	HYDRA_BONES	itemId=22786	level=1	xp=110.0	methodType=BONES
+Prayer	INFERNAL_ASHES	itemId=25778	level=1	xp=110.0	methodType=DEMONIC_ASHES
+Prayer	URIUM_REMAINS	itemId=25419	level=1	xp=120.5	methodType=SHADE_REMAINS
+Prayer	DAGANNOTH_BONES	itemId=6729	level=1	xp=125.0	methodType=BONES
+Prayer	ENSOULED_GOBLIN_HEAD	itemId=13447	level=1	xp=130.0	methodType=ENSOULED_HEAD
+Prayer	OURG_BONES	itemId=4834	level=1	xp=140.0	methodType=BONES
+Prayer	ENSOULED_MONKEY_HEAD	itemId=13450	level=1	xp=182.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_IMP_HEAD	itemId=13453	level=1	xp=286.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_MINOTAUR_HEAD	itemId=13456	level=1	xp=364.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_SCORPION_HEAD	itemId=13459	level=1	xp=454.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_BEAR_HEAD	itemId=13462	level=1	xp=480.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_UNICORN_HEAD	itemId=13465	level=1	xp=494.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_DOG_HEAD	itemId=13468	level=1	xp=520.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_CHAOS_DRUID_HEAD	itemId=13471	level=1	xp=584.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_GIANT_HEAD	itemId=13474	level=1	xp=650.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_OGRE_HEAD	itemId=13477	level=1	xp=716.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_ELF_HEAD	itemId=13480	level=1	xp=754.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_TROLL_HEAD	itemId=13483	level=1	xp=780.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_HORROR_HEAD	itemId=13486	level=1	xp=832.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_KALPHITE_HEAD	itemId=13489	level=1	xp=884.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_DAGANNOTH_HEAD	itemId=13492	level=1	xp=936.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_BLOODVELD_HEAD	itemId=13495	level=1	xp=1040.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_TZHAAR_HEAD	itemId=13498	level=1	xp=1104.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_DEMON_HEAD	itemId=13501	level=1	xp=1170.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_HELLHOUND_HEAD	itemId=26996	level=1	xp=1200.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_AVIANSIE_HEAD	itemId=13504	level=1	xp=1234.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_ABYSSAL_HEAD	itemId=13507	level=1	xp=1300.0	methodType=ENSOULED_HEAD
+Prayer	ENSOULED_DRAGON_HEAD	itemId=13510	level=1	xp=1560.0	methodType=ENSOULED_HEAD
+Prayer	BLESSED_BONE_SHARDS	itemId=29381	level=30	xp=5.0	methodType=BLESSED_SUNFIRE_WINE
+Prayer	SUPERIOR_DRAGON_BONES	itemId=22124	level=70	xp=150.0	methodType=BONES
+Runecraft	AIR_RUNE	itemId=556	level=1	xp=5.0	ignoreBonus=false	isMembersOverride=false
+Runecraft	AIR_TIARA	itemId=5527	level=1	xp=25.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	MIND_TIARA	itemId=5529	level=1	xp=27.5	ignoreBonus=true	isMembersOverride=false
+Runecraft	WATER_TIARA	itemId=5531	level=1	xp=30.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	EARTH_TIARA	itemId=5535	level=1	xp=32.5	ignoreBonus=true	isMembersOverride=false
+Runecraft	FIRE_TIARA	itemId=5537	level=1	xp=35.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	BODY_TIARA	itemId=5533	level=1	xp=37.5	ignoreBonus=true	isMembersOverride=false
+Runecraft	COSMIC_TIARA	itemId=5539	level=1	xp=40.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	CHAOS_TIARA	itemId=5543	level=1	xp=42.5	ignoreBonus=true	isMembersOverride=false
+Runecraft	NATURE_TIARA	itemId=5541	level=1	xp=45.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	LAW_TIARA	itemId=5545	level=1	xp=47.5	ignoreBonus=true	isMembersOverride=false
+Runecraft	DEATH_TIARA	itemId=5547	level=1	xp=50.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	WRATH_TIARA	itemId=22121	level=1	xp=52.5	ignoreBonus=true	isMembersOverride=false
+Runecraft	MIND_RUNE	itemId=558	level=2	xp=5.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	MIND_CORE	itemId=25696	level=2	xp=55.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	WATER_RUNE	itemId=555	level=5	xp=6.0	ignoreBonus=false	isMembersOverride=false
+Runecraft	MIST_RUNE	itemId=4695	level=6	xp=8.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	EARTH_RUNE	itemId=557	level=9	xp=6.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	DUST_RUNE	itemId=4696	level=10	xp=9.0	ignoreBonus=false	isMembersOverride=false
+Runecraft	MUD_RUNE	itemId=4698	level=13	xp=9.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	FIRE_RUNE	itemId=554	level=14	xp=7.0	ignoreBonus=false	isMembersOverride=false
+Runecraft	SMOKE_RUNE	itemId=4697	level=15	xp=9.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	STEAM_RUNE	itemId=4694	level=19	xp=10.0	ignoreBonus=false	isMembersOverride=false
+Runecraft	BODY_RUNE	itemId=559	level=20	xp=7.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	BODY_CORE	itemId=25698	level=20	xp=75.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	LAVA_RUNE	itemId=4699	level=23	xp=10.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	COSMIC_RUNE	itemId=564	level=27	xp=8.0	ignoreBonus=false	isMembersOverride=true
+Runecraft	SUNFIRE_RUNE	itemId=28929	level=33	xp=9.0	ignoreBonus=false	isMembersOverride=false
+Runecraft	CHAOS_RUNE	itemId=562	level=35	xp=8.5	ignoreBonus=false	isMembersOverride=true
+Runecraft	CHAOS_CORE	itemId=25700	level=35	xp=85.0	ignoreBonus=true	isMembersOverride=false
+Runecraft	ASTRAL_RUNE	itemId=9075	level=40	xp=8.7	ignoreBonus=false	isMembersOverride=false
+Runecraft	NATURE_RUNE	itemId=561	level=44	xp=9.0	ignoreBonus=false	isMembersOverride=true
+Runecraft	LAW_RUNE	itemId=563	level=54	xp=9.5	ignoreBonus=false	isMembersOverride=true
+Runecraft	DEATH_RUNE	itemId=560	level=65	xp=10.0	ignoreBonus=false	isMembersOverride=true
+Runecraft	TRUE_BLOOD_RUNE	itemId=565	level=77	xp=10.5	ignoreBonus=false	isMembersOverride=false
+Runecraft	ZEAH_BLOOD_RUNE	itemId=565	level=77	xp=24.425	ignoreBonus=true	isMembersOverride=false
+Runecraft	AETHER_RUNE	itemId=30843	level=90	xp=20.0	ignoreBonus=false	isMembersOverride=false
+Runecraft	SOUL_RUNE	itemId=566	level=90	xp=30.325	ignoreBonus=true	isMembersOverride=false
+Runecraft	WRATH_RUNE	itemId=21880	level=95	xp=8.0	ignoreBonus=false	isMembersOverride=false
+Sailing	SMALL_SHIPWRECK_SORTING	name=Small Salvage (Sorting)	level=15	xp=5.5	icon=32847	sailingMethod=SORTING
+Sailing	SMALL_SHIPWRECK_SALVAGE	name=Small Salvage (Salvaging)	level=15	xp=10.0	icon=32847	sailingMethod=SALVAGING
+Sailing	FISHY_SHIPWRECK_SORTING	name=Fishy Salvage (Sorting)	level=26	xp=9.0	icon=32849	sailingMethod=SORTING
+Sailing	FISHY_SHIPWRECK_SALVAGE	name=Fishy Salvage (Salvaging)	level=26	xp=17.0	icon=32849	sailingMethod=SALVAGING
+Sailing	TEMPEST_TRIAL_UNRANKED	name=Unranked Tempor Trial	level=30	xp=300.0	icon=31734	sailingMethod=BARRACUDA_TRIALS
+Sailing	TEMPEST_TRIAL_SWORDFISH	name=Swordfish Tempor Trial	level=30	xp=595.0	icon=31732	sailingMethod=BARRACUDA_TRIALS
+Sailing	TEMPEST_TRIAL_SHARK	name=Shark Tempor Trial	level=30	xp=1025.0	icon=31811	sailingMethod=BARRACUDA_TRIALS
+Sailing	TEMPEST_TRIAL_MARLIN	name=Marlin Tempor Trial	level=30	xp=1790.0	icon=31734	sailingMethod=BARRACUDA_TRIALS
+Sailing	BULL_SHARK_BOUNTY_TASK	name=Bull Shark Bounty Task	level=30	xp=3465.0	icon=32809	sailingMethod=BOUNTY_TASKS
+Sailing	EAGLE_RAY_BOUNTY_TASK	name=Eagle Ray Bounty Task	level=30	xp=3465.0	icon=32838	sailingMethod=BOUNTY_TASKS
+Sailing	MOGRE_BOUNTY_TASK	name=Mogre Bounty Task	level=30	xp=3465.0	icon=32846	sailingMethod=BOUNTY_TASKS
+Sailing	OSPREY_BOUNTY_TASK	name=Osprey Bounty Task	level=30	xp=3465.0	icon=32824	sailingMethod=BOUNTY_TASKS
+Sailing	TERN_BOUNTY_TASK	name=Tern Bounty Task	level=30	xp=3465.0	icon=32823	sailingMethod=BOUNTY_TASKS
+Sailing	BARRACUDA_SHIPWRECK_SORTING	name=Barracuda Salvage (Sorting)	level=35	xp=15.5	icon=32851	sailingMethod=SORTING
+Sailing	BARRACUDA_SHIPWRECK_SALVAGE	name=Barracuda Salvage (Salvaging)	level=35	xp=31.0	icon=32851	sailingMethod=SALVAGING
+Sailing	BUTTERFLY_RAY_BOUNTY_TASK	name=Butterfly Ray Bounty Task	level=40	xp=8800.0	icon=32839	sailingMethod=BOUNTY_TASKS
+Sailing	HAMMERHEAD_SHARK_BOUNTY_TASK	name=Hammerhead Shark Bounty Task	level=40	xp=8800.0	icon=32810	sailingMethod=BOUNTY_TASKS
+Sailing	FRIGATEBIRD_BOUNTY_TASK	name=Frigatebird Bounty Task	level=45	xp=11825.0	icon=32825	sailingMethod=BOUNTY_TASKS
+Sailing	STINGRAY_BOUNTY_TASK	name=Stingray Bounty Task	level=45	xp=11825.0	icon=32840	sailingMethod=BOUNTY_TASKS
+Sailing	ALBATROSS_BOUNTY_TASK	name=Albatross Bounty Task	level=50	xp=14575.0	icon=32826	sailingMethod=BOUNTY_TASKS
+Sailing	PYGMY_KRAKEN_BOUNTY_TASK	name=Pygmy Kraken Bounty Task	level=50	xp=14575.0	icon=32815	sailingMethod=BOUNTY_TASKS
+Sailing	LARGE_SHIPWRECK_SORTING	name=Large Salvage (Sorting)	level=53	xp=24.0	icon=32853	sailingMethod=SORTING
+Sailing	LARGE_SHIPWRECK_SALVAGE	name=Large Salvage (Salvaging)	level=53	xp=48.0	icon=32853	sailingMethod=SALVAGING
+Sailing	JIVE_TRIAL_UNRANKED	name=Unranked Jubbly Jive Trial	level=55	xp=1592.0	icon=31746	sailingMethod=BARRACUDA_TRIALS
+Sailing	JIVE_TRIAL_SWORDFISH	name=Swordfish Jubbly Jive Trial	level=55	xp=2392.0	icon=31744	sailingMethod=BARRACUDA_TRIALS
+Sailing	JIVE_TRIAL_SHARK	name=Shark Jubbly Jive Trial	level=55	xp=4270.0	icon=31745	sailingMethod=BARRACUDA_TRIALS
+Sailing	JIVE_TRIAL_MARLIN	name=Marlin Jubbly Jive Trial	level=55	xp=8204.0	icon=31746	sailingMethod=BARRACUDA_TRIALS
+Sailing	TIGER_SHARK_BOUNTY_TASK	name=Tiger Shark Bounty Task	level=55	xp=19910.0	icon=32811	sailingMethod=BOUNTY_TASKS
+Sailing	MANTA_RAY_BOUNTY_TASK	name=Manta Ray Bounty Task	level=60	xp=25135.0	icon=32841	sailingMethod=BOUNTY_TASKS
+Sailing	NARWHAL_BOUNTY_TASK	name=Narwhal Bounty Task	level=62	xp=19910.0	icon=32813	sailingMethod=BOUNTY_TASKS
+Sailing	PLUNDERED_SHIPWRECK_SORTING	name=Plundered Salvage (Sorting)	level=64	xp=31.5	icon=32855	sailingMethod=SORTING
+Sailing	PLUNDERED_SHIPWRECK_SALVAGE	name=Plundered Salvage (Salvaging)	level=64	xp=76.0	icon=32855	sailingMethod=SALVAGING
+Sailing	SPINED_KRAKEN_BOUNTY_TASK	name=Spined Kraken Bounty Task	level=65	xp=30965.0	icon=32816	sailingMethod=BOUNTY_TASKS
+Sailing	GLIDE_TRIAL_UNRANKED	name=Unranked Gwenith Glide Trial	level=72	xp=3100.0	icon=31758	sailingMethod=BARRACUDA_TRIALS
+Sailing	GLIDE_TRIAL_SWORDFISH	name=Swordfish Gwenith Glide Trial	level=72	xp=4100.0	icon=31756	sailingMethod=BARRACUDA_TRIALS
+Sailing	GLIDE_TRIAL_SHARK	name=Shark Gwenith Glide Trial	level=72	xp=9315.0	icon=31757	sailingMethod=BARRACUDA_TRIALS
+Sailing	GLIDE_TRIAL_MARLIN	name=Marlin Gwenith Glide Trial	level=72	xp=19410.0	icon=31758	sailingMethod=BARRACUDA_TRIALS
+Sailing	MARTIAL_SHIPWRECK_SORTING	name=Martial Salvage (Sorting)	level=73	xp=63.5	icon=32857	sailingMethod=SORTING
+Sailing	MARTIAL_SHIPWRECK_SALVAGE	name=Martial Salvage (Salvaging)	level=73	xp=138.0	icon=32857	sailingMethod=SALVAGING
+Sailing	ARMOURED_KRAKEN_BOUNTY_TASK	name=Armoured Kraken Bounty Task	level=75	xp=40370.0	icon=32817	sailingMethod=BOUNTY_TASKS
+Sailing	GREAT_WHITE_SHARK_BOUNTY_TASK	name=Great White Shark Bounty Task	level=75	xp=40370.0	icon=32812	sailingMethod=BOUNTY_TASKS
+Sailing	FREMENNIK_SHIPWRECK_SORTING	name=Fremennik Salvage (Sorting)	level=80	xp=75.0	icon=32859	sailingMethod=SORTING
+Sailing	FREMENNIK_SHIPWRECK_SALVAGE	name=Fremennik Salvage (Salvaging)	level=80	xp=162.0	icon=32859	sailingMethod=SALVAGING
+Sailing	ORCA_BOUNTY_TASK	name=Orca Bounty Task	level=80	xp=47080.0	icon=32814	sailingMethod=BOUNTY_TASKS
+Sailing	VAMPYRE_KRAKEN_BOUNTY_TASK	name=Vampyre Kraken Bounty Task	level=80	xp=47080.0	icon=32818	sailingMethod=BOUNTY_TASKS
+Sailing	VEILED_KRAKEN_BOUNTY_TASK	name=Veiled Kraken Bounty Task	level=80	xp=47080.0	icon=33144	sailingMethod=BOUNTY_TASKS
+Sailing	OPULENT_SHIPWRECK_SORTING	name=Opulent Salvage (Sorting)	level=87	xp=95.0	icon=32861	sailingMethod=SORTING
+Sailing	OPULENT_SHIPWRECK_SALVAGE	name=Opulent Salvage (Salvaging)	level=87	xp=200.0	icon=32861	sailingMethod=SALVAGING
+Smithing	BRONZE_BAR	itemId=2349	level=1	xp=6.2
+Smithing	BRONZE_AXE	itemId=1351	level=1	xp=12.5
+Smithing	BRONZE_DAGGER	itemId=1205	level=1	xp=12.5
+Smithing	BRONZE_MACE	itemId=1422	level=2	xp=12.5
+Smithing	BRONZE_BOLTS_UNF	itemId=9375	level=3	xp=12.5
+Smithing	BRONZE_MED_HELM	itemId=1139	level=3	xp=12.5
+Smithing	BRONZE_DART_TIP	itemId=819	level=4	xp=12.5
+Smithing	BRONZE_NAILS	itemId=4819	level=4	xp=12.5
+Smithing	BRONZE_SWORD	itemId=1277	level=4	xp=12.5
+Smithing	BRONZE_WIRE	itemId=1794	level=4	xp=12.5
+Smithing	BRONZE_CANNONBALL	itemId=31906	level=5	xp=9.0
+Smithing	BRONZE_ARROWTIPS	itemId=39	level=5	xp=12.5
+Smithing	BRONZE_HASTA	itemId=11367	level=5	xp=25.0
+Smithing	BRONZE_SCIMITAR	itemId=1321	level=5	xp=25.0
+Smithing	BRONZE_SPEAR	itemId=1237	level=5	xp=25.0
+Smithing	BRONZE_JAVELIN_HEADS	itemId=19570	level=6	xp=12.5
+Smithing	BRONZE_LIMBS	itemId=9420	level=6	xp=12.5
+Smithing	BRONZE_LONGSWORD	itemId=1291	level=6	xp=25.0
+Smithing	BRONZE_KNIFE	itemId=864	level=7	xp=12.5
+Smithing	BRONZE_FULL_HELM	itemId=1155	level=7	xp=25.0
+Smithing	BRONZE_SQ_SHIELD	itemId=1173	level=8	xp=25.0
+Smithing	BRONZE_WARHAMMER	itemId=1337	level=9	xp=37.5
+Smithing	BRONZE_BATTLEAXE	itemId=1375	level=10	xp=37.5
+Smithing	BRONZE_KEEL_PARTS	itemId=31999	level=10	xp=62.5
+Smithing	BRONZE_CHAINBODY	itemId=1103	level=11	xp=37.5
+Smithing	BRONZE_KITESHIELD	itemId=1189	level=12	xp=37.5
+Smithing	BRONZE_CLAWS	itemId=3095	level=13	xp=25.0
+Smithing	BARRONITE_DEPOSITS	itemId=25684	level=14	xp=30.0
+Smithing	BRONZE_2H_SWORD	itemId=1307	level=14	xp=37.5
+Smithing	IRON_BAR	itemId=2351	level=15	xp=12.5
+Smithing	IRON_DAGGER	itemId=1203	level=15	xp=25.0
+Smithing	IRON_AXE	itemId=1349	level=16	xp=25.0
+Smithing	BRONZE_PLATELEGS	itemId=1075	level=16	xp=37.5
+Smithing	BRONZE_PLATESKIRT	itemId=1087	level=16	xp=37.5
+Smithing	IRON_MACE	itemId=1420	level=17	xp=25.0
+Smithing	IRON_SPIT	itemId=7225	level=17	xp=25.0
+Smithing	IRON_BOLTS_UNF	itemId=9377	level=18	xp=25.0
+Smithing	IRON_MED_HELM	itemId=1137	level=18	xp=25.0
+Smithing	BRONZE_PLATEBODY	itemId=1117	level=18	xp=62.5
+Smithing	IRON_DART_TIP	itemId=820	level=19	xp=25.0
+Smithing	IRON_NAILS	itemId=4820	level=19	xp=25.0
+Smithing	IRON_SWORD	itemId=1279	level=19	xp=25.0
+Smithing	SILVER_BAR	itemId=2355	level=20	xp=13.7
+Smithing	IRON_CANNONBALL	itemId=31908	level=20	xp=17.0
+Smithing	IRON_ARROWTIPS	itemId=40	level=20	xp=25.0
+Smithing	IRON_HASTA	itemId=11369	level=20	xp=50.0
+Smithing	IRON_SCIMITAR	itemId=1323	level=20	xp=50.0
+Smithing	IRON_SPEAR	itemId=1239	level=20	xp=50.0
+Smithing	IRON_JAVELIN_HEADS	itemId=19572	level=21	xp=25.0
+Smithing	IRON_LONGSWORD	itemId=1293	level=21	xp=50.0
+Smithing	IRON_KNIFE	itemId=863	level=22	xp=25.0
+Smithing	IRON_FULL_HELM	itemId=1153	level=22	xp=50.0
+Smithing	IRON_KEEL_PARTS	itemId=32002	level=22	xp=125.0
+Smithing	IRON_LIMBS	itemId=9423	level=23	xp=25.0
+Smithing	IRON_SQ_SHIELD	itemId=1175	level=23	xp=50.0
+Smithing	IRON_WARHAMMER	itemId=1335	level=24	xp=75.0
+Smithing	LEAD_BAR	itemId=32889	level=25	xp=15.5
+Smithing	IRON_BATTLEAXE	itemId=1363	level=25	xp=75.0
+Smithing	OIL_LANTERN_FRAME	itemId=4540	level=26	xp=25.0
+Smithing	IRON_CHAINBODY	itemId=1101	level=26	xp=75.0
+Smithing	IRON_KITESHIELD	itemId=1191	level=27	xp=75.0
+Smithing	IRON_CLAWS	itemId=3096	level=28	xp=50.0
+Smithing	IRON_2H_SWORD	itemId=1309	level=29	xp=75.0
+Smithing	STEEL_BAR	itemId=2353	level=30	xp=17.5
+Smithing	STEEL_DAGGER	itemId=1207	level=30	xp=37.5
+Smithing	STEEL_AXE	itemId=1353	level=31	xp=37.5
+Smithing	IRON_PLATELEGS	itemId=1067	level=31	xp=75.0
+Smithing	IRON_PLATESKIRT	itemId=1081	level=31	xp=75.0
+Smithing	STEEL_MACE	itemId=1424	level=32	xp=37.5
+Smithing	STEEL_BOLTS_UNF	itemId=9378	level=33	xp=37.5
+Smithing	STEEL_MED_HELM	itemId=1141	level=33	xp=37.5
+Smithing	IRON_PLATEBODY	itemId=1115	level=33	xp=125.0
+Smithing	STEEL_DART_TIP	itemId=821	level=34	xp=37.5
+Smithing	STEEL_NAILS	itemId=1539	level=34	xp=37.5
+Smithing	STEEL_SWORD	itemId=1281	level=34	xp=37.5
+Smithing	STEEL_CANNONBALL	itemId=2	level=35	xp=25.6
+Smithing	STEEL_ARROWTIPS	itemId=41	level=35	xp=37.5
+Smithing	STEEL_HASTA	itemId=11371	level=35	xp=75.0
+Smithing	STEEL_SCIMITAR	itemId=1325	level=35	xp=75.0
+Smithing	STEEL_SPEAR	itemId=1241	level=35	xp=75.0
+Smithing	STEEL_JAVELIN_HEADS	itemId=19574	level=36	xp=37.5
+Smithing	STEEL_LIMBS	itemId=9425	level=36	xp=37.5
+Smithing	STEEL_STUDS	itemId=2370	level=36	xp=37.5
+Smithing	STEEL_LONGSWORD	itemId=1295	level=36	xp=75.0
+Smithing	STEEL_KNIFE	itemId=865	level=37	xp=37.5
+Smithing	STEEL_FULL_HELM	itemId=1157	level=37	xp=75.0
+Smithing	STEEL_SQ_SHIELD	itemId=1177	level=38	xp=75.0
+Smithing	STEEL_KEEL_PARTS	itemId=32005	level=38	xp=187.5
+Smithing	STEEL_WARHAMMER	itemId=1339	level=39	xp=112.5
+Smithing	GOLD_BAR	itemId=2357	level=40	xp=22.5
+Smithing	STEEL_BATTLEAXE	itemId=1365	level=40	xp=112.5
+Smithing	STEEL_CHAINBODY	itemId=1105	level=41	xp=112.5
+Smithing	STEEL_KITESHIELD	itemId=1193	level=42	xp=112.5
+Smithing	STEEL_CLAWS	itemId=3097	level=43	xp=75.0
+Smithing	STEEL_2H_SWORD	itemId=1311	level=44	xp=112.5
+Smithing	STEEL_PLATELEGS	itemId=1069	level=46	xp=112.5
+Smithing	STEEL_PLATESKIRT	itemId=1083	level=46	xp=112.5
+Smithing	STEEL_PLATEBODY	itemId=1119	level=48	xp=187.5
+Smithing	BULLSEYE_LANTERN_UNF	itemId=4544	level=49	xp=37.0
+Smithing	MITHRIL_BAR	itemId=2359	level=50	xp=30.0
+Smithing	MITHRIL_DAGGER	itemId=1209	level=50	xp=50.0
+Smithing	MITHRIL_AXE	itemId=1355	level=51	xp=50.0
+Smithing	MITHRIL_MACE	itemId=1428	level=52	xp=50.0
+Smithing	MITHRIL_BOLTS_UNF	itemId=9379	level=53	xp=50.0
+Smithing	MITHRIL_MED_HELM	itemId=1143	level=53	xp=50.0
+Smithing	MITHRIL_DART_TIP	itemId=822	level=54	xp=50.0
+Smithing	MITHRIL_NAILS	itemId=4822	level=54	xp=50.0
+Smithing	MITHRIL_SWORD	itemId=1285	level=54	xp=50.0
+Smithing	MITHRIL_CANNONBALL	itemId=31910	level=55	xp=34.0
+Smithing	MITHRIL_ARROWTIPS	itemId=42	level=55	xp=50.0
+Smithing	MITHRIL_HASTA	itemId=11373	level=55	xp=100.0
+Smithing	MITHRIL_SCIMITAR	itemId=1329	level=55	xp=100.0
+Smithing	MITHRIL_SPEAR	itemId=1243	level=55	xp=100.0
+Smithing	MITHRIL_JAVELIN_HEADS	itemId=19576	level=56	xp=50.0
+Smithing	MITHRIL_LIMBS	itemId=9427	level=56	xp=50.0
+Smithing	MITHRIL_LONGSWORD	itemId=1299	level=56	xp=100.0
+Smithing	MITHRIL_KEEL_PARTS	itemId=32008	level=56	xp=250.0
+Smithing	MITHRIL_KNIFE	itemId=866	level=57	xp=50.0
+Smithing	MITHRIL_FULL_HELM	itemId=1159	level=57	xp=100.0
+Smithing	MITHRIL_SQ_SHIELD	itemId=1181	level=58	xp=100.0
+Smithing	MITH_GRAPPLE_TIP	itemId=9416	level=59	xp=50.0
+Smithing	MITHRIL_WARHAMMER	itemId=1343	level=59	xp=150.0
+Smithing	DRAGON_SQ_SHIELD	itemId=1187	level=60	xp=75.0
+Smithing	MITHRIL_BATTLEAXE	itemId=1369	level=60	xp=150.0
+Smithing	MITHRIL_CHAINBODY	itemId=1109	level=61	xp=150.0
+Smithing	MITHRIL_KITESHIELD	itemId=1197	level=62	xp=150.0
+Smithing	MITHRIL_CLAWS	itemId=3099	level=63	xp=100.0
+Smithing	MITHRIL_2H_SWORD	itemId=1315	level=64	xp=150.0
+Smithing	MITHRIL_PLATELEGS	itemId=1071	level=66	xp=150.0
+Smithing	MITHRIL_PLATESKIRT	itemId=1085	level=66	xp=150.0
+Smithing	MITHRIL_PLATEBODY	itemId=1121	level=68	xp=250.0
+Smithing	ADAMANTITE_BAR	itemId=2361	level=70	xp=37.5
+Smithing	ADAMANT_DAGGER	itemId=1211	level=70	xp=62.5
+Smithing	ADAMANT_AXE	itemId=1357	level=71	xp=62.5
+Smithing	ADAMANT_MACE	itemId=1430	level=72	xp=62.5
+Smithing	ADAMANT_BOLTS_UNF	itemId=9380	level=73	xp=62.5
+Smithing	ADAMANT_MED_HELM	itemId=1145	level=73	xp=62.5
+Smithing	CUPRONICKEL_BAR	itemId=32892	level=74	xp=42.0
+Smithing	ADAMANTITE_NAILS	itemId=4823	level=74	xp=62.5
+Smithing	ADAMANT_DART_TIP	itemId=823	level=74	xp=62.5
+Smithing	ADAMANT_SWORD	itemId=1287	level=74	xp=62.5
+Smithing	ADAMANT_KEEL_PARTS	itemId=32011	level=74	xp=312.5
+Smithing	ADAMANT_CANNONBALL	itemId=31912	level=75	xp=42.5
+Smithing	ADAMANT_ARROWTIPS	itemId=43	level=75	xp=62.5
+Smithing	ADAMANT_HASTA	itemId=11375	level=75	xp=125.0
+Smithing	ADAMANT_SCIMITAR	itemId=1331	level=75	xp=125.0
+Smithing	ADAMANT_SPEAR	itemId=1245	level=75	xp=125.0
+Smithing	ADAMANTITE_LIMBS	itemId=9429	level=76	xp=62.5
+Smithing	ADAMANT_JAVELIN_HEADS	itemId=19578	level=76	xp=62.5
+Smithing	ADAMANT_LONGSWORD	itemId=1301	level=76	xp=125.0
+Smithing	ADAMANT_KNIFE	itemId=867	level=77	xp=62.5
+Smithing	ADAMANT_FULL_HELM	itemId=1161	level=77	xp=125.0
+Smithing	ADAMANT_SQ_SHIELD	itemId=1183	level=78	xp=125.0
+Smithing	ADAMANT_WARHAMMER	itemId=1345	level=79	xp=187.5
+Smithing	ADAMANT_BATTLEAXE	itemId=1371	level=80	xp=187.5
+Smithing	ADAMANT_CHAINBODY	itemId=1111	level=81	xp=187.5
+Smithing	ADAMANT_KITESHIELD	itemId=1199	level=82	xp=187.5
+Smithing	ADAMANT_CLAWS	itemId=3100	level=83	xp=125.0
+Smithing	ADAMANT_2H_SWORD	itemId=1317	level=84	xp=187.5
+Smithing	RUNITE_BAR	itemId=2363	level=85	xp=50.0
+Smithing	RUNE_DAGGER	itemId=1213	level=85	xp=75.0
+Smithing	RUNE_AXE	itemId=1359	level=86	xp=75.0
+Smithing	ADAMANT_PLATELEGS	itemId=1073	level=86	xp=187.5
+Smithing	ADAMANT_PLATESKIRT	itemId=1091	level=86	xp=187.5
+Smithing	RUNE_KEEL_PARTS	itemId=32014	level=86	xp=375.0
+Smithing	RUNE_MACE	itemId=1432	level=87	xp=75.0
+Smithing	RUNE_MED_HELM	itemId=1147	level=88	xp=75.0
+Smithing	RUNITE_BOLTS_UNF	itemId=9381	level=88	xp=75.0
+Smithing	ADAMANT_PLATEBODY	itemId=1123	level=88	xp=312.5
+Smithing	RUNE_DART_TIP	itemId=824	level=89	xp=75.0
+Smithing	RUNE_NAILS	itemId=4824	level=89	xp=75.0
+Smithing	RUNE_SWORD	itemId=1289	level=89	xp=75.0
+Smithing	RUNE_CANNONBALL	itemId=31914	level=90	xp=50.5
+Smithing	RUNE_ARROWTIPS	itemId=44	level=90	xp=75.0
+Smithing	RUNE_HASTA	itemId=11377	level=90	xp=150.0
+Smithing	RUNE_SCIMITAR	itemId=1333	level=90	xp=150.0
+Smithing	RUNE_SPEAR	itemId=1247	level=90	xp=150.0
+Smithing	DRAGONFIRE_SHIELD	itemId=11283	level=90	xp=2000.0
+Smithing	RUNE_JAVELIN_HEADS	itemId=19580	level=91	xp=75.0
+Smithing	RUNITE_LIMBS	itemId=9431	level=91	xp=75.0
+Smithing	RUNE_LONGSWORD	itemId=1303	level=91	xp=150.0
+Smithing	RUNE_KNIFE	itemId=868	level=92	xp=75.0
+Smithing	RUNE_FULL_HELM	itemId=1163	level=92	xp=150.0
+Smithing	RUNE_SQ_SHIELD	itemId=1185	level=93	xp=150.0
+Smithing	RUNE_WARHAMMER	itemId=1347	level=94	xp=225.0
+Smithing	DRAGON_KEEL_PARTS	itemId=32017	level=94	xp=700.0
+Smithing	RUNE_BATTLEAXE	itemId=1373	level=95	xp=225.0
+Smithing	RUNE_CHAINBODY	itemId=1113	level=96	xp=225.0
+Smithing	RUNE_KITESHIELD	itemId=1201	level=97	xp=225.0
+Smithing	RUNE_CLAWS	itemId=3101	level=98	xp=150.0
+Smithing	RUNE_2H_SWORD	itemId=1319	level=99	xp=225.0
+Smithing	RUNE_PLATELEGS	itemId=1079	level=99	xp=225.0
+Smithing	RUNE_PLATESKIRT	itemId=1093	level=99	xp=225.0
+Smithing	RUNE_PLATEBODY	itemId=1127	level=99	xp=375.0
+Mining	CLAY	itemId=434	level=1	xp=5.0
+Mining	RUNE_ESSENCE	itemId=1436	level=1	xp=5.0
+Mining	COPPER_ORE	itemId=436	level=1	xp=17.5
+Mining	TIN_ORE	itemId=438	level=1	xp=17.5
+Mining	LIMESTONE	itemId=3211	level=10	xp=26.5
+Mining	BARRONITE_SHARDS	itemId=25683	level=14	xp=16.0
+Mining	BARRONITE_DEPOSIT	itemId=25684	level=14	xp=32.0
+Mining	IRON_ORE	itemId=440	level=15	xp=35.0
+Mining	SILVER_ORE	itemId=442	level=20	xp=40.0
+Mining	LEAD_ORE	itemId=31716	level=25	xp=40.5
+Mining	PURE_ESSENCE	itemId=7936	level=30	xp=5.0
+Mining	COAL	itemId=453	level=30	xp=50.0
+Mining	SANDSTONE_1KG	itemId=6971	level=35	xp=30.0
+Mining	SANDSTONE_2KG	itemId=6973	level=35	xp=40.0
+Mining	SANDSTONE_5KG	itemId=6975	level=35	xp=50.0
+Mining	SANDSTONE_10KG	itemId=6977	level=35	xp=60.0
+Mining	DENSE_ESSENCE_BLOCK	itemId=13445	level=38	xp=12.0
+Mining	GEM_ROCKS	itemId=1629	level=40	xp=65.0
+Mining	GOLD_ORE	itemId=444	level=40	xp=65.0
+Mining	CALCIFIED_ROCKS	itemId=29381	level=41	xp=33.0
+Mining	GRANITE_500G	itemId=6979	level=45	xp=50.0
+Mining	GRANITE_2KG	itemId=6981	level=45	xp=60.0
+Mining	GRANITE_5KG	itemId=6983	level=45	xp=75.0
+Mining	RUBIUM_SPLINTERS	itemId=31722	level=48	xp=72.0
+Mining	MITHRIL_ORE	itemId=447	level=55	xp=80.0
+Mining	SOFT_CLAY	itemId=1761	level=70	xp=5.0
+Mining	ADAMANTITE_ORE	itemId=449	level=70	xp=95.0
+Mining	NICKEL_ORE	itemId=31719	level=74	xp=80.5
+Mining	RUNITE_ORE	itemId=451	level=85	xp=125.0
+Mining	AMETHYST	itemId=21347	level=92	xp=240.0

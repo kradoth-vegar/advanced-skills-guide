@@ -20,6 +20,7 @@ import net.runelite.api.SoundEffectID;
 import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.GameStateChanged;
 import net.runelite.api.events.ItemContainerChanged;
+import net.runelite.api.events.MenuOpened;
 import net.runelite.api.events.ScriptPostFired;
 import net.runelite.api.events.ScriptPreFired;
 import net.runelite.api.events.VarbitChanged;
@@ -106,6 +107,8 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	private MaterialRows materialRows;
 	private GuideIndex index;
 	private SearchResults searchResults;
+	/** What the list shows while there is a search. */
+	private List<GuideEntry> results = List.of();
 	private GuideReplacement replacement;
 	private boolean active;
 	/** Whether the player has been told that this does not work with the old skill guide. */
@@ -314,6 +317,7 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 		{
 			return;
 		}
+		materialRows.clearLinks();
 		final int skill = client.getVarcIntValue(VarClientID.SKILL_GUIDE_V2_CURRENT_SKILL);
 		skillPicker.draw(config.showSkills(), skill);
 		replacement.adapt();
@@ -336,6 +340,23 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 			showResults();
 		}
 		scroll();
+	}
+
+	@Subscribe
+	public void onMenuOpened(MenuOpened event)
+	{
+		if (!isOpen())
+		{
+			return;
+		}
+		final int skill = client.getVarcIntValue(VarClientID.SKILL_GUIDE_V2_CURRENT_SKILL);
+		final WikiLinks.Page page = materialRows.findPage(client.getMouseCanvasPosition(), entry -> query.isEmpty() ? skill
+			: entry < results.size() ? results.get(entry).getSkill().getId() : -1);
+		if (page != null)
+		{
+			// Above Cancel
+			WikiLinks.addToMenu(client, 1, page);
+		}
 	}
 
 	/** Goes to the place that was asked for, now that the list is long enough. */
@@ -562,6 +583,8 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 	private void showResults()
 	{
 		final List<GuideEntry> found = index.search(query, MAX_RESULTS);
+		results = found;
+		materialRows.clearLinks();
 		if (searchResults.show(found))
 		{
 			if (config.showMaterials())

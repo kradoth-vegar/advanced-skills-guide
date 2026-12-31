@@ -74,6 +74,8 @@ class WidgetPool
 			widget.setName("");
 			widget.clearActions();
 			widget.setOnOpListener((Object[]) null);
+			widget.setOnMouseRepeatListener((Object[]) null);
+			widget.setOnMouseLeaveListener((Object[]) null);
 			widget.setDragParent(null);
 			widget.setHasListener(false);
 		}

@@ -23,6 +23,14 @@ class BankRecipe
 	List<Step> steps;
 	/** The item to show for what it makes, or -1 for the one of the skill guide. */
 	int icon;
+	/** The experience for making it once, which can be more than one item, or 0 if it is not known. */
+	double xp;
+
+	/** @param amount how many are made */
+	long getXp(long amount)
+	{
+		return Math.round(xp * amount / makes);
+	}
 
 	@Value
 	static class Step

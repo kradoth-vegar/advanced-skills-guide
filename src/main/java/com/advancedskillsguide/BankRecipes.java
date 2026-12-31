@@ -11,7 +11,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
-/** The recipes of the entries in the skill guide, from the bank_recipes.tsv that tools/build_bank_recipes.py makes. */
+/** The recipes of the entries in the skill guide, from the bank_recipes.tsv that tools/build_bank_recipes.py and build_xp.py make. */
 class BankRecipes
 {
 	private static final String FILE = "bank_recipes.tsv";
@@ -43,7 +43,8 @@ class BankRecipes
 	{
 		recipes.computeIfAbsent(Recipes.key(Integer.parseInt(fields[0]), fields[1], fields[2]), k -> new ArrayList<>())
 			.add(new BankRecipe(fields[3], Integer.parseInt(fields[4]), materials(fields[5]), materials(fields[6]), materials(fields[9]),
-				steps(fields[7]), fields[8].isEmpty() ? -1 : Integer.parseInt(fields[8])));
+				steps(fields[7]), fields[8].isEmpty() ? -1 : Integer.parseInt(fields[8]),
+				fields[10].isEmpty() ? 0 : Double.parseDouble(fields[10])));
 	}
 
 	private static List<BankRecipe.Step> steps(String field)
