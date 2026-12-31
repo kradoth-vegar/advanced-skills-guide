@@ -3,7 +3,24 @@
 The recipe data has most of it. What is here by hand was checked against the OSRS Wiki in December 2026, because the data
 lacks an ingredient, or mixes up items that have the same name.
 """
+import json
 import re
+
+# The source has another item with the same name for these: one from a quest, a nest that is not empty, a pouch from a
+# quest, and a hay sack that already has the spear
+WRONG_ITEMS = {23804: 23964, 5074: 5075, 6819: 5512, 6058: 6057}
+
+
+def read_recipes(path):
+    with open(path, encoding="utf-8") as file:
+        recipes = json.load(file)["recipes"]
+    for recipe in recipes:
+        if recipe["name"] == "Crystal dust":
+            recipe["productId"] = WRONG_ITEMS[recipe["productId"]]
+        for item in recipe["ingredients"]:
+            item["itemId"] = WRONG_ITEMS.get(item["itemId"], item["itemId"])
+    return recipes
+
 
 KNIFE = 946
 WATER = 1929, 1937, 1921

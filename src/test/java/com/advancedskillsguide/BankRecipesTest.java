@@ -50,6 +50,13 @@ public class BankRecipesTest
 	}
 
 	@Test
+	public void usesTheItemsOfTheGameAndNotOfQuests() throws IOException
+	{
+		final BankRecipe divine = BankRecipes.load().find(Recipes.key(GuideSkill.HERBLORE.getId(), "70", "Divine super attack potion")).get(0);
+		assertTrue(divine.getMaterials().contains(new BankRecipe.Material(List.of(23964), 4)));
+	}
+
+	@Test
 	public void wikiPages()
 	{
 		assertEquals("https://oldschool.runescape.wiki/w/Special:Lookup?type=item&id=10144&name=Tarromin%20tar",

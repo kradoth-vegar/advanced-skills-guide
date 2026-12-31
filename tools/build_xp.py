@@ -5,13 +5,13 @@
 skill_xp.tsv is what the skill calculator of RuneLite has. The rest is from the wiki.
 """
 import collections
-import json
 import os
 import re
 import sys
 
 import build_bank_recipes as bank
 import build_materials as guide
+from process_steps import read_recipes
 
 COLUMN = 10
 
@@ -84,7 +84,7 @@ class Finder:
         self.read_icons(dumps)
         self.read_actions()
         self.products = collections.defaultdict(list)
-        for recipe in json.load(open(recipes_file))["recipes"]:
+        for recipe in read_recipes(recipes_file):
             if recipe.get("productId") and recipe.get("skill") and recipe["ingredients"]:
                 self.products[recipe["skill"].lower(), recipe["level"]].append(recipe)
 

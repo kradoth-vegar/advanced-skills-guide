@@ -12,12 +12,11 @@ A material is item:quantity, with | between items of which one is needed, and it
 another name than that of the item.
 """
 import collections
-import json
 import re
 import sys
 
 from extra_materials import EXTRA
-from process_steps import GNOME_FOOD
+from process_steps import GNOME_FOOD, read_recipes
 
 SKILLS = dict(enumerate(
     "- Attack Strength Ranged Magic Defence Hitpoints Prayer Agility Herblore Thieving Crafting Runecraft "
@@ -197,7 +196,7 @@ def overlap(a, b):
 
 def main():
     recipes_path, dump, out_path = sys.argv[1:4]
-    recipes = json.load(open(recipes_path, encoding="utf-8"))["recipes"]
+    recipes = read_recipes(recipes_path)
     by_product = collections.defaultdict(list)
     by_name = collections.defaultdict(list)
     for r in recipes:

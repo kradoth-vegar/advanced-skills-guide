@@ -11,11 +11,10 @@ A material is item:quantity, with | between items of which one is needed. "from"
 between the steps. A step is item*makes>materials>tools, and comes after everything that needs what it makes. "icon" is the potion, as the skill guide shows an ingredient instead. "helpers" are bags and
 pouches that save trips to the bank, which only show for players who have them.
 """
-import json
 import re
 import sys
 
-from process_steps import Steps
+from process_steps import Steps, read_recipes
 
 ESSENCE, PURE = "1436|7936|24704", "7936|24704"
 TALISMANS = {
@@ -119,7 +118,7 @@ def main():
     nails = "|".join(str(ids[k + " nails"]) for k in ("bronze", "iron", "steel", "black", "mithril", "adamantite", "rune", "dragon"))
     paints = "|".join(str(i) for i, n in sorted(names.items()) if n.lower().endswith(" paint") and 32000 < i < 32200)
 
-    recipes = json.load(open(recipes, encoding="utf-8"))["recipes"]
+    recipes = read_recipes(recipes)
     steps = Steps(recipes, names)
     for item, parts in start.items():
         parts = [p.split(":") for p in parts.split(",")]
