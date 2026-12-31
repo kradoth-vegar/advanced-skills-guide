@@ -32,3 +32,10 @@ SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
 CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
+tools/skill_xp.tsv
+
+The experience in this file, which is also in bank_recipes.tsv, comes from the skill calculator of RuneLite
+(https://github.com/runelite/runelite), by its contributors. RuneLite is distributed under the same BSD 2-Clause License as
+above.
