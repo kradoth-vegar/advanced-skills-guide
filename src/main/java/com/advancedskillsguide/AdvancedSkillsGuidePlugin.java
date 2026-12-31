@@ -49,7 +49,7 @@ import net.runelite.client.util.HotkeyListener;
 @PluginDescriptor(
 	name = "Skill Recipes",
 	internalName = "advanced-skills-guide",
-	description = "All skill guides in one window with materials and search, and a skill menu in your bank with everything you can make, to withdraw the materials",
+	description = "A skill menu in your bank with everything you can make, to withdraw the materials, and all skill guides in one window with materials and search",
 	tags = {"skill", "skills", "skilling", "guide", "bank", "banking", "withdraw", "materials", "ingredients", "recipe", "recipes", "craft", "crafting", "smithing", "cooking", "herblore", "potion", "potions", "fletching", "construction", "runecraft", "runecrafting", "magic", "spells", "runes", "farming", "firemaking", "prayer", "sailing", "level", "unlocks", "search"}
 )
 @PluginDependency(BankTagsPlugin.class)
