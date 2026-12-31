@@ -68,7 +68,7 @@ for wood in "Normal Achey Oak Willow Teak Arctic_Pine Maple Mahogany Yew Camphor
         EXTRA[guide, wood + " pyre ships"] = (1, [((None, logs), 1), (BONES, 1)], (TINDERBOX,))
 for wood in "normal oak willow maple yew blisterwood magic redwood".split():
     logs = "Logs" if wood == "normal" else wood.capitalize() + " logs"
-    EXTRA["Firemaking", "Abyssal Lantern (with %s logs)" % wood] = (1, [((None, logs), 6)], (TINDERBOX,))
+    EXTRA["Firemaking", "Abyssal Lantern (with %s logs)" % wood] = (1, [((26822,), 1), ((None, logs), 6)], (TINDERBOX,))
 
 # Entries with the name of something else that is made: the plain ward is a drop, and the recipe is for fortifying it. The
 # other one is the room, which costs coins, and not the nexus in it.

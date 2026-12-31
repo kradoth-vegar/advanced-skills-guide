@@ -1905,21 +1905,21 @@
 11	97	Rosewood pyre ships		1	32910:1,11338|11337:1	590
 17	1	Torches		1	596:1	590
 17	1	Candles		1	36:1	590
-17	1	Abyssal Lantern (with normal logs)		1	1511:6	590
+17	1	Abyssal Lantern (with normal logs)		1	26822:1,1511:6	590
 17	12	Oil lamps		1	4525:1,1939:1	590
-17	15	Abyssal Lantern (with oak logs)		1	1521:6	590
+17	15	Abyssal Lantern (with oak logs)		1	26822:1,1521:6	590
 17	20	Iron spits		1	2351:1	2347
 17	26	Oil lanterns		1	4535:1,1939:1	590
-17	30	Abyssal Lantern (with willow logs)		1	1519:6	590
+17	30	Abyssal Lantern (with willow logs)		1	26822:1,1519:6	590
 17	33	Harpie bug lanterns		1	7051:1	590
-17	45	Abyssal Lantern (with maple logs)		1	1517:6	590
+17	45	Abyssal Lantern (with maple logs)		1	26822:1,1517:6	590
 17	49	Bullseye lanterns		1	4546:1,1939:1	590
 17	49	Sapphire lanterns		1	4548:1,1607:1	590
 17	49	Emerald lanterns		1	4548:1,9066:1	590
-17	60	Abyssal Lantern (with yew logs)		1	1515:6	590
-17	62	Abyssal Lantern (with blisterwood logs)		1	24691:6	590
-17	75	Abyssal Lantern (with magic logs)		1	1513:6	590
-17	90	Abyssal Lantern (with redwood logs)		1	19669:6	590
+17	60	Abyssal Lantern (with yew logs)		1	26822:1,1515:6	590
+17	62	Abyssal Lantern (with blisterwood logs)		1	26822:1,24691:6	590
+17	75	Abyssal Lantern (with magic logs)		1	26822:1,1513:6	590
+17	90	Abyssal Lantern (with redwood logs)		1	26822:1,19669:6	590
 17	66	Fire of Eternal Light		1	2353:2,8782:2,22593:300,22595:100,22597:50	590,2347,8794
 17	66	Fire of Nourishment		1	2353:2,8782:2,22593:50,22595:100,22597:150	590,2347,8794
 17	66	Fire of Dehumidification		1	2353:2,8782:2,22593:50,22595:300,22597:100	590,2347,8794

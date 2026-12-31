@@ -193,6 +193,10 @@ def main():
                 continue
             materials += ",%s:1" % PURE
         materials = materials.replace("1539=Nails", nails).replace("32096=Paint of that trim", paints)
+        if name.startswith("Abyssal Lantern"):
+            # One that is lit with other logs works too, and coloured logs do the same as normal ones
+            materials = materials.replace("26822:", "|".join(map(str, range(26822, 26850, 2))) + ":")
+            materials = materials.replace("1511:", "1511|7404|7405|7406|10328|10329:")
         icon = str(MADE.get((SKILLS[int(skill)], name, label), ""))
         if skill == "9":
             icon = str(products.get((int(level), frozenset(int(m.split(":")[0].split("|")[0]) for m in materials.split(","))), ""))

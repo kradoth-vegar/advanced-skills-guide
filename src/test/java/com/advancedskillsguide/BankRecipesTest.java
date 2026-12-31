@@ -107,6 +107,16 @@ public class BankRecipesTest
 	}
 
 	@Test
+	public void lightingTheLanternTakesALantern() throws IOException
+	{
+		final BankRecipe recipe = BankRecipes.load()
+			.find(Recipes.key(GuideSkill.FIREMAKING.getId(), "75", "Abyssal Lantern (with magic logs)")).get(0);
+		assertEquals(0, Stock.countMakeable(recipe, item -> item == 1513 ? 600 : 0));
+		// One that is lit with maple logs
+		assertEquals(1, Stock.countMakeable(recipe, item -> item == 1513 ? 600 : item == 26840 ? 1 : 0));
+	}
+
+	@Test
 	public void wikiPages()
 	{
 		assertEquals("https://oldschool.runescape.wiki/w/Special:Lookup?type=item&id=10144&name=Tarromin%20tar",
