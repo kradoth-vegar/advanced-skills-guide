@@ -11,8 +11,6 @@ class BankEntry
 	GuideSkill skill;
 	/** The level of its own skill. */
 	int level;
-	/** All levels it takes to make it, with its own skill first. */
-	Map<GuideSkill, Integer> levels;
 	int tab;
 	/** The title of the section. */
 	String section;
@@ -27,4 +25,10 @@ class BankEntry
 	/** In lower case, for the search. */
 	String searchText;
 	String materialText;
+
+	/** All levels it takes for one of its recipes, with its own skill first. */
+	Map<GuideSkill, Integer> getLevels(BankRecipe recipe)
+	{
+		return recipe.getLevels().isEmpty() ? Map.of(skill, level) : recipe.getLevels();
+	}
 }

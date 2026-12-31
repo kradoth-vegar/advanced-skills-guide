@@ -71,6 +71,7 @@ class BankWindow
 	private static final int GRAY = 0x9f9f9f;
 	private static final int WHITE = 0xffffff;
 	private static final int DARK_RED = 0x500000;
+	private static final int DARK_YELLOW = 0x463c00;
 
 	private static final int OPACITY = 185;
 	private static final int OPACITY_SELECTED = 90;
@@ -489,12 +490,15 @@ class BankWindow
 
 	private void drawCard(BankEntry entry, int x, int y, int width, boolean showSkill)
 	{
-		final boolean able = isAble(entry);
+		final boolean able = entry.getRecipes().stream().anyMatch(recipe -> isAble(entry, recipe));
+		// Only another skill is too low
+		final boolean partly = !able && level(entry.getSkill()) >= entry.getLevel();
+		final int levelColor = able ? GREEN : partly ? YELLOW : RED;
 		final Widget card = rectangles.nextButton(x, y, width, CARD_HEIGHT, able ? OPACITY : OPACITY_MISSING, "Materials",
 			entry.getName(), () -> listener.onEntry(entry));
 		links.add(card, pageOf(entry, -1));
-		card.setTextColor(able ? 0 : DARK_RED);
-		rectangles.next(x, y, 3, CARD_HEIGHT).setTextColor(able ? GREEN : RED);
+		card.setTextColor(able ? 0 : partly ? DARK_YELLOW : DARK_RED);
+		rectangles.next(x, y, 3, CARD_HEIGHT).setTextColor(levelColor);
 
 		drawIcon(entry, x + 5, y + 2, able ? 0 : 130);
 		drawStar(entry, x + width - STAR_SIZE - 3, y + 3);
@@ -504,7 +508,7 @@ class BankWindow
 		texts.nextText(textX, y + 3, nameWidth, 15, fit(entry.getName(), nameWidth, FontID.PLAIN_12), able ? WHITE : GRAY)
 			.setFontId(FontID.PLAIN_12);
 		texts.nextText(textX, y + 18, textWidth, 14, (showSkill ? entry.getSkill().getSkill().getName() : "Level")
-			+ " " + entry.getLevel(), able ? GREEN : RED);
+			+ " " + entry.getLevel(), levelColor);
 		final long makeable = makeable(entry);
 		if (makeable > 0)
 		{
@@ -557,17 +561,12 @@ class BankWindow
 	{
 		final BankEntry entry = place.getEntry();
 		final BankRecipe recipe = place.getRecipe();
-		final boolean able = isAble(entry);
 		final int titleY = top + BAR_HEIGHT;
 		final int width = right - left - 2 * GAP;
 
 		final long makeable = ownedItems.countMakeable(recipe);
-		final String level = entry.getLevels().entrySet().stream()
-			.map(needed -> needed.getKey().getSkill().getName() + " " + needed.getValue()).collect(Collectors.joining(", "));
+		final int levelWidth = drawLevels(entry.getLevels(recipe), titleY, width);
 		final String amount = "Can make " + format(makeable) + "  -  ";
-		texts.nextText(left + GAP, titleY, width, TITLE_HEIGHT, level, able ? GREEN : RED)
-			.setXTextAlignment(WidgetTextAlignment.RIGHT);
-		final int levelWidth = textWidth(level, FontID.PLAIN_11);
 		texts.nextText(left + GAP, titleY, width - levelWidth, TITLE_HEIGHT, amount, makeable > 0 ? YELLOW : GRAY)
 			.setXTextAlignment(WidgetTextAlignment.RIGHT);
 		final int nameWidth = width - levelWidth - textWidth(amount, FontID.PLAIN_11) - 8 - STAR_SIZE - 3;
@@ -579,7 +578,10 @@ class BankWindow
 		texts.nextText(left + GAP + 2, titleY + TITLE_HEIGHT - 2, width, HINT_HEIGHT, "Drag materials to reorder tab", GRAY);
 		if (recipe.getXp() > 0)
 		{
-			texts.nextText(left + GAP, titleY + TITLE_HEIGHT - 2, width, HINT_HEIGHT, "Banked XP: " + format(recipe.getXp(makeable)),
+			// Next to the second level, if there is one
+			final boolean beside = entry.getLevels(recipe).size() > 1;
+			texts.nextText(left + GAP, titleY + TITLE_HEIGHT - 2, beside ? width - levelWidth : width, HINT_HEIGHT,
+				"Banked XP: " + format(recipe.getXp(makeable)) + (beside ? "  -  " : ""),
 				makeable > 0 ? YELLOW : GRAY).setXTextAlignment(WidgetTextAlignment.RIGHT);
 		}
 
@@ -629,6 +631,29 @@ class BankWindow
 					.setXTextAlignment(WidgetTextAlignment.CENTER);
 			}
 		}
+	}
+
+	/**
+	 * Below each other, each in the colour of whether the player has it.
+	 *
+	 * @return the width of the longest
+	 */
+	private int drawLevels(Map<GuideSkill, Integer> levels, int titleY, int width)
+	{
+		int y = titleY;
+		int height = TITLE_HEIGHT;
+		int longest = 0;
+		for (Map.Entry<GuideSkill, Integer> needed : levels.entrySet())
+		{
+			final String text = needed.getKey().getSkill().getName() + " " + needed.getValue();
+			texts.nextText(left + GAP, y, width, height, text, level(needed.getKey()) >= needed.getValue() ? GREEN : RED)
+				.setXTextAlignment(WidgetTextAlignment.RIGHT);
+			longest = Math.max(longest, textWidth(text, FontID.PLAIN_11));
+			// The second is on the line of the banked experience
+			y = titleY + TITLE_HEIGHT - 2;
+			height = HINT_HEIGHT;
+		}
+		return longest;
 	}
 
 	/** @param slot see {@link BankLayout#slotAt}, or -1 to hide it */
@@ -755,9 +780,9 @@ class BankWindow
 		listener.onWheel(event.getMouseY());
 	}
 
-	private boolean isAble(BankEntry entry)
+	private boolean isAble(BankEntry entry, BankRecipe recipe)
 	{
-		return entry.getLevels().entrySet().stream().allMatch(needed -> level(needed.getKey()) >= needed.getValue());
+		return entry.getLevels(recipe).entrySet().stream().allMatch(needed -> level(needed.getKey()) >= needed.getValue());
 	}
 
 	private int level(GuideSkill skill)

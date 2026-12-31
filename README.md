@@ -75,6 +75,8 @@ The search bar, or **Ctrl+F**, searches all skills by name, skill, section and m
 Click something to see only its materials and tools. They are the items in your bank, so you withdraw them as usual.
 
 - Below each material is how many you need. What you do not have is faded. Click it to see how to make it, if you can.
+- Something is green if you have all the levels for it, yellow if only another skill is too low, and red if the skill itself
+  is. The recipe shows all the levels, with those you have in green.
 - Below **Can make** is the experience for making all of that. It is only for the last step, and without bonuses such as
   outfits. For Farming it is for planting, and for checking the health of trees and bushes. It is left out where it is not
   known, such as for boat parts.

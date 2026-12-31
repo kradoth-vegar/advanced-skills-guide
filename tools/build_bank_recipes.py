@@ -15,7 +15,7 @@ pouches that save trips to the bank, which only show for players who have them. 
 import re
 import sys
 
-from build_materials import SKILLS
+from build_materials import SKILLS, blocks
 from extra_materials import LEVELS, MADE
 from process_steps import Steps, read_recipes
 
@@ -95,9 +95,38 @@ def item_names(dump):
     return names
 
 
-def levels(skill, name):
+# The skill guide has an entry in each of these skills if making it takes both
+TOGETHER = ({"Sailing", "Construction"}, {"Crafting", "Smithing"}, {"Firemaking", "Crafting"}, {"Firemaking", "Construction"},
+            {"Runecraft", "Magic"}, {"Magic", "Slayer"}, {"Mining", "Smithing"}, {"Woodcutting", "Firemaking"},
+            {"Fishing", "Cooking"}, {"Prayer", "Smithing"})
+# Making the parts only takes Construction
+PARTS = " hull & hull parts"
+
+
+def read_levels(dump):
+    """The levels of what takes more than one skill, by name."""
+    result = {}
+    for block in blocks(dump + "/config/dump.dbrow"):
+        if "table=skill_features" not in block["lines"]:
+            continue
+        text = next((l[10:] for l in block["lines"] if l.startswith("data=text,")), "").split("<br>")[0].strip()
+        found = {SKILLS.get(int(l.split(",")[1])): int(l.split(",")[2]) for l in block["lines"] if l.startswith("data=skill,")}
+        for skills in TOGETHER:
+            if skills <= set(found) and not text.endswith(PARTS):
+                result[text] = {s: found[s] for s in skills}
+    return result
+
+
+def write_levels(recipe, together, boats):
+    skill, name, label = SKILLS[int(recipe[0])], recipe[2], recipe[3]
+    levels = dict(LEVELS.get((skill, name), ()))
+    if not levels and skill in together.get(name, {}) and together[name][skill] == int(recipe[1]):
+        levels = dict(together[name])
+        boat = label.split(" (")[0]
+        if "Sailing" in levels:
+            levels["Sailing"] = max(levels["Sailing"], boats.get((name, boat), 0))
     ids = {v: k for k, v in SKILLS.items()}
-    return ",".join("%d:%d" % (ids[s], level) for s, level in LEVELS.get((SKILLS[int(skill)], name), ()))
+    return ",".join("%d:%d" % (ids[s], levels[s]) for s in sorted(levels, key=lambda s: (s != skill, s)))
 
 
 def main():
@@ -173,9 +202,17 @@ def main():
         tools = other_tools(tools.split(","))
         out.append((skill, level, name, label, makes, materials, tools, write_steps(materials), icon))
 
+    together = read_levels(dump)
+    # Larger boats can take a higher level
+    boats = {}
+    for recipe in out:
+        larger = re.fullmatch(r"(\w+) \(level (\d+)\)", recipe[3])
+        if larger:
+            boats[recipe[2], larger[1]] = int(larger[2])
+
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write("# Recipes for skill guide entries. Recipe data: OSRS Wiki contributors, CC BY-NC-SA 3.0\n")
-        f.writelines("\t".join(r + (helpers(r[0], r[2], r[5], names), "", levels(r[0], r[2]))) + "\n" for r in out)
+        f.writelines("\t".join(r + (helpers(r[0], r[2], r[5], names), "", write_levels(r, together, boats))) + "\n" for r in out)
     print(len(out), "recipes,", sum(1 for r in out if r[7]), "with steps; paints", paints, "nails", nails)
 
 

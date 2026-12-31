@@ -92,6 +92,21 @@ public class BankRecipesTest
 	}
 
 	@Test
+	public void levelsOfAllSkills() throws IOException
+	{
+		final BankRecipes recipes = BankRecipes.load();
+		final List<BankRecipe> hulls = recipes.find(Recipes.key(GuideSkill.CONSTRUCTION.getId(), "8", "Oak hull"));
+		assertEquals(Map.of(GuideSkill.CONSTRUCTION, 8, GuideSkill.SAILING, 20), hulls.get(0).getLevels());
+		// A sloop takes a higher level
+		assertEquals(Map.of(GuideSkill.CONSTRUCTION, 8, GuideSkill.SAILING, 50), hulls.get(2).getLevels());
+		assertEquals(GuideSkill.CONSTRUCTION, hulls.get(2).getLevels().keySet().iterator().next());
+		assertEquals(Map.of(GuideSkill.SMITHING, 70, GuideSkill.CRAFTING, 70),
+			recipes.find(Recipes.key(GuideSkill.SMITHING.getId(), "70", "Crystal helm")).get(0).getLevels());
+		// There is only room for two
+		assertTrue(recipes.all().stream().allMatch(recipe -> recipe.getLevels().size() <= 2));
+	}
+
+	@Test
 	public void wikiPages()
 	{
 		assertEquals("https://oldschool.runescape.wiki/w/Special:Lookup?type=item&id=10144&name=Tarromin%20tar",
