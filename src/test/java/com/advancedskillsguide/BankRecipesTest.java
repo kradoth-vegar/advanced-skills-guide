@@ -82,6 +82,16 @@ public class BankRecipesTest
 	}
 
 	@Test
+	public void leavesOutWhatIsNotMade() throws IOException
+	{
+		final BankRecipes recipes = BankRecipes.load();
+		assertTrue(recipes.find(Recipes.key(GuideSkill.PRAYER.getId(), "80", "Elidinis' Ward")).isEmpty());
+		// The room, and not the nexus in it
+		assertTrue(recipes.find(Recipes.key(GuideSkill.CONSTRUCTION.getId(), "72", "Portal nexus")).isEmpty());
+		assertEquals(1, recipes.find(Recipes.key(GuideSkill.CONSTRUCTION.getId(), "72", "Marble portal nexus")).size());
+	}
+
+	@Test
 	public void wikiPages()
 	{
 		assertEquals("https://oldschool.runescape.wiki/w/Special:Lookup?type=item&id=10144&name=Tarromin%20tar",

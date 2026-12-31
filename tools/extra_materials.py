@@ -70,8 +70,9 @@ for wood in "normal oak willow maple yew blisterwood magic redwood".split():
     logs = "Logs" if wood == "normal" else wood.capitalize() + " logs"
     EXTRA["Firemaking", "Abyssal Lantern (with %s logs)" % wood] = (1, [((None, logs), 6)], (TINDERBOX,))
 
-# Only for wearing it. The plain one is a drop, and the recipe is for fortifying it.
-NOT_MADE = {("Prayer", "Elidinis' Ward")}
+# Entries with the name of something else that is made: the plain ward is a drop, and the recipe is for fortifying it. The
+# other one is the room, which costs coins, and not the nexus in it.
+NOT_MADE = {("Prayer", "Elidinis' Ward"), ("Construction", "Portal nexus")}
 
 # What it makes, for entries whose picture shows something else or that make more than one thing
 MADE = {
