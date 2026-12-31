@@ -1,8 +1,10 @@
 package com.advancedskillsguide;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.function.IntFunction;
 import java.util.stream.Collectors;
@@ -121,6 +123,8 @@ class BankWindow
 	private final SearchBar searchBar;
 	@Getter
 	private final WikiLinks links = new WikiLinks();
+	/** The items that are drawn for potions in the potion storage, by their place in the bank. */
+	private final Map<Integer, StoredPotion> storedPotions = new HashMap<>();
 
 	/** The sections the player has closed, by their skill and title. */
 	private final Set<String> closedSections;
@@ -269,6 +273,12 @@ class BankWindow
 		end();
 	}
 
+	/** @return the potion in the potion storage that the part of the bank shows, or null */
+	StoredPotion getStoredPotion(int child)
+	{
+		return storedPotions.get(child);
+	}
+
 	/** Has to be done all the time, for the cursor. */
 	void drawSearch(String query, SearchInput input, String placeholder)
 	{
@@ -281,6 +291,7 @@ class BankWindow
 	private void begin()
 	{
 		links.clear();
+		storedPotions.clear();
 		rectangles.begin();
 		graphics.begin();
 		texts.begin();
@@ -653,10 +664,21 @@ class BankWindow
 		}
 		item.setName("<col=ff9040>" + itemName.apply(cell.getItemId()) + "</col>");
 		links.add(item, new WikiLinks.Page(cell.getItemId(), itemName.apply(cell.getItemId())));
-		item.setAction(0, maker != null ? "How to make" : stored > 0 ? "In your potion storage:" : "Not in your bank:");
+		final StoredPotion potion = stored > 0 ? ownedItems.getStoredPotion(cell.getItemId()) : null;
+		final int makerOption = potion == null ? 0 : PotionStorage.WITHDRAW_OPTIONS;
+		if (potion != null)
+		{
+			PotionStorage.setActions(client, item, potion);
+			storedPotions.put(item.getIndex(), potion);
+		}
+		if (maker != null || potion == null)
+		{
+			item.setAction(makerOption, maker != null ? "How to make" : stored > 0 ? "In your potion storage:" : "Not in your bank:");
+		}
 		item.setOnOpListener((JavaScriptCallback) e ->
 		{
-			if (maker != null)
+			// Counted from 1. The others go to the potion storage.
+			if (maker != null && e.getOp() == makerOption + 1)
 			{
 				listener.onMaker(maker);
 			}

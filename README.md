@@ -106,8 +106,9 @@ If you only want the skill guide, turn off **Show skills in the bank** in the se
 - Entries without materials are not made from anything, or the materials are not known yet. Please open an issue if
   something is missing or wrong.
 - Levels in the bank include boosts.
-- Potions in the potion storage count as yours, but you withdraw them there. Close it before you open the skills in your
-  bank.
+- Potions in the potion storage count as yours, and you withdraw them like the items in your bank. If the storage is set to
+  another number of doses than the recipe needs, the first click changes that. If you have the potion in the bank itself
+  too, those come first. Close the storage before you open the skills in your bank.
 - The materials are part of the plugin. It makes no network requests. **Wiki** opens the page in your browser.
 - Right-click something to make, or a material, and choose **Wiki** to open its page on the OSRS Wiki. This works in the
   skill guide and in the bank.

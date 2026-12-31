@@ -44,6 +44,9 @@ class OwnedItems
 	private Map<Integer, Long> inventory;
 	private Map<Integer, Long> bank;
 	private Map<Integer, Long> potions = new HashMap<>();
+	/** The same potions, for taking them out. */
+	private Map<Integer, StoredPotion> storedPotions = new HashMap<>();
+	private int potionKinds;
 	private boolean potionsChanged = true;
 
 	OwnedItems(Client client, ItemManager itemManager)
@@ -57,13 +60,14 @@ class OwnedItems
 		inventory = null;
 		bank = null;
 		potions = new HashMap<>();
+		storedPotions = new HashMap<>();
 		potionsChanged = true;
 	}
 
 	void onVarpChanged(int varp)
 	{
-		// The potion storage has one for each potion. This includes others too, so that it works for new potions.
-		if (varp >= VarPlayerID.POTIONSTORE_VIALS)
+		// The potion storage has a few for the sizes, and one for each potion. This includes others too, so that it works for new potions.
+		if (varp >= VarPlayerID.POTIONSTORE_BASE_VAR_1)
 		{
 			potionsChanged = true;
 		}
@@ -87,16 +91,29 @@ class OwnedItems
 		{
 			result.put(ItemID.VIAL_EMPTY, (long) vials);
 		}
+		final Map<Integer, StoredPotion> stored = new HashMap<>();
+		int index = 0;
 		for (int list : POTION_STORAGE)
 		{
 			for (int potion : client.getEnum(list).getIntVals())
 			{
 				client.runScript(ScriptID.POTIONSTORE_DOSES, potion);
-				addDoses(result, client.getIntStack()[0], client.getEnum(potion)::getIntValue);
+				final int doses = client.getIntStack()[0];
+				client.runScript(ScriptID.POTIONSTORE_WITHDRAW_DOSES, potion);
+				final int withdrawDoses = client.getIntStack()[0];
+				final EnumComposition items = client.getEnum(potion);
+				addDoses(result, doses, items::getIntValue);
+				for (int size = 1; size <= MAX_DOSES && size <= doses; size++)
+				{
+					stored.put(items.getIntValue(size), new StoredPotion(index, size, withdrawDoses));
+				}
+				index++;
 			}
 		}
-		final boolean changed = !result.equals(potions);
+		final boolean changed = !result.equals(potions) || !stored.equals(storedPotions);
 		potions = result;
+		storedPotions = stored;
+		potionKinds = index;
 		return changed;
 	}
 
@@ -120,6 +137,18 @@ class OwnedItems
 	long countInPotionStorage(int itemId)
 	{
 		return potions.getOrDefault(itemId, 0L);
+	}
+
+	/** @return the potion in the potion storage, or null. Vials are not taken out like potions. */
+	StoredPotion getStoredPotion(int itemId)
+	{
+		return itemId > 0 ? storedPotions.get(itemId) : null;
+	}
+
+	/** How many potions the potion storage can have. */
+	int getPotionKinds()
+	{
+		return potionKinds;
 	}
 
 	void update(int containerId, ItemContainer container)

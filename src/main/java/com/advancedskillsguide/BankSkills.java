@@ -428,7 +428,8 @@ class BankSkills implements BankWindow.Listener
 		for (BankLayout.Cell cell : layout.getCells())
 		{
 			final Widget slot = find(shown, cell.getItemId());
-			if (slot != null)
+			// Instead of its placeholder, what is in the potion storage can be taken out
+			if (slot != null && (slot.getItemQuantity() > 0 || ownedItems.getStoredPotion(cell.getItemId()) == null))
 			{
 				slot.setHidden(false);
 				slot.setOriginalX(cell.getX());
@@ -601,6 +602,14 @@ class BankSkills implements BankWindow.Listener
 			return;
 		}
 		final int component = event.getParam1();
+		final boolean option = event.getMenuAction() == MenuAction.CC_OP || event.getMenuAction() == MenuAction.CC_OP_LOW_PRIORITY;
+		final StoredPotion potion = option && component == InterfaceID.Bankmain.UNIVERSE && event.getId() <= PotionStorage.WITHDRAW_OPTIONS
+			&& window != null ? window.getStoredPotion(event.getParam0()) : null;
+		if (potion != null)
+		{
+			PotionStorage.click(client, event, potion, ownedItems.getPotionKinds());
+			return;
+		}
 		// The tabs of the bank and those of Bank Tags
 		final boolean tab = (component == InterfaceID.Bankmain.TABS || component == InterfaceID.Bankmain.ITEMS_CONTAINER)
 			&& event.getMenuOption().startsWith("View");
@@ -666,7 +675,8 @@ class BankSkills implements BankWindow.Listener
 		final boolean visible = isShown() && !isCovered();
 		final Widget items = client.getWidget(InterfaceID.Bankmain.ITEMS);
 		final int current = Objects.hash(visible, buttonParent.getWidth(), buttonParent.getHeight(), infinite.getWidth(), infinite.getHeight(), universe.getRelativeX(),
-			universe.getRelativeY(), universe.getWidth(), universe.getHeight(), items.getHeight(), items.getScrollY());
+			universe.getRelativeY(), universe.getWidth(), universe.getHeight(), items.getHeight(), items.getScrollY(),
+			client.getVarbitValue(VarbitID.BANK_QUANTITY_TYPE), client.getVarbitValue(VarbitID.BANK_REQUESTEDQUANTITY));
 		if (visible)
 		{
 			trackDrag();
