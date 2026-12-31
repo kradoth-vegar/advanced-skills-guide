@@ -1,6 +1,7 @@
 """Materials of entries that the recipe data has nothing for, from the OSRS Wiki (checked December 2026).
 
 skill, guide text (without what is in brackets after it): makes, [(item ids to choose from, quantity)], tools
+or a list of ways: label, makes, materials, tools
 """
 HAMMER, SAW, TINDERBOX, CHISEL, KNIFE = 2347, 8794, 590, 1755, 946
 OAK_PLANK, TEAK_PLANK, MAHOGANY_PLANK = 8778, 8780, 8782
@@ -24,6 +25,10 @@ EXTRA = {
     ("Construction", "Mid-level plants"): (1, [((8433,), 1)], (WATERING_CAN,)),
     ("Construction", "High-level plants"): (1, [((8435,), 1)], (WATERING_CAN,)),
     ("Construction", "Camphor hull & hull parts"): (1, [((None, "Camphor plank"), 5)], BUILD),
+    ("Prayer", "Arcane & Spectral spirit shields"): [("Arcane", 1, [((12827,), 1), ((12831,), 1)], (HAMMER,)),
+                                                     ("Spectral", 1, [((12823,), 1), ((12831,), 1)], (HAMMER,))],
+    ("Prayer", "Fortify Elidinis' Ward"): (1, [((566,), 10000), ((12827,), 1), ((25985,), 1)], ()),
+    ("Cooking", "Cheese and tomato batta"): (1, [((2171,), 1), ((1985,), 1), ((1982,), 1), ((2128,), 1)], (2164,)),
     ("Cooking", "Spider"): (1, [((6293, 6295), 1)], ()),
     ("Cooking", "Giant crab meat"): (1, [((7518,), 1)], ()),
     ("Cooking", "Red crab"): (1, [((31686,), 1)], ()),
@@ -64,3 +69,22 @@ for wood in "Normal Achey Oak Willow Teak Arctic_Pine Maple Mahogany Yew Camphor
 for wood in "normal oak willow maple yew blisterwood magic redwood".split():
     logs = "Logs" if wood == "normal" else wood.capitalize() + " logs"
     EXTRA["Firemaking", "Abyssal Lantern (with %s logs)" % wood] = (1, [((None, logs), 6)], (TINDERBOX,))
+
+# Only for wearing it. The plain one is a drop, and the recipe is for fortifying it.
+NOT_MADE = {("Prayer", "Elidinis' Ward")}
+
+# What it makes, for entries whose picture shows something else or that make more than one thing
+MADE = {
+    ("Prayer", "Arcane & Spectral spirit shields", "Arcane"): 12825,
+    ("Prayer", "Arcane & Spectral spirit shields", "Spectral"): 12821,
+    ("Prayer", "Fortify Elidinis' Ward", ""): 27251,
+    ("Cooking", "Cheese and tomato batta", ""): 2259,
+}
+
+# The levels for making it, where the skill guide has the level for wearing it or other skills are needed too
+LEVELS = {
+    ("Prayer", "Blessed spirit shield"): (("Prayer", 85),),
+    ("Prayer", "Arcane & Spectral spirit shields"): (("Prayer", 90), ("Smithing", 85)),
+    ("Prayer", "Elysian spirit shield"): (("Prayer", 90), ("Smithing", 85)),
+    ("Prayer", "Fortify Elidinis' Ward"): (("Prayer", 90), ("Smithing", 90)),
+}

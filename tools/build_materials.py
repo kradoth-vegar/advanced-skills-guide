@@ -15,7 +15,7 @@ import collections
 import re
 import sys
 
-from extra_materials import EXTRA
+from extra_materials import EXTRA, NOT_MADE
 from process_steps import GNOME_FOOD, read_recipes
 
 SKILLS = dict(enumerate(
@@ -279,7 +279,10 @@ def main():
         for entry in data["skill"]:
             skill_id, level, tab = map(int, entry.split(","))
             skill = SKILLS.get(skill_id)
-            if not text or not skill:
+            if not text or not skill or (skill, text) in NOT_MADE:
+                continue
+            if skill not in PRODUCTION and (skill, text) in EXTRA:
+                later.append((skill_id, level, tab, text, icon))
                 continue
             found = []
             if skill == "Magic":
@@ -336,12 +339,12 @@ def main():
     for skill_id, level, tab, text, icon in later:
         extra = EXTRA.get((SKILLS[skill_id], text)) or EXTRA.get((SKILLS[skill_id], re.sub(r" \([^)]*\)$", "", text)))
         if extra:
-            makes, materials, tools = extra
-            ingredients = ["%s:%d" % ("|".join(str(i) for i in choice) if choice[0] else titles[choice[1].lower()], quantity)
-                           for choice, quantity in materials]
             hits[SKILLS[skill_id]] += 1
-            out.append("\t".join((str(skill_id), str(level), text, "", str(makes), ",".join(ingredients),
-                                  ",".join(map(str, tools)))))
+            for label, makes, materials, tools in extra if isinstance(extra, list) else [("",) + extra]:
+                ingredients = ["%s:%d" % ("|".join(str(i) for i in choice) if choice[0] else titles[choice[1].lower()], quantity)
+                               for choice, quantity in materials]
+                out.append("\t".join((str(skill_id), str(level), text, label, str(makes), ",".join(ingredients),
+                                      ",".join(map(str, tools)))))
         elif text in matched:
             emit(skill_id, level, text, matched[text])
         else:

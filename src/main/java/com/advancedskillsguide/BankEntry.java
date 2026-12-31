@@ -1,6 +1,7 @@
 package com.advancedskillsguide;
 
 import java.util.List;
+import java.util.Map;
 import lombok.Value;
 
 /** Something that can be made, from one of the sections of the skill guide. */
@@ -8,7 +9,10 @@ import lombok.Value;
 class BankEntry
 {
 	GuideSkill skill;
+	/** The level of its own skill. */
 	int level;
+	/** All levels it takes to make it, with its own skill first. */
+	Map<GuideSkill, Integer> levels;
 	int tab;
 	/** The title of the section. */
 	String section;

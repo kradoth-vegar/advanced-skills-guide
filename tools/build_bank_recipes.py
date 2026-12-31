@@ -6,14 +6,17 @@ usage: build_bank_recipes.py <materials.tsv from build_materials.py> <recipes.js
 Adds what matters when taking things out of the bank: essence and talismans for runes, the herb and vial of water for
 unfinished potions, how to make the materials themselves, and the other tools that work just as well.
 
-One line per recipe: skill, level, name, label, makes, materials, tools, from, icon, helpers
+One line per recipe: skill, level, name, label, makes, materials, tools, from, icon, helpers, experience, levels
 A material is item:quantity, with | between items of which one is needed. "from" is how to make the materials, with ;
 between the steps. A step is item*makes>materials>tools, and comes after everything that needs what it makes. "icon" is the potion, as the skill guide shows an ingredient instead. "helpers" are bags and
-pouches that save trips to the bank, which only show for players who have them.
+pouches that save trips to the bank, which only show for players who have them. The experience is added by build_xp.py.
+"levels" are skill:level, for what needs other levels than the one of the entry.
 """
 import re
 import sys
 
+from build_materials import SKILLS
+from extra_materials import LEVELS, MADE
 from process_steps import Steps, read_recipes
 
 ESSENCE, PURE = "1436|7936|24704", "7936|24704"
@@ -92,6 +95,11 @@ def item_names(dump):
     return names
 
 
+def levels(skill, name):
+    ids = {v: k for k, v in SKILLS.items()}
+    return ",".join("%d:%d" % (ids[s], level) for s, level in LEVELS.get((SKILLS[int(skill)], name), ()))
+
+
 def main():
     source, recipes, dump, target = sys.argv[1:5]
     names = item_names(dump)
@@ -156,7 +164,7 @@ def main():
                 continue
             materials += ",%s:1" % PURE
         materials = materials.replace("1539=Nails", nails).replace("32096=Paint of that trim", paints)
-        icon = ""
+        icon = str(MADE.get((SKILLS[int(skill)], name, label), ""))
         if skill == "9":
             icon = str(products.get((int(level), frozenset(int(m.split(":")[0].split("|")[0]) for m in materials.split(","))), ""))
         assert "=" not in materials, line
@@ -167,7 +175,7 @@ def main():
 
     with open(target, "w", encoding="utf-8", newline="\n") as f:
         f.write("# Recipes for skill guide entries. Recipe data: OSRS Wiki contributors, CC BY-NC-SA 3.0\n")
-        f.writelines("\t".join(r + (helpers(r[0], r[2], r[5], names),)) + "\n" for r in out)
+        f.writelines("\t".join(r + (helpers(r[0], r[2], r[5], names), "", levels(r[0], r[2]))) + "\n" for r in out)
     print(len(out), "recipes,", sum(1 for r in out if r[7]), "with steps; paints", paints, "nails", nails)
 
 

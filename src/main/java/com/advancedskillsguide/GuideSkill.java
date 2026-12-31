@@ -38,4 +38,16 @@ enum GuideSkill
 	private final int id;
 	private final Skill skill;
 	private final int spriteId;
+
+	static GuideSkill of(int id)
+	{
+		for (GuideSkill skill : values())
+		{
+			if (skill.id == id)
+			{
+				return skill;
+			}
+		}
+		throw new IllegalArgumentException("No skill " + id);
+	}
 }

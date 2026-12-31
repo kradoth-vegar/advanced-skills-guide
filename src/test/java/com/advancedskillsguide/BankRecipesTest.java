@@ -57,6 +57,31 @@ public class BankRecipesTest
 	}
 
 	@Test
+	public void spiritShieldsNeedMoreThanTheLevelForWearingThem() throws IOException
+	{
+		final List<BankRecipe> shields = BankRecipes.load().find(Recipes.key(GuideSkill.PRAYER.getId(), "70", "Arcane & Spectral spirit shields"));
+		assertEquals(2, shields.size());
+		assertEquals("Arcane", shields.get(0).getLabel());
+		assertEquals("Spectral", shields.get(1).getLabel());
+		assertEquals(Map.of(GuideSkill.PRAYER, 90, GuideSkill.SMITHING, 85), shields.get(1).getLevels());
+	}
+
+	@Test
+	public void stepsHaveTheTotalForTheWholeBoat() throws IOException
+	{
+		final BankRecipe sloop = BankRecipes.load().find(Recipes.key(GuideSkill.SAILING.getId(), "1", "Wooden hull")).get(2);
+		final List<BankRecipe.Step> steps = sloop.getTotalSteps();
+		// 16 large parts of 5 parts of 5 planks
+		assertEquals(List.of(32062, 32041, 960), steps.stream().map(BankRecipe.Step::getItem).collect(java.util.stream.Collectors.toList()));
+		assertEquals(16, steps.get(0).getMakes());
+		assertEquals(80, steps.get(1).getMakes());
+		assertEquals(400, steps.get(2).getMakes());
+		assertTrue(steps.get(2).getMaterials().contains(new BankRecipe.Material(List.of(1511), 400)));
+		assertEquals("3M", BankWindow.shorten(3_000_000));
+		assertEquals("600K", BankWindow.shorten(600_000));
+	}
+
+	@Test
 	public void wikiPages()
 	{
 		assertEquals("https://oldschool.runescape.wiki/w/Special:Lookup?type=item&id=10144&name=Tarromin%20tar",
@@ -169,7 +194,7 @@ public class BankRecipesTest
 		// Two of the material each need one of the same thing
 		final BankRecipe.Material shared = new BankRecipe.Material(List.of(3), 1);
 		final BankRecipe recipe = new BankRecipe("", 1, List.of(new BankRecipe.Material(List.of(1), 1), new BankRecipe.Material(List.of(2), 1)),
-			List.of(), List.of(), List.of(new BankRecipe.Step(1, 1, List.of(shared), List.of()), new BankRecipe.Step(2, 15, List.of(shared), List.of())), -1, 0);
+			List.of(), List.of(), List.of(new BankRecipe.Step(1, 1, List.of(shared), List.of()), new BankRecipe.Step(2, 15, List.of(shared), List.of())), -1, 0, Map.of());
 		assertEquals(0, Stock.countMakeable(recipe, item -> item == 3 ? 1 : 0));
 		// One of it makes fifteen of the second material
 		assertEquals(15, Stock.countMakeable(recipe, item -> item == 3 ? 16 : 0));

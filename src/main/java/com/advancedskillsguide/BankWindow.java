@@ -1,9 +1,12 @@
 package com.advancedskillsguide;
 
+import java.text.DecimalFormat;
+import java.text.DecimalFormatSymbols;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.IntFunction;
@@ -486,7 +489,7 @@ class BankWindow
 
 	private void drawCard(BankEntry entry, int x, int y, int width, boolean showSkill)
 	{
-		final boolean able = level(entry.getSkill()) >= entry.getLevel();
+		final boolean able = isAble(entry);
 		final Widget card = rectangles.nextButton(x, y, width, CARD_HEIGHT, able ? OPACITY : OPACITY_MISSING, "Materials",
 			entry.getName(), () -> listener.onEntry(entry));
 		links.add(card, pageOf(entry, -1));
@@ -554,12 +557,13 @@ class BankWindow
 	{
 		final BankEntry entry = place.getEntry();
 		final BankRecipe recipe = place.getRecipe();
-		final boolean able = level(entry.getSkill()) >= entry.getLevel();
+		final boolean able = isAble(entry);
 		final int titleY = top + BAR_HEIGHT;
 		final int width = right - left - 2 * GAP;
 
 		final long makeable = ownedItems.countMakeable(recipe);
-		final String level = entry.getSkill().getSkill().getName() + " " + entry.getLevel();
+		final String level = entry.getLevels().entrySet().stream()
+			.map(needed -> needed.getKey().getSkill().getName() + " " + needed.getValue()).collect(Collectors.joining(", "));
 		final String amount = "Can make " + format(makeable) + "  -  ";
 		texts.nextText(left + GAP, titleY, width, TITLE_HEIGHT, level, able ? GREEN : RED)
 			.setXTextAlignment(WidgetTextAlignment.RIGHT);
@@ -647,7 +651,7 @@ class BankWindow
 		{
 			return "or this";
 		}
-		return (cell.isAlternative() ? "or " : "") + "x" + format(cell.getQuantity());
+		return (cell.isAlternative() ? "or " : "") + "x" + shorten(cell.getQuantity());
 	}
 
 	/** Something that is not in the bank itself, so there is no item to show there. */
@@ -751,9 +755,31 @@ class BankWindow
 		listener.onWheel(event.getMouseY());
 	}
 
+	private boolean isAble(BankEntry entry)
+	{
+		return entry.getLevels().entrySet().stream().allMatch(needed -> level(needed.getKey()) >= needed.getValue());
+	}
+
 	private int level(GuideSkill skill)
 	{
+		if (skill == GuideSkill.PRAYER)
+		{
+			// The other one is how many prayer points are left
+			return client.getRealSkillLevel(skill.getSkill());
+		}
 		return client.getBoostedSkillLevel(skill.getSkill());
+	}
+
+	/** Large amounts of coins have no room below an item. */
+	static String shorten(int amount)
+	{
+		if (amount < 100_000)
+		{
+			return format(amount);
+		}
+		final boolean millions = amount >= 1_000_000;
+		return new DecimalFormat("0.##", DecimalFormatSymbols.getInstance(Locale.ENGLISH)).format(amount / (millions ? 1e6 : 1e3))
+			+ (millions ? "M" : "K");
 	}
 
 	private static String format(long amount)

@@ -129,7 +129,10 @@ class BankIndex
 			}
 			// The skill guide shows an ingredient for potions
 			final int icon = found.get(0).getIcon();
-			result.add(new BankEntry(entry.getSkill(), entry.getLevel(), entry.getTab(), entry.getSection(), entry.getName(),
+			// The skill guide can have the level for wearing it
+			final Map<GuideSkill, Integer> levels = found.get(0).getLevels().isEmpty() ? Map.of(entry.getSkill(), entry.getLevel())
+				: found.get(0).getLevels();
+			result.add(new BankEntry(entry.getSkill(), levels.getOrDefault(entry.getSkill(), entry.getLevel()), levels, entry.getTab(), entry.getSection(), entry.getName(),
 				icon < 0 ? entry.getItemId() : icon, icon < 0 ? entry.getSprite() : null, entry.getKey(), found,
 				entry.getSearchText(), materialText(found)));
 		}

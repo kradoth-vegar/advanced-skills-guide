@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
@@ -44,7 +45,17 @@ class BankRecipes
 		recipes.computeIfAbsent(Recipes.key(Integer.parseInt(fields[0]), fields[1], fields[2]), k -> new ArrayList<>())
 			.add(new BankRecipe(fields[3], Integer.parseInt(fields[4]), materials(fields[5]), materials(fields[6]), materials(fields[9]),
 				steps(fields[7]), fields[8].isEmpty() ? -1 : Integer.parseInt(fields[8]),
-				fields[10].isEmpty() ? 0 : Double.parseDouble(fields[10])));
+				fields[10].isEmpty() ? 0 : Double.parseDouble(fields[10]), levels(fields[11])));
+	}
+
+	private static Map<GuideSkill, Integer> levels(String field)
+	{
+		final Map<GuideSkill, Integer> result = new LinkedHashMap<>();
+		for (BankRecipe.Material level : materials(field))
+		{
+			result.put(GuideSkill.of(level.getItems().get(0)), level.getQuantity());
+		}
+		return result;
 	}
 
 	private static List<BankRecipe.Step> steps(String field)

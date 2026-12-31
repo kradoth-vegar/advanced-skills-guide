@@ -42,6 +42,7 @@ FROM_DATA = ids(
     # Bars, planks, and what is made of them for a boat or a building
     "2349 2351 2353 2355 2357 2359 2361 2363 9467 13354 32889 32892 960 8778 8780 8782 31432 31435 31438 "
     "31999 32002 32005 32008 32011 32014 32017 32020 32023 32026 32029 32032 32035 32038 3420 8792 1940 1941 "
+    "32041 32044 32047 32050 32053 32056 32059 32062 32065 32068 32071 32074 32077 32080 "
     # Clay, glass, leather, cloth and gems
     "1761 1787 1789 1791 4438 1775 1781 567 10980 4525 4527 4535 4540 4542 4544 4546 1741 1743 1745 2505 2507 2509 6289 10820 "
     "1063 1095 1129 2370 1759 31463 31466 31469 31472 31475 31478 33384 33387 33390 29299 29301 3385 3387 3393 "
@@ -125,7 +126,7 @@ class Steps:
         self.names = names
         self.found = {}
         for r in recipes:
-            if r.get("productId") in FROM_DATA and r.get("skill") in SKILLS and r.get("ingredients"):
+            if r.get("productId") in FROM_DATA and (r.get("skill") in SKILLS or "hull parts" in r["name"]) and r.get("ingredients"):
                 self.found.setdefault(r["productId"], []).append(r)
         products = {r["productId"]: r for r in recipes if r.get("productId") and r.get("skill") == "Farming"}
         missing = FROM_DATA - set(self.found)

@@ -1,4 +1,4 @@
-"""Adds the experience to bank_recipes.tsv, as the last column: what making it once gives, or nothing if it is not known.
+"""Adds the experience to bank_recipes.tsv, in its own column: what making it once gives, or nothing if it is not known.
 
     python3 -B tools/build_xp.py recipes.json osrs-dumps bank_recipes.tsv
 
@@ -40,6 +40,8 @@ WIKI = {
         "Super restore mix": 48, "Super defence mix": 50, "Antidote+ mix": 52, "Antifire mix": 53, "Ranging mix": 54, "Magic mix": 57,
         "Zamorak mix": 58, "Stamina mix": 60, "Extended antifire mix": 61, "Ancient mix": 63, "Super antifire mix": 70,
         "Extended super antifire mix": 78},
+    "Prayer": {"Fortify Elidinis' Ward": 260},
+    "Cooking": {"Cheese and tomato batta": 158},
     # Planting, and for what is only checked or picked once also that
     "Farming": {
         "Barley": 8.5, "Hammerstone hops": 9, "Asgarnian hops": 10.9, "Yanillian hops": 14.5, "Krandorian hops": 17.5,
@@ -177,11 +179,12 @@ def main():
     for i, line in enumerate(lines):
         if not line or line.startswith("#"):
             continue
-        row = line.split("\t")[:COLUMN]
+        fields = line.split("\t")
+        row = fields[:COLUMN]
         xp = finder.find(row)
         if xp is None:
             missing[finder.skills[row[0]]].append(row[2])
-        lines[i] = "\t".join(row + ["" if xp is None else "%g" % round(xp, 3) if xp < 1e5 and round(xp, 3) == float("%g" % round(xp, 3)) else repr(round(xp, 3))])
+        lines[i] = "\t".join(row + ["" if xp is None else "%g" % round(xp, 3) if xp < 1e5 and round(xp, 3) == float("%g" % round(xp, 3)) else repr(round(xp, 3))] + fields[COLUMN + 1:])
     with open(sys.argv[3], "w", newline="\n") as file:
         file.write("\n".join(lines) + "\n")
     for skill, names in missing.items():

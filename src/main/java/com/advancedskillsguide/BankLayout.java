@@ -46,7 +46,7 @@ class BankLayout
 	static class Cell
 	{
 		int itemId;
-		/** How many are needed each time, or 0 for a tool. */
+		/** How many are needed for making it once, or 0 for a tool. */
 		int quantity;
 		/** Whether this can be used instead of the one before it. */
 		boolean alternative;
@@ -126,9 +126,9 @@ class BankLayout
 		final List<Heading> headings = new ArrayList<>();
 		final List<Cell> cells = new ArrayList<>();
 		int y = add("Materials", recipe.getMaterials(), top, shown, headings, cells);
-		for (BankRecipe.Step step : recipe.getSteps())
+		for (BankRecipe.Step step : recipe.getTotalSteps())
 		{
-			y = add("Or make the " + itemName.apply(step.getItem()) + " from", step.getMaterials(), y, shown, headings, cells);
+			y = add("Or make the " + (step.getMakes() > 1 ? String.format("%,d ", step.getMakes()) : "") + itemName.apply(step.getItem()) + " from", step.getMaterials(), y, shown, headings, cells);
 		}
 		if (showTools)
 		{

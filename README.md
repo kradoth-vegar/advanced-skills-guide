@@ -80,6 +80,7 @@ Click something to see only its materials and tools. They are the items in your 
   known, such as for boat parts.
 - Below them is how to make the materials themselves, step by step. A dragonfruit pie also shows the pie shell, the pastry
   dough, and the flour and water for it. **Can make** counts all of it.
+  The amounts are the total for making it once, such as all the logs for the hull of a sloop.
 - Potions also show the herb and the vial of water for the unfinished potion, and runes show the essence and the talisman
   or tiara.
 - Bags and pouches that save you trips show among the tools if they are in your bank: the reagent pouch, coal bag, plank
