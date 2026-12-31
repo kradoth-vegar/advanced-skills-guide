@@ -1,7 +1,9 @@
-# Advanced Skills Guide
+# Skill Recipes
 
 The skill guides of the game in one window, with the materials for everything you can make. The same recipes are in your
 bank: pick a skill, pick what to make, and withdraw the materials.
+
+This plugin was called Advanced Skills Guide before.
 
 - [**In the skill guide**](#in-the-skill-guide): switch between all skills, search them all, and see the materials.
 - [**In your bank**](#in-your-bank): everything you can make with a skill, and a tab with the materials for it.

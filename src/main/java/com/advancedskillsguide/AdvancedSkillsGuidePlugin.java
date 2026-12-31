@@ -47,7 +47,7 @@ import net.runelite.client.util.HotkeyListener;
 
 @Slf4j
 @PluginDescriptor(
-	name = "Advanced Skills Guide",
+	name = "Skill Recipes",
 	internalName = "advanced-skills-guide",
 	description = "All skill guides in one window with materials and search, and a skill menu in your bank with everything you can make, to withdraw the materials",
 	tags = {"skill", "skills", "skilling", "guide", "bank", "banking", "withdraw", "materials", "ingredients", "recipe", "recipes", "craft", "crafting", "smithing", "cooking", "herblore", "potion", "potions", "fletching", "construction", "runecraft", "runecrafting", "magic", "spells", "runes", "farming", "firemaking", "prayer", "sailing", "level", "unlocks", "search"}
@@ -257,7 +257,7 @@ public class AdvancedSkillsGuidePlugin extends Plugin
 			toldAboutOldGuide = true;
 			chatMessageManager.queue(QueuedMessage.builder()
 				.type(ChatMessageType.GAMEMESSAGE)
-				.runeLiteFormattedMessage("Advanced Skills Guide needs the new skill guide. Turn on \"Always use the new"
+				.runeLiteFormattedMessage("Skill Recipes needs the new skill guide. Turn on \"Always use the new"
 					+ " skill guide\" in its settings, or the new-style skill guide in the settings of the game.")
 				.build());
 		}
